@@ -1707,7 +1707,7 @@ const firebaseConfig = {
     if (role !== 1) return add('p', 'Pumipili ang challenger...');
     ['BUHAY','PATAY'].forEach(side => add('button', side, () => {
       clear(); add('p', 'Pinili mo: ' + side);
-      send({ t:'call', side, name:getSelectedFighter().name });
+      send({ t:'call', side, name:`${window.flipNick} (${getSelectedFighter().name})` });
     }));
   }
   function nextTurn() {
@@ -1832,7 +1832,7 @@ const firebaseConfig = {
     }
     else if (d.t === 'jsdp' && d.to === role && pcJ) await pcJ.setRemoteDescription(d.sdp);
     else if (d.t === 'call' && role === 0) {
-      const mine = getSelectedFighter().name, his = String(d.name).slice(0,20);
+      const mine = `${window.flipNick} (${getSelectedFighter().name})`, his = String(d.name).slice(0,90);
       const res = Math.random() < 0.5 ? 'BUHAY' : 'PATAY';
       both({ t:'toss', res, win: d.side === res ? 1 : 0, names:[mine, his === mine ? his + ' 2' : his] });
     }
@@ -1861,7 +1861,7 @@ const firebaseConfig = {
     } catch (e) { mic = null; }
     try {
       if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
-      uid = (await firebase.auth().signInAnonymously()).user.uid;
+      uid = firebase.auth().currentUser.uid;
       db = firebase.firestore();
       const rooms = db.collection('rooms');
       let code = kind === 'join' || kind === 'judge' ? typed : Math.random().toString(36).slice(2,8).toUpperCase();
@@ -1972,8 +1972,59 @@ const firebaseConfig = {
    <li>Bawal idamay ang mga taong wala sa laban. Kapag bastos ang kalaban, UMALIS ka na.</li>
   </ul>
   <button class="icy-btn" style="width:100%;margin:18px 0;padding:12px;border-radius:12px" onclick="document.getElementById('rulesBox').style.display='none'">ISARA</button>
+  <button class="top-pill" style="width:100%;margin-bottom:18px;padding:12px;border-radius:12px" onclick="firebase.auth().signOut().then(() => location.reload())">MAG-LOG OUT</button>
  </div>
 </div>
 <script>document.getElementById('rulesBtn').onclick = () => document.getElementById('rulesBox').style.display = 'block';</script>
+<script>
+(() => {
+  const m = location.hash.match(/^#hurado-([A-Z0-9]{4,8})$/);
+  if (!m) return;
+  document.getElementById('onOpen').click();
+  document.getElementById('onCode').value = m[1];
+  document.getElementById('onStatus').textContent = 'Pindutin ang MAG-HURADO para pumasok sa room ' + m[1];
+})();
+</script>
+<div id="gate" style="position:fixed;inset:0;z-index:200;background:#09131b;color:#f0f9ff;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center">
+ <div style="max-width:340px;width:100%">
+  <h2 style="font-size:28px">FlipApp</h2>
+  <p id="gateMsg" style="margin:12px 0">Mag-login muna bago pumasok.</p>
+  <input id="gateNick" maxlength="60" placeholder="PALAYAW (makikita ng kalaban)" style="width:100%;padding:12px;border-radius:12px;color:#000;text-align:center;margin-bottom:8px">
+  <input id="gateEmail" type="email" placeholder="EMAIL" autocomplete="email" style="width:100%;padding:12px;border-radius:12px;color:#000;text-align:center;margin-bottom:8px">
+  <input id="gatePass" type="password" placeholder="PASSWORD (6 pataas)" autocomplete="current-password" style="width:100%;padding:12px;border-radius:12px;color:#000;text-align:center;margin-bottom:8px">
+  <button id="gateIn" class="icy-btn" style="width:100%;padding:12px;border-radius:12px;margin-bottom:8px">SIGN IN</button>
+  <button id="gateUp" class="icy-btn" style="width:100%;padding:12px;border-radius:12px;margin-bottom:8px">SIGN UP (bagong account)</button>
+  <button id="gateBtn" class="icy-btn" style="width:100%;padding:12px;border-radius:12px">MAG-LOGIN GAMIT ANG GOOGLE</button>
+  <p style="margin-top:12px;font-size:13px;color:#bae6fd">Makikita ng admin ang pangalan at email mo. Palayaw lang ang makikita ng kalaban.</p>
+ </div>
+</div>
+<script>
+(() => {
+  const $ = id => document.getElementById(id), msg = t => $('gateMsg').textContent = t;
+  if (!window.firebase) return msg('Hindi nag-load. Check ang internet at i-refresh.');
+  if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+  const auth = firebase.auth();
+  try { $('gateNick').value = localStorage.getItem('flipNick') || ''; } catch (e) {}
+  const enter = async getUser => {
+    const nick = $('gateNick').value.trim();
+    if (!nick) return msg('Maglagay muna ng palayaw.');
+    window.flipNick = nick;
+    try { localStorage.setItem('flipNick', nick); } catch (e) {}
+    try {
+      const u = await getUser();
+      $('gate').style.display = 'none'; $('gatePass').value = '';
+      firebase.firestore().collection('users').doc(u.uid).set({ name:u.displayName || '', email:u.email, nick, at:firebase.firestore.FieldValue.serverTimestamp() }).catch(() => {});
+    } catch (e) { msg('Hindi naka-login: ' + (e.code || e.message)); }
+  };
+  const withPass = method => enter(async () => (await auth[method]($('gateEmail').value.trim(), $('gatePass').value)).user);
+  $('gateIn').onclick = () => {
+    const u = auth.currentUser;
+    if (u && !u.isAnonymous && !$('gatePass').value) return enter(async () => u);
+    withPass('signInWithEmailAndPassword');
+  };
+  $('gateUp').onclick = () => withPass('createUserWithEmailAndPassword');
+  $('gateBtn').onclick = () => enter(async () => (await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider())).user);
+})();
+</script>
 </body>
 </html>
