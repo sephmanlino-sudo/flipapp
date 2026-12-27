@@ -10,6 +10,8 @@ h2{color:#c084fc}button{padding:12px 16px;border-radius:999px;border:0;margin:4p
 <p id="msg">Mag-login gamit ang admin email.</p>
 <button id="login">Login with Google</button>
 <button id="load" hidden>I-refresh</button>
+<div id="tools" hidden></div>
+<div id="watch"></div>
 <div id="list"></div>
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.14.1/firebase-app-compat.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.14.1/firebase-auth-compat.js"></script>
@@ -29,11 +31,40 @@ const db = app.firestore(), $ = id => document.getElementById(id);
 const fail = e => $('msg').textContent = e.code === 'permission-denied'
   ? 'Ayaw ng rules. Dapat damosynx@gmail.com ang login at naka-Publish ang rules na may function admin().'
   : 'Error: ' + (e.code || e.message);
-function row(text, fn) {
+function btn(parent, label, fn) {
+  const b = document.createElement('button'); b.textContent = label; b.onclick = fn; parent.appendChild(b); return b;
+}
+function row(text, fn, code) {
   const d = document.createElement('div'); d.className = 'row'; d.textContent = text;
-  const b = document.createElement('button'); b.textContent = 'Burahin';
-  b.onclick = () => confirm('Burahin ito?') && fn().then(load).catch(fail);
-  d.appendChild(b); $('list').appendChild(d);
+  const bar = document.createElement('div'); d.appendChild(bar);
+  if (code) {
+    btn(bar, '👁 Spectate', () => spectate(code));
+    btn(bar, '⚖️ Pasukin bilang hurado', () => open('index.html#hurado-' + code));
+    btn(bar, '📋 Kopyahin ang code', () => navigator.clipboard.writeText(code).then(() => $('msg').textContent = 'Nakopya: ' + code));
+  }
+  btn(bar, '🗑 Burahin', () => confirm('Burahin ito?') && fn().then(load).catch(fail));
+  $('list').appendChild(d);
+}
+let stopWatch;
+function spectate(code) {
+  if (stopWatch) stopWatch();
+  const box = $('watch'); box.textContent = ''; box.className = 'row';
+  const title = document.createElement('b'); title.textContent = 'LIVE: ' + code; box.appendChild(title);
+  const log = document.createElement('div'); box.appendChild(log);
+  btn(box, '✖ Isara', () => { stopWatch(); box.textContent = ''; box.className = ''; });
+  let names = ['Player 1', 'Player 2'];
+  stopWatch = db.collection('rooms').doc(code).collection('msgs').orderBy('at').onSnapshot(q => q.docChanges().forEach(c => {
+    if (c.type !== 'added') return;
+    const d = c.doc.data().d;
+    if (d.names) names = d.names;
+    const t = d.t === 'toss' ? `Coin toss: ${d.res}, nanalo si ${names[d.win]}`
+      : d.t === 'turn' ? d.say
+      : d.t === 'judge' ? 'Tapos ang 3 rounds, botohan na'
+      : d.t === 'verdict' ? (d.w === 2 ? 'TABLA' : 'Panalo si ' + names[d.w])
+      : d.t === 'bye' ? 'May umalis' : '';
+    if (t) { const p = document.createElement('p'); p.textContent = t; log.appendChild(p); }
+  }), fail);
+  box.scrollIntoView();
 }
 async function removeRoom(ref) {
   const msgs = await ref.collection('msgs').get();
@@ -49,7 +80,7 @@ async function info(r) {
     if (d.t === 'toss') state = 'coin toss';
     if (d.t === 'turn') state = d.say;
     if (d.t === 'judge') state = 'naghihintay ng hatol';
-    if (d.t === 'verdict') state = 'tapos, panalo si ' + d.names[d.w];
+    if (d.t === 'verdict') state = d.w === 2 ? 'tapos, tabla' : 'tapos, panalo si ' + d.names[d.w];
     if (d.t === 'bye') state = 'may umalis';
   });
   return `${r.id} • ${names} • ${state}${r.data().judge ? ' • may hurado' : ''}`;
@@ -62,14 +93,23 @@ async function load() {
   const full = rooms.docs.filter(r => r.data().guest).length;
   $('msg').textContent = `Rooms: ${rooms.size} • May dalawang player: ${full} • Naghihintay: ${q.exists ? 1 : 0}`;
   if (q.exists) row('Naghihintay: ' + q.data().code, () => q.ref.delete());
-  rooms.docs.forEach((r, i) => row(lines[i], () => removeRoom(r.ref)));
+  rooms.docs.forEach((r, i) => row(lines[i], () => removeRoom(r.ref), r.id));
 }
 $('login').onclick = () => app.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider().setCustomParameters({ prompt:'select_account' })).catch(fail);
 $('load').onclick = () => load().catch(fail);
+btn($('tools'), '🎮 Buksan ang laro', () => open('index.html'));
+btn($('tools'), '🧹 Burahin lahat ng room', async () => {
+  if (!confirm('Burahin LAHAT ng room? Mapuputol ang mga naglalaro.')) return;
+  try {
+    const all = await db.collection('rooms').get();
+    for (const r of all.docs) await removeRoom(r.ref);
+    await load();
+  } catch (e) { fail(e); }
+});
 $('out').onclick = () => app.auth().signOut().then(() => location.reload());
 app.auth().onAuthStateChanged(u => {
   if (!u) return;
-  $('who').textContent = 'Naka-login: ' + u.email; $('out').hidden = false;
+  $('tools').hidden = false; $('who').textContent = 'Naka-login: ' + u.email; $('out').hidden = false;
   $('login').hidden = true; $('load').hidden = false;
   load().catch(fail);
   setInterval(() => load().catch(fail), 15000);
