@@ -11,6 +11,7 @@ h2{color:#c084fc}button{padding:12px 16px;border-radius:999px;border:0;margin:4p
 <button id="login">Login with Google</button>
 <button id="load" hidden>I-refresh</button>
 <div id="tools" hidden></div>
+<div id="people"></div>
 <div id="watch"></div>
 <div id="list"></div>
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.14.1/firebase-app-compat.js"></script>
@@ -85,7 +86,19 @@ async function info(r) {
   });
   return `${r.id} • ${names} • ${state}${r.data().judge ? ' • may hurado' : ''}`;
 }
+async function people() {
+  const users = await db.collection('users').orderBy('at', 'desc').limit(100).get();
+  const on = u => u.data().at && Date.now() - u.data().at.toMillis() < 150000;
+  const box = $('people'); box.className = 'row';
+  box.textContent = `🟢 Online: ${users.docs.filter(on).length} • Nag-login: ${users.size}`;
+  users.forEach(u => {
+    const d = u.data(), e = document.createElement('p');
+    e.textContent = `${on(u) ? '🟢' : '⚪'} ${d.nick} • ${d.email || 'guest'} • ${d.at ? d.at.toDate().toLocaleString() : ''}`;
+    box.appendChild(e);
+  });
+}
 async function load() {
+  people().catch(fail);
   const rooms = await db.collection('rooms').get();
   const q = await db.collection('queue').doc('waiting').get();
   const lines = await Promise.all(rooms.docs.map(info));
@@ -98,6 +111,13 @@ async function load() {
 $('login').onclick = () => app.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider().setCustomParameters({ prompt:'select_account' })).catch(fail);
 $('load').onclick = () => load().catch(fail);
 btn($('tools'), '🎮 Buksan ang laro', () => open('index.html'));
+btn($('tools'), '👥 Mga user', async () => {
+  try {
+    const users = await db.collection('users').orderBy('at', 'desc').limit(100).get();
+    const box = $('watch'); box.className = 'row'; box.textContent = 'Mga nag-login: ' + users.size;
+    users.forEach(u => { const d = u.data(), e = document.createElement('p'); e.textContent = `${d.nick} • ${d.name} • ${d.email || 'guest'}`; box.appendChild(e); });
+  } catch (e) { fail(e); }
+});
 btn($('tools'), '🧹 Burahin lahat ng room', async () => {
   if (!confirm('Burahin LAHAT ng room? Mapuputol ang mga naglalaro.')) return;
   try {

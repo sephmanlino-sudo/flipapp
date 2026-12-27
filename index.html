@@ -1992,6 +1992,7 @@ const firebaseConfig = {
   <input id="gateNick" maxlength="60" placeholder="PALAYAW (makikita ng kalaban)" style="width:100%;padding:12px;border-radius:12px;color:#000;text-align:center;margin-bottom:8px">
   <input id="gateEmail" type="email" placeholder="EMAIL" autocomplete="email" style="width:100%;padding:12px;border-radius:12px;color:#000;text-align:center;margin-bottom:8px">
   <input id="gatePass" type="password" placeholder="PASSWORD (6 pataas)" autocomplete="current-password" style="width:100%;padding:12px;border-radius:12px;color:#000;text-align:center;margin-bottom:8px">
+  <button id="gateGuest" class="top-pill" style="width:100%;padding:12px;border-radius:12px;margin-bottom:12px">▶ PLAY AS GUEST (palayaw lang)</button>
   <button id="gateIn" class="icy-btn" style="width:100%;padding:12px;border-radius:12px;margin-bottom:8px">SIGN IN</button>
   <button id="gateUp" class="icy-btn" style="width:100%;padding:12px;border-radius:12px;margin-bottom:8px">SIGN UP (bagong account)</button>
   <button id="gateBtn" class="icy-btn" style="width:100%;padding:12px;border-radius:12px">MAG-LOGIN GAMIT ANG GOOGLE</button>
@@ -2013,7 +2014,8 @@ const firebaseConfig = {
     try {
       const u = await getUser();
       $('gate').style.display = 'none'; $('gatePass').value = '';
-      firebase.firestore().collection('users').doc(u.uid).set({ name:u.displayName || '', email:u.email, nick, at:firebase.firestore.FieldValue.serverTimestamp() }).catch(() => {});
+      const ping = () => firebase.firestore().collection('users').doc(u.uid).set({ name:u.displayName || '', email:u.email, nick, at:firebase.firestore.FieldValue.serverTimestamp() }).catch(() => {});
+      ping(); setInterval(() => document.hidden || ping(), 60000);
     } catch (e) { msg('Hindi naka-login: ' + (e.code || e.message)); }
   };
   const withPass = method => enter(async () => (await auth[method]($('gateEmail').value.trim(), $('gatePass').value)).user);
@@ -2022,6 +2024,7 @@ const firebaseConfig = {
     if (u && !u.isAnonymous && !$('gatePass').value) return enter(async () => u);
     withPass('signInWithEmailAndPassword');
   };
+  $('gateGuest').onclick = () => enter(async () => auth.currentUser && auth.currentUser.isAnonymous ? auth.currentUser : (await auth.signInAnonymously()).user);
   $('gateUp').onclick = () => withPass('createUserWithEmailAndPassword');
   $('gateBtn').onclick = () => enter(async () => (await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider())).user);
 })();
