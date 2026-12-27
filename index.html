@@ -1711,7 +1711,7 @@ const firebaseConfig = {
     }));
   }
   function nextTurn() {
-    if (n >= ROUNDS * 2) return both({ t:'judge', names });
+    if (n >= ROUNDS * 2) return both({ t:'judge', names, noJudge:!uids.judge });
     const who = (order + n) % 2;
     both({ t:'turn', who, names, say:`Round ${Math.floor(n/2)+1}. ${names[who]}, isang minuto. Time!` });
   }
@@ -1739,6 +1739,14 @@ const firebaseConfig = {
     timers.push(iv);
   }
   const forfeit = who => both({ t:'verdict', w: 1 - who, names, why:'Hindi nag-mic sa loob ng 20 segundo.' });
+  let pv = [null, null];
+  function myVote(who, w) {
+    pv[who] = w;
+    if (pv[0] === null || pv[1] === null || uids.judge) return;
+    const res = pv[0] === pv[1] ? pv[0] : 2;
+    pv = [null, null];
+    both({ t:'verdict', w:res, names });
+  }
   function handle(m) {
     if (m.names) names = m.names;
     if (m.t === 'new') return coinCall();
@@ -1760,7 +1768,7 @@ const firebaseConfig = {
       const mine = m.who === role;
       const finish = () => { stop(); clear(); add('p', 'Tapos na ang turn.'); if (role === 0) { n++; nextTurn(); } else send({ t:'done' }); };
       add('p', mine ? 'IKAW NA! Bumanat ka.' : `Makinig kay ${names[m.who]}.`);
-      if (mine) add('button', 'TAPOS NA', finish);
+      if (mine) add('button', '⏱ TIME!', finish);
       if (mine) watchMic();
       else add('p', 'Kapag hindi siya nag-mic sa loob ng 20 segundo, talo siya.');
       timers.push(setInterval(() => {
@@ -1771,9 +1779,17 @@ const firebaseConfig = {
     } else if (m.t === 'judge') {
       say('Tapos ang laban! Hurado, sino ang panalo?');
       if (role === 2) names.forEach((name, w) => add('button', 'PANALO: ' + name, () => { send({ t:'vote', w }); clear(); add('p', 'Salamat, hurado!'); }));
-      else add('p', uids.judge || role === 1 ? 'Hinihintay ang hatol...' : 'Wala pang hurado. Hintayin o UMALIS.');
+      else if (!m.noJudge) add('p', 'Hinihintay ang hatol ng hurado...');
+      else {
+        pv = role === 0 ? [null, null] : pv;
+        add('p', 'Walang hurado, kayo ang boboto. Sino ang panalo?');
+        names.forEach((name, w) => add('button', 'BOTO: ' + name, () => {
+          clear(); add('p', 'Nakaboto ka na. Hinihintay ang kalaban...');
+          if (role === 0) myVote(0, w); else send({ t:'pvote', w });
+        }));
+      }
     } else if (m.t === 'verdict') {
-      say(m.why ? `${m.why} Auto talo! Panalo si ${names[m.w]}!` : `Ayon sa hurado, panalo si ${names[m.w]}!`);
+      say(m.w === 2 ? 'Magkaiba ang boto ninyo. TABLA!' : m.why ? `${m.why} Auto talo! Panalo si ${names[m.w]}!` : `Ayon sa hurado, panalo si ${names[m.w]}!`);
       if (role === 0) add('button', 'ULIT', () => both({ t:'new' }));
     }
   }
@@ -1808,7 +1824,7 @@ const firebaseConfig = {
     else if (d.t === 'jhello' && role < 2) {
       uids.judge = from; status('May hurado na! Naririnig ka niya.');
       if (mic) { if (pcJ) pcJ.close(); pcJ = newPc(); mic.getTracks().forEach(t => pcJ.addTrack(t, mic)); await sdp(pcJ, { t:'jsdp', to:2, by:role }); }
-      if (role === 0 && n >= ROUNDS * 2) both({ t:'judge', names });
+      if (role === 0 && n >= ROUNDS * 2) both({ t:'judge', names, noJudge:!uids.judge });
     }
     else if (d.t === 'jsdp' && d.to === 2 && role === 2) {
       const p = pcs[d.by] = newPc(); hear(p);
@@ -1823,6 +1839,7 @@ const firebaseConfig = {
     else if (d.t === 'first' && role === 0 && (d.who === 0 || d.who === 1)) begin(d.who, 1);
     else if (d.t === 'done' && role === 0 && turn === 1) { stop(); n++; nextTurn(); }
     else if (d.t === 'silent' && role === 0 && from === uids.guest && turn === 1) forfeit(1);
+    else if (d.t === 'pvote' && role === 0 && from === uids.guest && n >= ROUNDS * 2 && (d.w === 0 || d.w === 1)) myVote(1, d.w);
     else if (d.t === 'vote' && role === 0 && from === uids.judge && (d.w === 0 || d.w === 1)) both({ t:'verdict', w:d.w, names });
     else if (['toss','turn','judge','verdict','new'].includes(d.t) && role !== 0) handle(d);
     else if (d.t === 'bye') { if (from === uids.judge) { uids.judge = null; status('Umalis ang hurado.'); ask(); } else if (role !== 2 || d.role < 2) { stop(); clear(); status('May umalis na emcee. Pindutin ang UMALIS.'); } }
@@ -1931,5 +1948,32 @@ const firebaseConfig = {
   });
 })();
 </script>
+<button id="rulesBtn" class="icy-btn" style="position:fixed;left:12px;bottom:12px;z-index:95;padding:10px 16px;border-radius:999px">📜 RULES</button>
+<div id="rulesBox" style="display:none;position:fixed;inset:0;z-index:120;background:#09131bfa;overflow:auto;padding:20px;color:#f0f9ff">
+ <div style="max-width:420px;margin:auto;line-height:1.5">
+  <h2 style="text-align:center;font-size:24px">RULES</h2>
+  <h3 style="margin-top:14px"><b>ONLINE BATTLE</b></h3>
+  <ul style="list-style:disc;padding-left:20px">
+   <li>Coin toss muna (Buhay o Patay). Ang mananalo ang pipili kung sino ang mauuna.</li>
+   <li>3 rounds, tig-1 minuto bawat emcee. Freestyle o sulat, sariling bara.</li>
+   <li>Ang may turn lang ang puwedeng pumindot ng TIME.</li>
+   <li>Walang boses sa mic sa loob ng 20 segundo: AUTO TALO.</li>
+   <li>Hurado ang magpapasya. Kung walang hurado, kayong dalawa ang boboto; kapag magkaiba, TABLA.</li>
+  </ul>
+  <h3 style="margin-top:14px"><b>VS CPU</b></h3>
+  <ul style="list-style:disc;padding-left:20px">
+   <li>Wordplay talo ang Comedy, Comedy talo ang Aggression, Aggression talo ang Wordplay.</li>
+   <li>May dagdag na damage kapag ginamit ang lakas ng emcee mo.</li>
+  </ul>
+  <h3 style="margin-top:14px"><b>ASAL</b></h3>
+  <ul style="list-style:disc;padding-left:20px">
+   <li>Bawal magbigay o magbanggit ng personal info (address, number, school, atbp.).</li>
+   <li>Bawal ang pagbabanta at pang-aapi dahil sa lahi, relihiyon, kasarian, o kapansanan.</li>
+   <li>Bawal idamay ang mga taong wala sa laban. Kapag bastos ang kalaban, UMALIS ka na.</li>
+  </ul>
+  <button class="icy-btn" style="width:100%;margin:18px 0;padding:12px;border-radius:12px" onclick="document.getElementById('rulesBox').style.display='none'">ISARA</button>
+ </div>
+</div>
+<script>document.getElementById('rulesBtn').onclick = () => document.getElementById('rulesBox').style.display = 'block';</script>
 </body>
 </html>
