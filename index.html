@@ -278,6 +278,10 @@
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#09131b">
   <link rel="apple-touch-icon" href="icon-192.png">
+<style>
+.talk{transform-box:fill-box;transform-origin:center;animation:talk 4s infinite}
+@keyframes talk{0%,55%,100%{transform:scaleY(1)}60%,72%,84%{transform:scaleY(2)}66%,78%,90%{transform:scaleY(.4)}}
+</style>
 </head>
 <body>
   <div id="appFrame" class="arena-frame select-none">
@@ -753,6 +757,18 @@
 
     let selectedId = 'dello';
     const DECK = {"Wordplay": ["Ang pangarap mong korona, hanggang guhit lang sa papel; ako ang hari, ikaw ang pahina na pinupunit ko sa libel.", "Sabi mo malalim ka, pero sa linya mo ako'y nababaw; parang balon na walang tubig, puro alingawngaw.", "Bawat bara ko may susi, bawat susi may pinto; ikaw nakakandado pa rin sa luma mong istilo.", "Ang tugma mo'y pilit, parang sapatos na masikip; ang tugma ko'y swabe, pati hurado napapaisip.", "Ako ang tuldok sa dulo ng mahaba mong kuwento; tapos ka na, hindi mo pa alam ang punto.", "Kung letra ang labanan, ubos na ang abakada mo; A pa lang ang sagot ko, Z na agad ang kaba mo.", "Naghanda ka ng bala, pero blangko ang laman; ang sa akin isang salita, dalawa ang tinatamaan.", "Ang flow mo parang trapik, hinto, andar, hinto; ang flow ko parang baha, pasok hanggang kuwarto.", "Tinimbang ko ang bars mo, kulang pa sa isang guhit; kahit dayain ang timbangan, hindi ka pa rin sulit.", "Ikaw ay salamin, kopya lang ang pinapakita; ako ang mukha na ginagaya mo tuwing umaga.", "Ang bara mo parang load, ubos bago pa makatawag.", "Sulat mo lapis lang, kaya ang dali mong burahin.", "Hari ka raw? Sa baraha ka lang may korona.", "Matalas ka raw, pero pantasa lang pala ang dala.", "Akala mo alas ka, sa dulo ikaw ang natalo sa baraha.", "Ang tugma mo parang tsinelas na magkaiba ang pares.", "Notebook mo makapal, pero laman puro margin.", "Puro ka taas ng kamay, wala namang taas ang antas.", "Ang rhyme mo nakatali, ang rhyme ko nakakakalas.", "Linya mo tuwid na daan, kaya alam ko na ang dulo."], "Comedy": ["Ang ganda ng sulat mo... (pause) ...sayang, ikaw ang nagbasa.", "Sabi mo idol ka ng bayan. Anong bayan? Bayad-center?", "Nag-research ka tungkol sa akin? Salamat, ikaw lang ang may oras.", "Ang tapang ng porma mo, pero yung boses mo nagpapaalam pa kay mama.", "Huwag kang mag-alala sa choke, sanay na kami. Season 5 na 'yan.", "Pinaghandaan mo 'ko ng tatlong buwan? Ako, tatlong tulog lang.", "Yung punchline mo parang delivery rider: naligaw, hindi na dumating.", "Pinalakpakan ka kanina... kasi tapos ka na.", "Sa hina ng bara mo, yung judge nag-order muna ng milk tea.", "Lodi, ang lalim mo! Kasing lalim ng platito.", "Sa hina ng punchline mo, pati mic nagtanong kung naka-on ba siya.", "Nag-ensayo ka raw sa salamin? Pati salamin, tumalikod.", "Ang baon mong linya, parang ulam sa katapusan: paulit-ulit at tinipid.", "Choke ka na naman? Tubig muna, idol, libre ko pa ang baso.", "Ang tagal mong nag-isip, nakapag-rice cooker na ako, luto na, nakakain na.", "Yung crowd nag-ingay nung turn mo, kasi may nagtitinda ng balot.", "Porma mo pang-champion, bars mo pang-group project na ikaw ang walang ambag.", "Sabi mo lulunurin mo ako? Eh sa tabo ka nga lang marunong lumangoy.", "Ang joke mo parang load na expired: hindi pumasok, sayang pa ang bayad.", "Pati nanonood sa YouTube, nag-skip na. Buti pa ang ads, tinapos.", "Kinabisado mo buong gabi, nakalimutan mo pa rin!", "Yung joke mo, pati echo ayaw ulitin.", "Ang haba ng pause mo, nakapagkape na ang hurado.", "Kumpiyansa mo naka-unli, laman naka-piso WiFi.", "Fans mo dalawa: nanay mo at yung nagwawalis.", "Sigaw ka nang sigaw, nagtitinda ka ba ng taho?", "Humingi ka ng time, akala ko ORAS mo na umuwi.", "Bara mo parang tinapay kahapon, matigas na, wala pang palaman.", "Nag-rebuttal ka pa, sarili mo lang tinamaan.", "Ang intro mo ang haba, natapos na yung sinaing ko."], "Aggression": ["Tumayo ka nang tuwid, dahil pagbagsak mo, rinig hanggang kabilang bayan!", "Hindi ako nandito para makipagkaibigan, nandito ako para tapusin ang usapan!", "Isang round pa lang 'to, nanginginig na ang tuhod mo!", "Ang entablado akin, bisita ka lang, umuwi ka nang maaga!", "Bawat sigaw ko lindol, bawat linya ko bagyo, wala kang masisilungan!", "Ilabas mo na lahat, dahil pagkatapos ko, wala ka nang ibabalik!", "Ako ang huling boses na maririnig mo bago ka matahimik!", "Matapang ka sa chat, pero sa harap ko, seen ka lang!", "Walang awa, walang preno, diretso ang banat hanggang dulo!", "Isulat mo ang petsa ngayon, dito natapos ang yabang mo!", "Umatras ka na habang may daan pa!", "Lunukin mo lahat ng yabang mo ngayong gabi!", "Boses mo nanginginig na, umpisa pa lang!", "Tapos na ang warm-up, ngayon ka na masusunog!", "Harapin mo ako, huwag sa sahig ang tingin!", "Itong round na 'to, wala kang mapagtataguan!", "Ang ingay mo kanina, bakit ngayon pabulong ka na?", "Kumapit ka sa mic, dahil liliparin ka nito!", "Hindi mo kaya ang bigat, bitawan mo na ang laban!", "Huling bara na 'to, pagkatapos nito, uwian na!"]};
+    const DAGDAG = {
+      Wordplay: ['Ang tapang mo sa papel, pero sa entablado, punit ka agad.','Sabi mo bituin ka? Kaya pala sa umaga, wala ka na.','Ikaw yung lapis kong pudpod: puro tasa, walang naisulat.','Hari ka raw ng baraha, kaya pala lagi kang binabalasa.','Mataas ang lipad mo, saranggola: hawak ko ang tali.','Orasan ka ba? Paikot-ikot ka, wala kang narating.','Salamin ang bara ko, pag tumama, basag ang tingin mo sa sarili.','Tubig ka sa baso: akala mo dagat, isang lagok ka lang.'],
+      Comedy: ['Yung rhyme mo parang load ko: ubos bago pa magamit.','Nag-practice ka raw? Oo, sa banyo, tabo ang hurado.','Ang angas mo, pero kay nanay, "opo, uuwi na po."','Verse mo parang jeep sa EDSA: ang tagal, wala pang pinatunguhan.','Sapatos mo lang ang may dating, hiniram mo pa.','Nag-choke ka nanaman, sana kumain ka muna nang dahan-dahan.','Fans mo tatlo: ikaw, pinsan mo, at yung napilitan.','Ang lalim ng bara mo, kaya walang umahon na tumawa.'],
+      Aggression: ['Tumayo ka nang tuwid, haharap ka sa bagyo!','Wala kang takas, sarado ang pinto, ako ang susi!','Ang boses mo bulong, ang akin kulog sa bubong!','Umatras ka na habang may daan pa pauwi!','Itong gabing to, sa akin ang entablado!','Bawat linya ko martilyo, ikaw ang pako!','Sigaw mo hangin lang, sigaw ko lindol!','Tapos ang palabas mo bago pa magsimula!'],
+      Multi: ['Sa tugmaang malupit, kusang guguhit ang pangalan ko sa langit; ikaw, pasulpot-sulpot, pilit kumakapit.','Bawat pantig may bigat, bawat titik may ugat; bara ko lumalagpak, bara mo pakalat-kalat.','Kabisado ko ang sukat, tugma ko patong-patong; ikaw pautal-utal, parang gulong na paurong.','Ang letra ko de-makina, sunod-sunod ang dating; ang letra mo de-lata, expired na bago dumating.','Sa pluma ko may apoy, sa tinta ko may usok; ang kumanta ng kalaban, parang batang inaantok.','Sinulat ko nang pulido, binigkas ko nang sigurado; ikaw nagkalito-lito, nakalimot sa entablado.','Ritmo ko kalkulado, bawat bagsak planado; ritmo mo aksidente, parang trapik sa Commonwealth, sarado.','Apat na patong ang tugma, di mo kayang habulin; isang linya mo pa lang, hinihingal ka na rin.']
+    };
+    DECK.Wordplay.push(...DAGDAG.Wordplay); DECK.Comedy.push(...DAGDAG.Comedy); DECK.Aggression.push(...DAGDAG.Aggression);
+    fighters.forEach(f => { f.power = f.style; if (/^poison/i.test(f.id)) { f.style = 'Wordplay'; f.power = 'Multi'; } if (f.id === 'sinio') f.power = f.style = 'Comedy'; });
+    const pickLines = (move, f) => {
+      const mix = a => [...a].sort(() => Math.random() - 0.5);
+      return move === 'Wordplay' && f.power === 'Multi' ? [...mix(DAGDAG.Multi).slice(0,4), ...mix(DECK.Wordplay).slice(0,2)] : mix(DECK[move]).slice(0,6);
+    };
     const KEYS = ['wins','losses','expression','defaultTint','skin'];
     try {
       const d = JSON.parse(localStorage.getItem('flipapp2') || '{}');
@@ -863,7 +879,13 @@
           <path d="M48 190 Q100 220 152 190 L152 210 Q100 240 48 210 Z" fill="#0f172a" opacity="0.22"/>
           <rect x="84" y="148" width="32" height="36" rx="10" fill="${skin}"/>
           <path d="M84 156 Q100 166 116 156 L116 148 L84 148 Z" fill="#000" opacity="0.16"/>
-          ${chainSVG}
+          ${fighter.id === 'loonie' ? `
+          <path d="M35 270 L48 190 Q100 168 152 190 L165 270 Z" fill="#111114" stroke="#000" stroke-width="3"/>
+          <path d="M82 176 Q100 186 118 176 L117 186 Q100 196 83 186 Z" fill="#111114"/>
+          <rect x="93" y="181" width="14" height="11" rx="1" fill="#fff"/>
+          <path d="M74 182 L86 270 M126 182 L114 270" stroke="#6d28d9" stroke-width="9"/>
+          <path d="M100 212 V240 M91 221 H109" stroke="#eab308" stroke-width="5" stroke-linecap="round"/>
+          ` : chainSVG}
           <ellipse cx="62" cy="112" rx="10" ry="15" fill="${skin}" stroke="#8a5a3c" stroke-width="1.5"/>
           <ellipse cx="138" cy="112" rx="10" ry="15" fill="${skin}" stroke="#8a5a3c" stroke-width="1.5"/>
           <path d="M62 96 Q62 156 100 160 Q138 156 138 96 Q138 58 100 58 Q62 58 62 96 Z" fill="${skin}" stroke="#7c4d2f" stroke-width="1.5"/>
@@ -879,7 +901,7 @@
           ${browLeft}
           ${browRight}
           ${facialHair}
-          ${mouthPath}
+          <g class="talk">${mouthPath}</g>
           ${headgear}
           ${micSVG}
         </svg>
@@ -902,7 +924,7 @@
       nameEl.className = `font-display text-[44px] font-bold leading-[0.95] drop-shadow-[0_3px_12px_rgba(125,211,252,0.45)] ${f.nameClass}`;
 
       document.getElementById('fighterOverall').textContent = `OVERALL ${f.overall}/99`;
-      document.getElementById('fighterStats').textContent = `${f.style}, ${f.hp} HP, ${f.city}, joined ${f.joined}`;
+      document.getElementById('fighterStats').textContent = `Malakas sa ${f.power}, ${f.hp} HP, ${f.city}, joined ${f.joined}`;
       document.getElementById('fighterAffiliations').textContent = f.affiliations;
       document.getElementById('fighterTitle').textContent = f.title;
       document.getElementById('fighterRecord').textContent = `${f.wins} win${f.wins === 1 ? '' : 's'}, ${f.losses} loss${f.losses === 1 ? '' : 'es'}`;
@@ -988,7 +1010,7 @@
       battleOver = false;
 
       document.getElementById('battlePlayerName').textContent = player.name.toUpperCase();
-      document.getElementById('battlePlayerStyle').textContent = player.style;
+      document.getElementById('battlePlayerStyle').textContent = `💪 ${player.power}`;
       document.getElementById('battlePlayerAvatar').innerHTML = generatePortraitSVG(player, 'mini');
 
       document.getElementById('battleOppName').textContent = currentOpponent.name.toUpperCase();
@@ -1013,7 +1035,7 @@
       box.innerHTML = '<p class="text-sm font-bold text-sky-200">Pumili ng linya (' + move + ')</p><p class="text-[11px] text-amber-200 mb-2">Delivery: ' + (DELIVERY[selectedId] || '') + '</p>';
       const list = document.createElement('div');
       list.className = 'w-full max-h-52 overflow-y-auto space-y-1.5';
-      DECK[move].forEach(line => {
+      pickLines(move, getSelectedFighter()).forEach(line => {
         const b = document.createElement('button');
         b.type = 'button';
         b.className = 'w-full text-left text-xs rounded-lg border border-white/15 bg-white/10 px-2.5 py-2 active:scale-95';
@@ -1044,8 +1066,8 @@
         outcome = 'loss';
       }
 
-      const styleBonusP = playerMove === player.style ? 6 : 0;
-      const styleBonusO = oppMove === currentOpponent.style ? 6 : 0;
+      const styleBonusP = playerMove === player.style ? 14 : 0;
+      const styleBonusO = oppMove === currentOpponent.style ? 14 : 0;
 
       if (outcome === 'win') {
         const dmg = 34 + styleBonusP + Math.floor(Math.random() * 10);
@@ -1640,6 +1662,7 @@ const firebaseConfig = {
   <h2 class="font-display" style="font-size:24px">ONLINE BATTLE</h2>
   <p id="onStatus" style="margin:8px 0;color:#bae6fd"></p>
   <div id="onLobby">
+   <p style="margin:0 0 12px">Pure FREESTYLE o SULAT, sarili mong bara sa mic. 3 rounds, tig-1 minuto. Hurado (volunteer) ang magpapasya. Bawal magbigay ng personal info.</p>
    <button id="onRandom" class="icy-btn" style="width:100%;padding:12px;border-radius:12px;margin-bottom:12px">🎲 RANDOM MATCH</button>
    <button id="onHost" class="icy-btn" style="width:100%;padding:12px;border-radius:12px">GUMAWA NG ROOM</button>
    <input id="onCode" maxlength="6" placeholder="ROOM CODE" autocapitalize="characters" style="width:100%;margin:12px 0 8px;padding:12px;border-radius:12px;color:#000;text-align:center;text-transform:uppercase">
@@ -1653,246 +1676,259 @@ const firebaseConfig = {
 </div>
 <script>
 (() => {
-  const $ = id => document.getElementById(id);
-  const MOVES = ['Wordplay','Comedy','Aggression'];
-  const BEATS = { Wordplay:'Comedy', Comedy:'Aggression', Aggression:'Wordplay' };
-  let pc, conn, mic, unsub, isHost, picks = {}, hp = [100,100];
+  const $ = id => document.getElementById(id), ROUNDS = 3;
+  let role, pc, pcJ, pcs, conn, mic, unsub, beat, leaveQ, uids, names, order, n, turn = null, wantMic = true, timers = [];
+  const reset = () => { pcs = {}; uids = {}; names = ['Emcee 1','Emcee 2']; n = 0; order = 0; turn = null; };
   const status = s => $('onStatus').textContent = s;
-  const me = () => isHost ? 0 : 1;
+  const clear = () => $('onGame').innerHTML = '';
   const add = (tag, text, fn) => {
     const e = document.createElement(tag); e.textContent = text;
     e.style.cssText = 'display:block;width:100%;margin:6px 0;padding:10px;border-radius:10px';
     if (fn) { e.className = 'top-pill'; e.onclick = fn; }
     $('onGame').appendChild(e); return e;
   };
-  const clear = () => $('onGame').innerHTML = '';
-  const score = () => add('b', `IKAW ${hp[me()]} HP  •  KALABAN ${hp[1-me()]} HP`);
-
-  let timers = [], names = ['Host','Challenger'], order = 0, step = 0;
-  const stopTimers = () => { timers.forEach(clearInterval); timers = []; turn = null; setMic(); };
-  let turn = null, wantMic = true;
+  const say = text => {
+    add('p', '🎙️ ' + text).style.fontWeight = 'bold';
+    if (window.speechSynthesis) { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = 'fil-PH'; speechSynthesis.speak(u); }
+  };
   function setMic() {
-    const on = wantMic && (turn === null || turn === me());
+    const on = wantMic && (turn === null || turn === role);
     if (mic) mic.getAudioTracks()[0].enabled = on;
     $('onMic').textContent = !wantMic ? '🔇 MIC: OFF' : on ? '🎤 MIC: ON' : '🔇 TURN NG KALABAN';
   }
-  const later = (fn, ms) => timers.push(setTimeout(fn, ms));
-  const host = text => {
-    const e = add('p', '🎙️ ' + text); e.style.fontWeight = 'bold';
-    if (window.speechSynthesis) { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = 'fil-PH'; speechSynthesis.speak(u); }
-  };
-  function start() {
-    stopTimers(); hp = [100,100]; picks = {}; step = 0; clear();
-    host('Welcome sa FlipApp battle! Coin toss muna. Buhay o patay?');
-    if (isHost) add('p', 'Pumipili ang kalaban...');
-    else ['BUHAY','PATAY'].forEach(side => add('button', side, () => {
+  const stop = () => { timers.forEach(clearInterval); timers = []; turn = null; setMic(); };
+  const stopWait = () => { clearInterval(beat); if (leaveQ) leaveQ(); beat = leaveQ = null; };
+  const send = d => conn && conn.send(d);
+  const both = m => { send(m); handle(m); };
+
+  function coinCall() {
+    stop(); n = 0; clear();
+    say('Welcome sa battle! Coin toss muna. Buhay o patay?');
+    if (role !== 1) return add('p', 'Pumipili ang challenger...');
+    ['BUHAY','PATAY'].forEach(side => add('button', side, () => {
       clear(); add('p', 'Pinili mo: ' + side);
-      conn.send({ t:'call', side, name:getSelectedFighter().name });
+      send({ t:'call', side, name:getSelectedFighter().name });
     }));
   }
-  function flip(d) {
-    const mine = getSelectedFighter().name;
-    const his = String(d.name).slice(0,20);
-    names = [mine, his === mine ? his + ' 2' : his];
-    const res = Math.random() < 0.5 ? 'BUHAY' : 'PATAY';
-    const msg = { t:'toss', res, win: d.side === res ? 1 : 0, names };
-    conn.send(msg); toss(msg);
+  function nextTurn() {
+    if (n >= ROUNDS * 2) return both({ t:'judge', names });
+    const who = (order + n) % 2;
+    both({ t:'turn', who, names, say:`Round ${Math.floor(n/2)+1}. ${names[who]}, isang minuto. Time!` });
   }
-  function toss(m) {
-    stopTimers(); names = m.names; clear();
-    const coin = add('div', '?');
-    coin.style.cssText = 'width:120px;height:120px;border-radius:50%;margin:16px auto;display:flex;align-items:center;justify-content:center;font:bold 24px Oswald,sans-serif;color:#3b2600;background:radial-gradient(circle at 35% 30%,#fff3b0,#e0a820);border:6px solid #a87510';
-    coin.animate([{ transform:'rotateY(0)' }, { transform:'rotateY(1800deg)' }], { duration:1800, easing:'ease-out' });
-    later(() => {
-      coin.textContent = m.res;
-      host(`${m.res}! Nanalo sa coin toss si ${names[m.win]}. Siya ang pipili kung sino mauna.`);
-      if (m.win !== me()) return;
-      [['AKO ANG MAUUNA', me()], ['SIYA ANG MAUUNA', 1 - me()]].forEach(([label, who]) => add('button', label, () => {
-        if (isHost) begin(who, m.win); else conn.send({ t:'first', who });
-        $('onGame').querySelectorAll('button').forEach(b => b.remove());
-      }));
-    }, 1900);
+  let ac;
+  function watchMic() {
+    add('p', '⚠️ Magsalita sa mic sa loob ng 20 segundo, kung hindi, TALO ka. Siguraduhing MIC: ON.');
+    if (ac && ac.state !== 'running') return;
+    let an, data, voice = 0;
+    if (mic && ac) {
+      an = ac.createAnalyser(); data = new Float32Array(an.fftSize);
+      ac.createMediaStreamSource(mic).connect(an);
+    }
+    const t0 = Date.now();
+    const iv = setInterval(() => {
+      if (an) {
+        an.getFloatTimeDomainData(data);
+        if (Math.sqrt(data.reduce((a, v) => a + v * v, 0) / data.length) > 0.03) voice++;
+      }
+      if (voice >= 5) return clearInterval(iv);
+      if (Date.now() - t0 >= 20000) {
+        clearInterval(iv); stop(); clear();
+        if (role === 0) forfeit(0); else send({ t:'silent' });
+      }
+    }, 100);
+    timers.push(iv);
   }
-  function begin(who, chooser) {
-    order = who; step = 0; picks = {};
-    const msg = { t:'turn', who, say:`Pinili ni ${names[chooser]} na mauna si ${names[who]}. ${names[who]}, isang minuto. Time!` };
-    conn.send(msg); runTurn(msg);
-  }
-  function runTurn(m) {
-    stopTimers(); turn = m.who; setMic(); clear(); score(); host(m.say);
-    const clock = add('h3', '⏱ 60'); clock.style.fontSize = '32px';
-    const mine = m.who === me(), end = Date.now() + 60000;
-    let picked = null;
-    const choices = add('div', '');
-    const pick = (move, line) => {
-      picked = { t:'pick', move, line };
-      choices.textContent = `(${move}) ${line}`;
-      if (isHost) picks[0] = picked; else conn.send(picked);
-    };
-    const finish = () => {
-      stopTimers();
-      if (!picked) pick('Wordplay', DECK.Wordplay[Math.floor(Math.random()*DECK.Wordplay.length)]);
-      $('onGame').querySelectorAll('button').forEach(b => b.remove());
-      if (isHost) advance(); else conn.send({ t:'done' });
-    };
-    timers.push(setInterval(() => {
-      const left = Math.max(0, Math.ceil((end - Date.now()) / 1000));
-      clock.textContent = '⏱ ' + left;
-      if (mine && !left) finish();
-    }, 250));
-    if (!mine) return add('p', 'Turn ng kalaban. Makinig ka.');
-    add('p', 'IKAW NA! Pumili ng style at linya, i-on ang mic, tapos bumanat.');
-    MOVES.forEach(mv => {
-      const b = add('button', mv.toUpperCase(), () => {
-        choices.textContent = '';
-        DECK[mv].forEach(line => {
-          const l = add('button', line, () => { pick(mv, line); $('onGame').querySelectorAll('button').forEach(x => x.textContent !== 'TAPOS NA' && x.remove()); });
-          choices.appendChild(l);
-        });
-      });
-      $('onGame').insertBefore(b, choices);
-    });
-    add('button', 'TAPOS NA', finish);
-  }
-  function advance() {
-    if (++step === 1) {
-      const who = 1 - order;
-      const msg = { t:'turn', who, say:`Oras na! ${names[who]}, ikaw naman. Isang minuto. Time!` };
-      conn.send(msg); runTurn(msg);
-    } else resolve();
-  }
-  function resolve() {
-    const [a,b] = [picks[0], picks[1]];
-    if (!a || !b) return;
-    picks = {}; step = 0;
-    const hit = () => 30 + Math.floor(Math.random()*10);
-    if (a.move === b.move) { hp[0] -= 12; hp[1] -= 12; }
-    else if (BEATS[a.move] === b.move) hp[1] -= hit();
-    else hp[0] -= hit();
-    hp = hp.map(h => Math.max(0,h));
-    const res = { t:'res', hp, a, b };
-    conn.send(res); show(res);
-  }
-  function show(r) {
-    stopTimers(); hp = r.hp; clear(); score();
-    add('p', `${names[0]} (${r.a.move}) vs ${names[1]} (${r.b.move})`);
-    if (hp[0] > 0 && hp[1] > 0) {
-      host('Tapos ang round! Susunod na round.');
-      if (isHost) later(() => {
-        const msg = { t:'turn', who:order, say:`Bagong round. ${names[order]}, isang minuto. Time!` };
-        conn.send(msg); runTurn(msg);
-      }, 6000);
-    } else {
-      host(hp[0] === hp[1] ? 'Tabla ang laban!' : `Panalo si ${names[hp[0] > 0 ? 0 : 1]}!`);
-      if (isHost) add('button', 'ULIT', () => { conn.send({ t:'new' }); start(); });
+  const forfeit = who => both({ t:'verdict', w: 1 - who, names, why:'Hindi nag-mic sa loob ng 20 segundo.' });
+  function handle(m) {
+    if (m.names) names = m.names;
+    if (m.t === 'new') return coinCall();
+    stop(); clear();
+    if (m.t === 'toss') {
+      const coin = add('div', '?');
+      coin.style.cssText = 'width:120px;height:120px;border-radius:50%;margin:16px auto;display:flex;align-items:center;justify-content:center;font:bold 24px Oswald,sans-serif;color:#3b2600;background:#e0a820;border:6px solid #a87510';
+      coin.animate([{ transform:'rotateY(0)' }, { transform:'rotateY(1800deg)' }], { duration:1800, easing:'ease-out' });
+      timers.push(setTimeout(() => {
+        coin.textContent = m.res;
+        say(`${m.res}! Nanalo sa coin toss si ${names[m.win]}. Siya ang pipili kung sino mauna.`);
+        if (m.win === role) [['AKO ANG MAUUNA', role], ['SIYA ANG MAUUNA', 1 - role]].forEach(([label, who]) => add('button', label, () => {
+          if (role === 0) begin(who, 0); else { send({ t:'first', who }); clear(); }
+        }));
+      }, 1900));
+    } else if (m.t === 'turn') {
+      turn = m.who; setMic(); say(m.say);
+      const clock = add('h3', '⏱ 60'), end = Date.now() + 60000; clock.style.fontSize = '32px';
+      const mine = m.who === role;
+      const finish = () => { stop(); clear(); add('p', 'Tapos na ang turn.'); if (role === 0) { n++; nextTurn(); } else send({ t:'done' }); };
+      add('p', mine ? 'IKAW NA! Bumanat ka.' : `Makinig kay ${names[m.who]}.`);
+      if (mine) add('button', 'TAPOS NA', finish);
+      if (mine) watchMic();
+      else add('p', 'Kapag hindi siya nag-mic sa loob ng 20 segundo, talo siya.');
+      timers.push(setInterval(() => {
+        const left = Math.max(0, Math.ceil((end - Date.now()) / 1000));
+        clock.textContent = '⏱ ' + left;
+        if (mine && !left) finish();
+      }, 250));
+    } else if (m.t === 'judge') {
+      say('Tapos ang laban! Hurado, sino ang panalo?');
+      if (role === 2) names.forEach((name, w) => add('button', 'PANALO: ' + name, () => { send({ t:'vote', w }); clear(); add('p', 'Salamat, hurado!'); }));
+      else add('p', uids.judge || role === 1 ? 'Hinihintay ang hatol...' : 'Wala pang hurado. Hintayin o UMALIS.');
+    } else if (m.t === 'verdict') {
+      say(m.why ? `${m.why} Auto talo! Panalo si ${names[m.w]}!` : `Ayon sa hurado, panalo si ${names[m.w]}!`);
+      if (role === 0) add('button', 'ULIT', () => both({ t:'new' }));
     }
   }
-  let beat, leaveQueue;
-  const stopWait = () => { clearInterval(beat); if (leaveQueue) leaveQueue(); beat = leaveQueue = null; };
-  async function sendSdp() {
-    await pc.setLocalDescription(pc.signalingState === 'have-remote-offer' ? await pc.createAnswer() : await pc.createOffer());
+  function begin(who, chooser) {
+    order = who; n = 0; clear();
+    say(`Pinili ni ${names[chooser]} na mauna si ${names[who]}.`);
+    timers.push(setTimeout(nextTurn, 3000));
+  }
+
+  const newPc = () => new RTCPeerConnection({ iceServers:[{ urls:'stun:stun.l.google.com:19302' }] });
+  async function sdp(p, extra) {
+    await p.setLocalDescription(p.signalingState === 'have-remote-offer' ? await p.createAnswer() : await p.createOffer());
     await new Promise(ok => {
-      if (pc.iceGatheringState === 'complete') return ok();
-      pc.onicegatheringstatechange = () => pc.iceGatheringState === 'complete' && ok();
+      if (p.iceGatheringState === 'complete') return ok();
+      p.onicegatheringstatechange = () => p.iceGatheringState === 'complete' && ok();
       setTimeout(ok, 3000);
     });
-    conn.send({ t:'sdp', sdp:{ type:pc.localDescription.type, sdp:pc.localDescription.sdp } });
+    send({ ...extra, sdp:{ type:p.localDescription.type, sdp:p.localDescription.sdp } });
   }
+  const hear = p => p.ontrack = e => {
+    const a = new Audio(); a.srcObject = e.streams[0] || new MediaStream([e.track]); p.audio = a;
+    a.play().catch(() => { status('Tap ang screen para marinig.'); $('onBox').addEventListener('click', () => a.play(), { once:true }); });
+  };
   function makePc() {
-    pc = new RTCPeerConnection({ iceServers:[{ urls:'stun:stun.l.google.com:19302' }] });
+    pc = newPc(); hear(pc);
     if (mic) mic.getTracks().forEach(t => pc.addTrack(t, mic));
-    else if (isHost) pc.addTransceiver('audio', { direction:'recvonly' });
-    pc.ontrack = e => {
-      $('onAudio').srcObject = e.streams[0] || new MediaStream([e.track]);
-      $('onAudio').play().catch(() => status('Tap ang screen para marinig.'));
-    };
+    else if (role === 0) pc.addTransceiver('audio', { direction:'recvonly' });
   }
-  async function onMsg(d) {
-    if (d.t === 'hello' && isHost && !pc) { stopWait(); status('Konektado! Magsalita na.'); makePc(); start(); await sendSdp(); }
-    else if (d.t === 'sdp' && pc) { await pc.setRemoteDescription(d.sdp); if (!isHost) await sendSdp(); }
-    else if (d.t === 'pick' && isHost && MOVES.includes(d.move)) picks[1] = d;
-    else if (d.t === 'done' && isHost && turn === 1) advance();
-    else if (d.t === 'call' && isHost) flip(d);
-    else if (d.t === 'first' && isHost && (d.who === 0 || d.who === 1)) begin(d.who, 1);
-    else if (d.t === 'toss' && !isHost) toss(d);
-    else if (d.t === 'turn' && !isHost) runTurn(d);
-    else if (d.t === 'res' && !isHost) show(d);
-    else if (d.t === 'new' && !isHost) start();
-    else if (d.t === 'bye') { stopTimers(); clear(); status('Umalis ang kalaban. Pindutin ang UMALIS.'); }
+  async function onMsg(d, from) {
+    if (d.t === 'hello' && role === 0 && !pc) { stopWait(); uids.guest = from; status('Konektado!'); ask(); makePc(); coinCall(); await sdp(pc, { t:'sdp' }); }
+    else if (d.t === 'sdp' && pc && role < 2) { await pc.setRemoteDescription(d.sdp); if (role === 1) await sdp(pc, { t:'sdp' }); }
+    else if (d.t === 'jhello' && role < 2) {
+      uids.judge = from; status('May hurado na! Naririnig ka niya.');
+      if (mic) { if (pcJ) pcJ.close(); pcJ = newPc(); mic.getTracks().forEach(t => pcJ.addTrack(t, mic)); await sdp(pcJ, { t:'jsdp', to:2, by:role }); }
+      if (role === 0 && n >= ROUNDS * 2) both({ t:'judge', names });
+    }
+    else if (d.t === 'jsdp' && d.to === 2 && role === 2) {
+      const p = pcs[d.by] = newPc(); hear(p);
+      await p.setRemoteDescription(d.sdp); await sdp(p, { t:'jsdp', to:d.by });
+    }
+    else if (d.t === 'jsdp' && d.to === role && pcJ) await pcJ.setRemoteDescription(d.sdp);
+    else if (d.t === 'call' && role === 0) {
+      const mine = getSelectedFighter().name, his = String(d.name).slice(0,20);
+      const res = Math.random() < 0.5 ? 'BUHAY' : 'PATAY';
+      both({ t:'toss', res, win: d.side === res ? 1 : 0, names:[mine, his === mine ? his + ' 2' : his] });
+    }
+    else if (d.t === 'first' && role === 0 && (d.who === 0 || d.who === 1)) begin(d.who, 1);
+    else if (d.t === 'done' && role === 0 && turn === 1) { stop(); n++; nextTurn(); }
+    else if (d.t === 'silent' && role === 0 && from === uids.guest && turn === 1) forfeit(1);
+    else if (d.t === 'vote' && role === 0 && from === uids.judge && (d.w === 0 || d.w === 1)) both({ t:'verdict', w:d.w, names });
+    else if (['toss','turn','judge','verdict','new'].includes(d.t) && role !== 0) handle(d);
+    else if (d.t === 'bye') { if (from === uids.judge) { uids.judge = null; status('Umalis ang hurado.'); ask(); } else if (role !== 2 || d.role < 2) { stop(); clear(); status('May umalis na emcee. Pindutin ang UMALIS.'); } }
   }
-  async function connect(host, random) {
-    if (!firebaseConfig) return status('Wala pang Firebase config sa file.');
-    let code = random || host ? Math.random().toString(36).slice(2,8).toUpperCase() : $('onCode').value.trim().toUpperCase();
-    if (!code) return status('Ilagay muna ang room code.');
-    isHost = host;
-    $('onLobby').style.display = 'none';
-    status('Kumokonekta...');
-    try {
+
+  let db, uid, room;
+  const stamp = () => firebase.firestore.FieldValue.serverTimestamp();
+  const ask = () => { if (role === 0) db.collection('needJudge').doc(room.id).set({ at:stamp() }).catch(() => {}); };
+  async function connect(kind) {
+    const typed = $('onCode').value.trim().toUpperCase();
+    if (kind === 'join' && !typed) return status('Ilagay muna ang room code.');
+    try { ac = ac || new AudioContext(); ac.resume(); } catch (e) {}
+    reset(); $('onLobby').style.display = 'none'; status('Kumokonekta...');
+    role = kind === 'host' || kind === 'random' ? 0 : kind === 'join' ? 1 : 2;
+    wantMic = kind !== 'random';
+    if (role < 2) try {
       mic = await navigator.mediaDevices.getUserMedia({ audio:{ echoCancellation:true, noiseSuppression:true } });
-      $('onMic').style.display = 'inline-block';
-      wantMic = !random;
-      setMic();
+      $('onMic').style.display = 'inline-block'; setMic();
     } catch (e) { mic = null; }
     try {
       if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
-      const uid = (await firebase.auth().signInAnonymously()).user.uid;
-      let room;
-      const db = firebase.firestore(), rooms = db.collection('rooms');
-      const stamp = () => firebase.firestore.FieldValue.serverTimestamp();
-      if (random) {
-        const q = db.collection('queue').doc('waiting');
-        const mine = code;
+      uid = (await firebase.auth().signInAnonymously()).user.uid;
+      db = firebase.firestore();
+      const rooms = db.collection('rooms');
+      let code = kind === 'join' || kind === 'judge' ? typed : Math.random().toString(36).slice(2,8).toUpperCase();
+      if (kind === 'random') {
+        const q = db.collection('queue').doc('waiting'), mine = code;
         await db.runTransaction(async tx => {
           const w = (await tx.get(q)).data();
           if (w && w.uid !== uid && w.at && Date.now() - w.at.toMillis() < 45000) {
-            isHost = host = false; code = w.code;
-            tx.update(rooms.doc(code), { guest:uid });
-            tx.delete(q);
+            role = 1; code = w.code; tx.update(rooms.doc(code), { guest:uid }); tx.delete(q);
           } else {
-            isHost = host = true; code = mine;
-            tx.set(rooms.doc(code), { host:uid, guest:null });
-            tx.set(q, { uid, code, at:stamp() });
+            role = 0; code = mine; tx.set(rooms.doc(code), { host:uid, guest:null }); tx.set(q, { uid, code, at:stamp() });
           }
         });
-        if (host) {
+        if (role === 0) {
           beat = setInterval(() => q.set({ uid, code, at:stamp() }).catch(() => {}), 10000);
-          leaveQueue = () => db.runTransaction(async tx => {
-            const w = (await tx.get(q)).data();
-            if (w && w.uid === uid) tx.delete(q);
-          }).catch(() => {});
+          leaveQ = () => db.runTransaction(async tx => { const w = (await tx.get(q)).data(); if (w && w.uid === uid) tx.delete(q); }).catch(() => {});
         }
+      } else if (kind === 'host') await rooms.doc(code).set({ host:uid, guest:null });
+      else if (kind === 'join') await rooms.doc(code).update({ guest:uid });
+      else {
+        if (!code) {
+          const w = await db.collection('needJudge').orderBy('at', 'desc').limit(1).get();
+          if (w.empty || Date.now() - w.docs[0].data().at.toMillis() > 600000) return status('Walang laban na naghahanap ng hurado. UMALIS tapos ulit.');
+          code = w.docs[0].id;
+        }
+        await rooms.doc(code).update({ judge:uid });
+        db.collection('needJudge').doc(code).delete().catch(() => {});
       }
       room = rooms.doc(code);
-      if (!random) {
-        if (host) await room.set({ host:uid, guest:null });
-        else await room.update({ guest:uid });
-      }
-      conn = { send: d => room.collection('msgs').add({ from:uid, d, at:firebase.firestore.FieldValue.serverTimestamp() }).catch(e => status('Error: ' + e.code)) };
-      unsub = room.collection('msgs').orderBy('at').onSnapshot(q => q.docChanges().forEach(c => {
-        const m = c.doc.data();
-        if (c.type === 'added' && m.from !== uid) onMsg(m.d).catch(() => status('May error sa koneksyon.'));
-      }), e => status('Error: ' + e.code));
-      if (host) status(random ? 'Naghahanap ng kalaban...' : `ROOM CODE: ${code} — i-send sa tropa` + (mic ? '' : ' (walang mic)'));
-      else { makePc(); status('Konektado! Magsalita na.'); start(); conn.send({ t:'hello' }); }
+      const msgs = room.collection('msgs');
+      conn = { send: d => msgs.add({ from:uid, d, at:stamp() }).catch(e => status('Error: ' + e.code)) };
+      let first = role === 2;
+      unsub = msgs.orderBy('at').onSnapshot(s => {
+        if (!first) s.docChanges().forEach(c => { const m = c.doc.data(); if (c.type === 'added' && m.from !== uid) onMsg(m.d, m.from).catch(() => status('May error sa koneksyon.')); });
+        if (first) { first = false; send({ t:'jhello' }); }
+      }, e => status('Error: ' + e.code));
+      if (role === 0) status(kind === 'random' ? 'Naghahanap ng kalaban...' : `ROOM CODE: ${code} (i-send sa kalaban at hurado)`);
+      else if (role === 1) { status('Konektado!'); makePc(); coinCall(); send({ t:'hello' }); }
+      else { status('IKAW ANG HURADO'); add('p', 'Makinig. Boboto ka pagkatapos ng 3 rounds.'); }
     } catch (e) {
-      status((host ? 'Hindi magawa ang room: ' : 'Hindi makasali (mali ang code o puno na): ') + (e.code || e.message) + '. UMALIS tapos ulit.');
+      status('Hindi makakonekta: ' + (e.code || e.message) + '. UMALIS tapos ulit.');
     }
   }
+  const jb = document.createElement('button');
+  jb.textContent = '⚖️ MAG-HURADO'; jb.className = 'top-pill';
+  jb.style.cssText = 'width:100%;padding:12px;margin-top:8px;border-radius:12px';
+  $('onLobby').appendChild(jb);
+  jb.onclick = () => connect('judge');
   $('onOpen').onclick = () => $('onBox').style.display = 'block';
-  $('onBox').addEventListener('click', () => { if ($('onAudio').srcObject) $('onAudio').play().catch(() => {}); });
-  $('onRandom').onclick = () => connect(false, true);
-  $('onHost').onclick = () => connect(true);
-  $('onJoin').onclick = () => connect(false);
+  $('onRandom').onclick = () => connect('random');
+  $('onHost').onclick = () => connect('host');
+  $('onJoin').onclick = () => connect('join');
   $('onMic').onclick = () => { wantMic = !wantMic; setMic(); };
   $('onExit').onclick = () => {
-    stopWait(); stopTimers();
-    if (conn) conn.send({ t:'bye' });
+    stopWait(); stop(); send({ t:'bye', role });
     if (unsub) unsub();
-    if (pc) pc.close();
+    [pc, pcJ, ...Object.values(pcs || {})].forEach(p => { if (p) { if (p.audio) p.audio.pause(); p.close(); } });
     if (mic) mic.getTracks().forEach(t => t.stop());
-    pc = conn = mic = unsub = null; $('onAudio').srcObject = null; clear(); status('');
+    pc = pcJ = conn = mic = unsub = null; reset(); clear(); status('');
     $('onLobby').style.display = 'block'; $('onMic').style.display = 'none'; $('onBox').style.display = 'none';
   };
+})();
+</script>
+<style>
+.roster-card .talk{animation:none}
+.roster-card.talking .talk{animation:talking .35s infinite}
+@keyframes talking{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(2)}}
+</style>
+<script>
+(() => {
+  let t;
+  document.addEventListener('click', e => {
+    const card = e.target.closest('.roster-card');
+    if (!card) return;
+    const i = [...document.querySelectorAll('.roster-card')].indexOf(card);
+    setTimeout(() => {
+      clearTimeout(t);
+      const cards = document.querySelectorAll('.roster-card');
+      cards.forEach(c => c.classList.remove('talking'));
+      const now = cards[i] || card;
+      now.classList.add('talking');
+      t = setTimeout(() => now.classList.remove('talking'), 2500);
+    }, 0);
+  });
 })();
 </script>
 </body>
