@@ -1,0 +1,1778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>FlipApp</title>
+  <meta name="claude:search" content="FlipApp is a battle rap game. Pick an emcee, edit their face, battle with Wordplay, Comedy and Aggression, and use the music and EQ player. Dark, mobile-style arena.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <!-- Google Fonts: Oswald (condensed display) & Roboto Condensed (crisp UI text) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --font-display: 'Oswald', sans-serif;
+      --font-body: 'Roboto Condensed', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background: #060d13;
+      background-image:
+        radial-gradient(circle at 50% 20%, rgba(19, 40, 56, 0.55), transparent 60%),
+        radial-gradient(circle at 80% 80%, rgba(9, 19, 27, 0.9), transparent 60%);
+      font-family: var(--font-body);
+      color: #f0f6fc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: var(--font-display);
+      letter-spacing: 0.02em;
+    }
+
+    /* Responsive Mobile App Frame */
+    .arena-frame {
+      width: 100%;
+      max-width: 430px;
+      min-height: 100vh;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 74% 32%, var(--hero-glow, rgba(28, 126, 214, 0.38)), transparent 62%),
+        linear-gradient(180deg, #132838 0%, #0d1d29 48%, #09131b 100%);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.07);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: background 0.45s ease;
+    }
+
+    @media (min-width: 480px) {
+      .arena-frame {
+        min-height: 820px;
+        
+        border-radius: 28px;
+        margin: 14px;
+      }
+    }
+
+    /* Subtle stage diagonal sheen */
+    .arena-frame::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(115deg, transparent 48%, rgba(255, 255, 255, 0.022) 48.3%, transparent 48.6%),
+        radial-gradient(ellipse at 50% 0%, rgba(125, 211, 252, 0.1), transparent 52%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Glassy Header Buttons */
+    .top-pill {
+      background: rgba(15, 28, 40, 0.72);
+      border: 1px solid rgba(148, 197, 255, 0.24);
+      backdrop-filter: blur(8px);
+      transition: all 0.2s ease;
+    }
+    .top-pill:hover {
+      background: rgba(25, 46, 66, 0.92);
+      border-color: rgba(148, 197, 255, 0.5);
+    }
+    .top-pill:active {
+      transform: scale(0.95);
+    }
+    .top-pill.playing {
+      border-color: #7dd3fc;
+      color: #bae6fd;
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.4);
+    }
+
+    /* Hero Panel Card */
+    .hero-card-bg {
+      background: linear-gradient(160deg, var(--hero-panel-top, rgba(35, 118, 188, 0.3)) 0%, var(--hero-panel-bot, rgba(9, 24, 38, 0.72)) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.4s ease;
+    }
+
+    /* Vertical stage light streak behind portrait */
+    .hero-card-bg::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      right: 22%;
+      width: 5px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.22), rgba(255,255,255,0.04));
+      pointer-events: none;
+    }
+
+    /* Glossy Light-Blue Action Pill Buttons */
+    .icy-btn {
+      background: linear-gradient(180deg, #f0f9ff 0%, #bae6fd 52%, #7dd3fc 100%);
+      color: #0b1622;
+      font-family: var(--font-display);
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      box-shadow: 0 6px 20px rgba(56, 189, 248, 0.3), inset 0 2px 1px rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+    .icy-btn:hover {
+      filter: brightness(1.06);
+      box-shadow: 0 8px 26px rgba(56, 189, 248, 0.44), inset 0 2px 1px rgba(255, 255, 255, 0.95);
+      transform: translateY(-1px);
+    }
+    .icy-btn:active {
+      transform: translateY(1px) scale(0.97);
+    }
+
+    /* Roster Selection Cards */
+    .roster-card {
+      position: relative;
+      border-radius: 14px;
+      padding: 3px;
+      background: rgba(255, 255, 255, 0.18);
+      cursor: pointer;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    }
+    .roster-card:hover {
+      transform: translateY(-3px);
+    }
+    .roster-card.selected {
+      background: linear-gradient(180deg, #ffffff 0%, #e0f2fe 50%, #38bdf8 100%);
+      transform: translateY(-6px) scale(1.06);
+      box-shadow: 0 0 22px rgba(186, 230, 253, 0.65), 0 10px 24px rgba(0, 0, 0, 0.7);
+    }
+    .roster-card-inner {
+      border-radius: 11px;
+      overflow: hidden;
+      position: relative;
+      aspect-ratio: 1 / 1.05;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    /* Smooth animations */
+    @keyframes heroFadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-hero {
+      animation: heroFadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes portraitSlide {
+      from { opacity: 0; transform: translateX(16px) scale(0.97); }
+      to { opacity: 1; transform: translateX(0) scale(1); }
+    }
+    .animate-portrait {
+      animation: portraitSlide 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.92) translateY(14px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal-pop {
+      animation: popIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Slider track underneath roster cards */
+    .slider-track {
+      height: 3px;
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      position: relative;
+    }
+    .slider-thumb {
+      position: absolute;
+      top: 50%;
+      width: 36px;
+      height: 11px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #ffffff, #bae6fd);
+      box-shadow: 0 0 12px rgba(224, 242, 254, 0.75);
+      transform: translate(-50%, -50%);
+      transition: left 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Title Gradient */
+    .header-title-grad {
+      background: linear-gradient(90deg, #cbd5e1 0%, #c4b5fd 55%, #93c5fd 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Sleek Sliders for Music & EQ Drawer */
+    input[type="range"].arena-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.26);
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"].arena-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #f8fafc, #7dd3fc);
+      border: 2px solid #09131b;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.75);
+      cursor: pointer;
+    }
+    input[type="range"].arena-slider::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #f8fafc, #7dd3fc);
+      border: 2px solid #09131b;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.75);
+      cursor: pointer;
+    }
+
+    .track-item {
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(15, 23, 42, 0.65);
+      transition: all 0.2s ease;
+    }
+    .track-item.active {
+      border-color: #38bdf8;
+      background: linear-gradient(135deg, rgba(14, 116, 144, 0.38), rgba(15, 23, 42, 0.88));
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.22);
+    }
+
+    .viz-bar {
+      width: 100%;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #e0f2fe 0%, #38bdf8 55%, #0284c7 100%);
+      transition: height 0.08s ease;
+      min-height: 4px;
+    }
+    :root { box-sizing: border-box; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); background: #060d13; color-scheme: dark; }
+  </style>
+</head>
+<body>
+  <div id="appFrame" class="arena-frame select-none">
+    <!-- Top Header Bar -->
+    <header class="relative z-20 flex items-center justify-between px-3.5 pt-3 pb-2">
+      <div class="flex items-center gap-2">
+        <button id="backBtn" class="top-pill rounded-xl px-2.5 py-1.5 flex items-center gap-1 font-display text-sm font-bold text-slate-200 tracking-wide">
+          <span class="text-xs opacity-80">‹</span> BACK
+        </button>
+
+        <!-- Hexagonal Badge with Crown & Microphone -->
+        <div class="w-8 h-8 flex items-center justify-center shrink-0" title="FlipApp">
+          <svg viewBox="0 0 40 44" class="w-8 h-8 drop-shadow">
+            <polygon points="20,2 37,11 37,33 20,42 3,33 3,11" fill="#0f172a" stroke="#94a3b8" stroke-width="2.5" />
+            <path d="M12 18 L14 12 L18 16 L20 11 L22 16 L26 12 L28 18 Z" fill="#cbd5e1" />
+            <rect x="17" y="21" width="6" height="9" rx="3" fill="#38bdf8" />
+            <path d="M14 26 A6 6 0 0 0 26 26" fill="none" stroke="#cbd5e1" stroke-width="2" />
+            <line x1="20" y1="32" x2="20" y2="36" stroke="#cbd5e1" stroke-width="2" />
+          </svg>
+        </div>
+
+        <h1 class="font-display text-xl font-bold tracking-wide header-title-grad leading-none">
+          FlipApp
+        </h1>
+      </div>
+
+      <div class="flex items-center gap-1.5">
+        <button id="musicBtn" class="top-pill rounded-xl px-2.5 py-1.5 flex items-center gap-1 font-display text-xs font-bold text-slate-200 tracking-wider">
+          <span id="musicIcon">♪</span> <span id="musicLabel">PLAY</span>
+        </button>
+        <button id="settingsBtn" class="top-pill rounded-xl p-2 flex items-center justify-center text-slate-200" aria-label="Music & EQ Settings">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <circle cx="9" cy="7" r="2.2" fill="#0f1c28" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <circle cx="15" cy="12" r="2.2" fill="#0f1c28" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+            <circle cx="10" cy="17" r="2.2" fill="#0f1c28" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Hero Character Section -->
+    <main class="relative z-10 px-3.5 pt-1 pb-2 flex-1 flex flex-col justify-center">
+      <div class="hero-card-bg px-4 pt-5 pb-4 min-h-[435px] flex flex-col justify-between">
+        <!-- Right Side: Large Custom SVG Portrait -->
+        <div id="heroPortraitWrap" class="absolute right-[-16px] bottom-[-6px] w-[262px] h-[395px] pointer-events-none z-0 flex items-end justify-end">
+          <!-- Injected via JS -->
+        </div>
+
+        <!-- FLIP THE MIC Badge -->
+        <div class="absolute right-[68px] bottom-[90px] z-10 text-center pointer-events-none opacity-92 drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
+          <div class="font-display text-3xl font-bold leading-[0.85] text-white tracking-tight">FLIP</div>
+          <div class="font-display text-sm font-bold leading-none text-slate-100 tracking-widest mt-0.5">THE MIC</div>
+        </div>
+
+        <!-- Left Side: Text Stack -->
+        <div id="heroInfo" class="relative z-10 w-[72%] space-y-2.5">
+          <div>
+            <h2 id="fighterName" class="font-display text-[44px] font-bold leading-[0.95] text-sky-200 drop-shadow-[0_3px_12px_rgba(125,211,252,0.45)]">
+              DELLO
+            </h2>
+            <div id="fighterOverall" class="font-display text-[19px] font-bold text-white tracking-wide mt-2 drop-shadow">
+              OVERALL 90/99
+            </div>
+          </div>
+
+          <div class="text-[14px] leading-[1.35] text-slate-100 font-normal drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)] space-y-0.5">
+            <p id="fighterStats">Comedy, 113 HP, Tondo, joined 2010</p>
+            <p id="fighterAffiliations">Reppin Skwaterhawz, Mongol Unit, VBM</p>
+          </div>
+
+          <div class="pt-0.5">
+            <h3 class="font-display text-[18px] font-bold text-white leading-tight drop-shadow">TITLES</h3>
+            <p id="fighterTitle" class="text-[13.5px] text-slate-100 leading-snug drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)]">
+              Crowned “rebuttal king” at the first Ahon
+            </p>
+          </div>
+
+          <div class="pt-0.5">
+            <h3 class="font-display text-[18px] font-bold text-white leading-tight drop-shadow">YOUR GAME RECORD</h3>
+            <p id="fighterRecord" class="text-[14px] text-slate-100 leading-snug drop-shadow">0 wins, 0 losses</p>
+            <div id="recordDivider" class="h-[2px] w-full max-w-[235px] bg-gradient-to-r from-sky-400 via-sky-300/60 to-transparent rounded-full mt-1.5"></div>
+          </div>
+
+          <p id="fighterBio" class="text-[13.5px] leading-[1.35] text-slate-100 pt-0.5 drop-shadow-[0_1px_4px_rgba(0,0,0,0.95)]">
+            Known for jokes, multisyllabic rhymes and off-the-dome rebuttals since 2010.
+          </p>
+        </div>
+
+        <!-- Two Stacked Glossy Light-Blue Pill Buttons -->
+        <div class="relative z-20 flex flex-col gap-2.5 mt-4 items-start">
+          <button id="battleBtn" class="icy-btn rounded-full px-7 py-2.5 text-[18px] leading-none min-w-[205px] text-center uppercase">
+            BATTLE AS DELLO
+          </button>
+          <button id="editFaceBtn" class="icy-btn rounded-full px-7 py-2.5 text-[18px] leading-none min-w-[152px] text-center uppercase">
+            EDIT FACE
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Bottom Roster Selection Row -->
+    <section class="relative z-20 px-3 pt-2 pb-4 space-y-3.5">
+      <div id="rosterGrid" class="grid grid-cols-4 gap-2.5 items-end">
+        <!-- Injected via JS -->
+      </div>
+
+      <!-- Thin Horizontal Slider Track -->
+      <div class="px-1 pt-1">
+        <div class="slider-track">
+          <div id="sliderThumb" class="slider-thumb" style="left: 87.5%;"></div>
+        </div>
+      </div>
+
+      <!-- Bottom Bar Tip Text -->
+      <div class="text-center pt-0.5 px-2">
+        <p class="text-[12.5px] font-bold tracking-wide text-slate-200/95 drop-shadow">
+          Wordplay beats Comedy, Comedy beats Aggression, Aggression beats Wordplay.
+        </p>
+        <p class="text-[10px] text-slate-400 mt-1">Unofficial fan game. Battle lines are made up, not real quotes.</p>
+      </div>
+    </section>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="pointer-events-none fixed top-6 left-1/2 -translate-x-1/2 z-50 opacity-0 transition-opacity duration-200 bg-slate-900/95 border border-sky-400/50 text-sky-100 text-xs font-bold px-4 py-2 rounded-full shadow-xl">
+      Notification
+    </div>
+
+    <!-- Rap Battle Mini-Game Modal -->
+    <div id="battleModal" class="hidden fixed inset-0 z-40 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="modal-pop w-full max-w-[390px] bg-gradient-to-b from-[#132838] to-[#09131b] border border-sky-400/40 rounded-3xl p-5 shadow-2xl text-white">
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <h3 class="font-display text-2xl font-bold text-sky-200 tracking-wide leading-none">FLIPTOP BATTLE</h3>
+            <span id="battleRoundLabel" class="text-[11px] font-bold text-amber-300 tracking-wider uppercase">Round 1</span>
+          </div>
+          <button id="closeBattleBtn" class="text-slate-400 hover:text-white text-xl font-bold px-2">✕</button>
+        </div>
+
+        <div class="flex items-center justify-between bg-black/35 rounded-2xl p-3 border border-white/10 mb-4 gap-2">
+          <div class="flex flex-col items-center w-[44%]">
+            <div id="battlePlayerAvatar" class="w-16 h-16 rounded-xl overflow-hidden border border-sky-300/60 bg-sky-900/50"></div>
+            <span id="battlePlayerName" class="font-display text-base font-bold mt-1 text-sky-200">DELLO</span>
+            <span id="battlePlayerStyle" class="text-[11px] text-slate-300">Comedy</span>
+            <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden mt-1.5 border border-white/10">
+              <div id="battlePlayerHpBar" class="h-full bg-gradient-to-r from-emerald-500 to-sky-400 transition-all duration-300" style="width: 100%"></div>
+            </div>
+            <span id="battlePlayerHpText" class="text-[10px] font-bold text-sky-200 mt-0.5 tabular-nums">113 / 113 HP</span>
+          </div>
+
+          <div class="font-display text-2xl font-bold text-amber-400 italic shrink-0">VS</div>
+
+          <div class="flex flex-col items-center w-[44%]">
+            <div id="battleOppAvatar" class="w-16 h-16 rounded-xl overflow-hidden border border-rose-400/60 bg-rose-900/50"></div>
+            <span id="battleOppName" class="font-display text-base font-bold mt-1 text-rose-200">MHOT</span>
+            <span id="battleOppStyle" class="text-[11px] text-slate-300">Wordplay</span>
+            <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden mt-1.5 border border-white/10">
+              <div id="battleOppHpBar" class="h-full bg-gradient-to-r from-rose-500 to-amber-400 transition-all duration-300" style="width: 100%"></div>
+            </div>
+            <span id="battleOppHpText" class="text-[10px] font-bold text-rose-200 mt-0.5 tabular-nums">120 / 120 HP</span>
+          </div>
+        </div>
+
+        <div id="battleResultBox" class="text-center bg-white/5 rounded-2xl p-3 mb-4 min-h-[82px] flex flex-col items-center justify-center border border-white/10">
+          <p class="text-sm text-sky-200 font-bold">Drop your bars! Choose your style:</p>
+          <p class="text-xs text-slate-300 mt-1">Wordplay &gt; Comedy &gt; Aggression &gt; Wordplay</p>
+        </div>
+
+        <div id="battleMovesWrap" class="grid grid-cols-3 gap-2 mb-3">
+          <button data-move="Wordplay" class="battle-move-btn bg-emerald-600/80 hover:bg-emerald-500 border border-emerald-300/50 rounded-xl py-2.5 px-1 font-display text-sm font-bold tracking-wide transition active:scale-95">
+            🧠<br />WORDPLAY
+          </button>
+          <button data-move="Comedy" class="battle-move-btn bg-sky-600/80 hover:bg-sky-500 border border-sky-300/50 rounded-xl py-2.5 px-1 font-display text-sm font-bold tracking-wide transition active:scale-95">
+            😂<br />COMEDY
+          </button>
+          <button data-move="Aggression" class="battle-move-btn bg-rose-600/80 hover:bg-rose-500 border border-rose-300/50 rounded-xl py-2.5 px-1 font-display text-sm font-bold tracking-wide transition active:scale-95">
+            🔥<br />AGGRESSION
+          </button>
+        </div>
+
+        <button id="battleAgainBtn" class="hidden w-full icy-btn rounded-full py-2.5 text-base uppercase mt-1">
+          REMATCH / NEW OPPONENT
+        </button>
+      </div>
+    </div>
+
+    <!-- Edit Face Modal -->
+    <div id="editModal" class="hidden fixed inset-0 z-40 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="modal-pop w-full max-w-[360px] bg-gradient-to-b from-[#132838] to-[#09131b] border border-sky-400/40 rounded-3xl p-5 shadow-2xl text-white">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="font-display text-2xl font-bold text-sky-200 tracking-wide">EDIT FACE</h3>
+          <button id="closeEditBtn" class="text-slate-400 hover:text-white text-xl font-bold px-2">✕</button>
+        </div>
+
+        <div class="flex justify-center mb-4">
+          <div id="editPreview" class="w-40 h-44 rounded-2xl border border-white/15 bg-black/40 overflow-hidden flex items-end justify-center"></div>
+        </div>
+
+        <div class="space-y-4">
+          <div>
+            <label class="block font-display text-sm tracking-wider text-slate-300 mb-1.5">EXPRESSION</label>
+            <div class="grid grid-cols-3 gap-2">
+              <button data-expr="smile" class="expr-btn rounded-xl py-1.5 text-xs font-bold border border-white/20 bg-white/10 hover:bg-white/20">SMILE</button>
+              <button data-expr="serious" class="expr-btn rounded-xl py-1.5 text-xs font-bold border border-white/20 bg-white/10 hover:bg-white/20">SERIOUS</button>
+              <button data-expr="hype" class="expr-btn rounded-xl py-1.5 text-xs font-bold border border-white/20 bg-white/10 hover:bg-white/20">HYPE</button>
+            </div>
+          </div>
+
+          <div>
+            <label class="block font-display text-sm tracking-wider text-slate-300 mb-1.5">CAP / ACCENT COLOR</label>
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <button data-tint="#3b97e8" class="tint-btn w-8 h-8 rounded-full border-2 border-white shadow" style="background:#3b97e8"></button>
+              <button data-tint="#10b981" class="tint-btn w-8 h-8 rounded-full border-2 border-white/40 shadow" style="background:#10b981"></button>
+              <button data-tint="#f59e0b" class="tint-btn w-8 h-8 rounded-full border-2 border-white/40 shadow" style="background:#f59e0b"></button>
+              <button data-tint="#ef4444" class="tint-btn w-8 h-8 rounded-full border-2 border-white/40 shadow" style="background:#ef4444"></button>
+              <button data-tint="#a855f7" class="tint-btn w-8 h-8 rounded-full border-2 border-white/40 shadow" style="background:#a855f7"></button>
+              <button data-tint="#e2e8f0" class="tint-btn w-8 h-8 rounded-full border-2 border-white/40 shadow" style="background:#e2e8f0"></button>
+            </div>
+          </div>
+
+          <div>
+            <label class="block font-display text-sm tracking-wider text-slate-300 mb-1.5">SKIN TONE</label>
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <button data-skin="#f0c8a0" class="skin-btn w-8 h-8 rounded-full border-2 border-white/40 shadow" style="background:#f0c8a0"></button>
+              <button data-skin="#dca67e" class="skin-btn w-8 h-8 rounded-full border-2 border-white/40 shadow" style="background:#dca67e"></button>
+              <button data-skin="#c88d65" class="skin-btn w-8 h-8 rounded-full border-2 border-white/40 shadow" style="background:#c88d65"></button>
+              <button data-skin="#a66e49" class="skin-btn w-8 h-8 rounded-full border-2 border-white/40 shadow" style="background:#a66e49"></button>
+              <button data-skin="#7a4c2f" class="skin-btn w-8 h-8 rounded-full border-2 border-white/40 shadow" style="background:#7a4c2f"></button>
+            </div>
+          </div>
+        </div>
+
+        <button id="saveEditBtn" class="w-full icy-btn rounded-full py-2.5 text-base uppercase mt-5">
+          DONE
+        </button>
+      </div>
+    </div>
+
+    <!-- Bottom-Sheet Music & EQ Player Drawer -->
+    <div id="musicModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div class="modal-pop w-full max-w-[420px] bg-gradient-to-b from-[#132838] to-[#09131b] border border-sky-400/40 rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl text-white max-h-[90vh] overflow-y-auto">
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <h3 class="font-display text-2xl font-bold text-sky-200 tracking-wide leading-none">MUSIC &amp; EQ PLAYER</h3>
+            <p id="mp_sourceBadge" class="text-[11px] text-sky-300/80 mt-0.5 font-bold tracking-wider uppercase">Demo Instrumental Mode</p>
+          </div>
+          <button id="mp_closeBtn" class="text-slate-400 hover:text-white text-xl font-bold px-2">✕</button>
+        </div>
+
+        <audio id="mp_songAudio" preload="metadata"></audio>
+        <input id="mp_fileInput" type="file" accept="audio/*" class="hidden" />
+
+        <!-- Now Playing & Visualizer -->
+        <div class="bg-black/40 border border-white/10 rounded-2xl p-3 mb-3">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <div class="min-w-0">
+              <div id="mp_npTitle" class="font-display text-xl font-bold text-white truncate leading-tight">Ginto</div>
+              <div id="mp_npArtist" class="text-xs text-sky-300 font-bold truncate">Mhot • Demo Beat</div>
+            </div>
+            <button id="mp_loopBtn" class="top-pill rounded-xl px-2.5 py-1 text-[11px] font-display font-bold tracking-wider text-slate-300">
+              🔁 LOOP: <span id="mp_loopStatus">ON</span>
+            </button>
+          </div>
+
+          <div id="mp_visualizerBars" class="h-11 flex items-end gap-1 px-1 mb-2.5"></div>
+
+          <div class="space-y-1">
+            <input id="mp_seekSlider" type="range" min="0" max="100" value="0" step="0.1" class="arena-slider" />
+            <div class="flex items-center justify-between text-[11px] text-slate-300 font-bold tabular-nums">
+              <span id="mp_currentTime">0:00</span>
+              <span id="mp_duration">∞ DEMO</span>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-center gap-4 mt-3">
+            <button id="mp_prevBtn" class="top-pill w-10 h-10 rounded-full flex items-center justify-center text-base text-slate-200" title="Previous">⏮</button>
+            <button id="mp_playBtn" class="icy-btn w-14 h-14 rounded-full flex items-center justify-center text-xl leading-none" title="Play / Pause">▶</button>
+            <button id="mp_nextBtn" class="top-pill w-10 h-10 rounded-full flex items-center justify-center text-base text-slate-200" title="Next">⏭</button>
+          </div>
+        </div>
+
+        <!-- Track List -->
+        <div class="space-y-2 mb-4">
+          <div class="flex items-center justify-between">
+            <span class="font-display text-xs tracking-widest text-slate-300 uppercase">Select Track</span>
+            <span class="text-[10px] text-slate-400">Load MP3/WAV/M4A for full song</span>
+          </div>
+          <div id="mp_trackList" class="space-y-2"></div>
+        </div>
+
+        <!-- Audio Adjustments -->
+        <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="font-display text-sm font-bold tracking-wider text-sky-200">AUDIO ADJUSTMENTS</span>
+            <button id="mp_resetBtn" class="text-[11px] font-bold text-sky-300 hover:text-sky-100 underline">Reset All</button>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-[11px] font-bold text-slate-200 mb-1">
+              <span>VOLUME</span>
+              <span id="mp_volumeVal">80%</span>
+            </div>
+            <input id="mp_volumeSlider" type="range" min="0" max="100" value="80" class="arena-slider" />
+          </div>
+
+          <div>
+            <div class="flex justify-between text-[11px] font-bold text-slate-200 mb-1">
+              <span>SPEED / TEMPO</span>
+              <span id="mp_speedVal">1.00x</span>
+            </div>
+            <input id="mp_speedSlider" type="range" min="0.5" max="1.5" step="0.05" value="1" class="arena-slider" />
+          </div>
+
+          <div class="pt-1 border-t border-white/10 space-y-2.5">
+            <div class="text-[11px] font-display font-bold tracking-wider text-slate-300">3-BAND EQUALIZER</div>
+            <div class="grid grid-cols-3 gap-3">
+              <div>
+                <div class="flex justify-between text-[10px] font-bold text-slate-300 mb-1">
+                  <span>BASS</span>
+                  <span id="mp_bassVal">0dB</span>
+                </div>
+                <input id="mp_bassSlider" type="range" min="-12" max="12" step="1" value="0" class="arena-slider" />
+              </div>
+              <div>
+                <div class="flex justify-between text-[10px] font-bold text-slate-300 mb-1">
+                  <span>MID</span>
+                  <span id="mp_midVal">0dB</span>
+                </div>
+                <input id="mp_midSlider" type="range" min="-12" max="12" step="1" value="0" class="arena-slider" />
+              </div>
+              <div>
+                <div class="flex justify-between text-[10px] font-bold text-slate-300 mb-1">
+                  <span>TREBLE</span>
+                  <span id="mp_trebleVal">0dB</span>
+                </div>
+                <input id="mp_trebleSlider" type="range" min="-12" max="12" step="1" value="0" class="arena-slider" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. ROSTER DATA
+    // =========================================================================
+    const fighters = [
+      {
+        id: 'mhot',
+        name: 'Mhot',
+        overall: 97,
+        style: 'Wordplay',
+        hp: 120,
+        city: 'Cavite',
+        joined: 2016,
+        affiliations: 'Reppin Dasma, FlipTop Champ',
+        title: 'Undefeated Isabuhay 2017 Champion',
+        bio: 'Master of palindromes, double entendres, and surgical wordplay that dismantles any opponent.',
+        wins: 0,
+        losses: 0,
+        skin: '#dca67e',
+        defaultTint: '#10b981',
+        expression: 'smile',
+        glow: 'rgba(16, 185, 129, 0.35)',
+        panelTop: 'rgba(16, 185, 129, 0.28)',
+        panelBot: 'rgba(6, 40, 30, 0.72)',
+        cardBg: 'linear-gradient(180deg, #1b6d58 0%, #0d2b24 100%)',
+        divider: 'linear-gradient(90deg, #34d399, rgba(52,211,153,0.4), transparent)',
+        nameClass: 'text-emerald-200',
+        sliderPos: '12.5%',
+        bars: {
+          Wordplay: ['"Baliktaran man ang bara ko, ikaw pa rin ang talo!"', '"Walang butas ang scheme ko, parang pader ng Cavite!"'],
+          Comedy: ['"Nag-prepare ka ba o nag-copy-paste lang kagabi?"', '"Mas nakakatawa pa yung line-up mo kaysa joke ko!"'],
+          Aggression: ['"Dito ka na matatapos, walang rematch!"', '"Basag ang confidence mo sa unang round pa lang!"']
+        }
+      },
+      {
+        id: 'aklas',
+        name: 'Aklas',
+        overall: 91,
+        style: 'Aggression',
+        hp: 118,
+        city: 'Valenzuela',
+        joined: 2012,
+        affiliations: 'Reppin Uprising, Bataan',
+        title: 'Isabuhay 2013 Champion',
+        bio: 'Unpredictable stage energy, roaring delivery, and raw aggression that shakes the entire arena.',
+        wins: 0,
+        losses: 0,
+        skin: '#c88d65',
+        defaultTint: '#ef4444',
+        expression: 'hype',
+        glow: 'rgba(239, 68, 68, 0.35)',
+        panelTop: 'rgba(185, 28, 28, 0.3)',
+        panelBot: 'rgba(42, 10, 14, 0.72)',
+        cardBg: 'linear-gradient(180deg, #8b2626 0%, #2d0c0c 100%)',
+        divider: 'linear-gradient(90deg, #f87171, rgba(248,113,113,0.4), transparent)',
+        nameClass: 'text-rose-200',
+        sliderPos: '37.5%',
+        bars: {
+          Aggression: ['"SIGAW NG ARENA, DUROG KA SA LAKAS KO!"', '"WALANG TAKAS, SAKUPIN KO ANG ENTABLADO!"'],
+          Wordplay: ['"Kahit malakas ako, may double meaning pa rin yan!"', '"Hindi mo na-gets? Masyado kasing malalim!"'],
+          Comedy: ['"Tignan mo mukha mo, parang nag-lag sa stage!"', '"Huwag kang kabahan, joke lang yan... o totoo?!"']
+        }
+      },
+      {
+        id: 'tipsyd',
+        name: 'Tipsy D',
+        overall: 95,
+        style: 'Wordplay',
+        hp: 116,
+        city: 'Bataan',
+        joined: 2011,
+        affiliations: 'Reppin Shockra, Bataan',
+        title: 'Two-time Dos Por Dos Finalist',
+        bio: 'Renowned for intricate multis, punchline density, and razor-sharp angle selection.',
+        wins: 0,
+        losses: 0,
+        skin: '#dca67e',
+        defaultTint: '#f59e0b',
+        expression: 'serious',
+        glow: 'rgba(245, 158, 11, 0.35)',
+        panelTop: 'rgba(217, 119, 6, 0.3)',
+        panelBot: 'rgba(40, 22, 6, 0.72)',
+        cardBg: 'linear-gradient(180deg, #a86418 0%, #331e08 100%)',
+        divider: 'linear-gradient(90deg, #fbbf24, rgba(251,191,36,0.4), transparent)',
+        nameClass: 'text-amber-200',
+        sliderPos: '62.5%',
+        bars: {
+          Wordplay: ['"Bawat pantig may tugma, bawat linya may tama!"', '"Multisyllabic clinic ang dala ng Bataan!"'],
+          Comedy: ['"Pang-text lang yung bara mo, hindi pang-Ahon!"', '"Natawa yung crowd—sa\'yo, hindi sa joke mo!"'],
+          Aggression: ['"Dito mo mararamdaman ang bigat ng punchline!"', '"Wala kang depensa sa sunod-sunod kong atake!"']
+        }
+      },
+      {
+        id: 'dello',
+        name: 'Dello',
+        overall: 90,
+        style: 'Comedy',
+        hp: 113,
+        city: 'Tondo',
+        joined: 2010,
+        affiliations: 'Reppin Skwaterhawz, Mongol Unit, VBM',
+        title: 'Crowned “rebuttal king” at the first Ahon',
+        bio: 'Known for jokes, multisyllabic rhymes and off-the-dome rebuttals since 2010.',
+        wins: 0,
+        losses: 0,
+        skin: '#dca67e',
+        defaultTint: '#3b97e8',
+        expression: 'smile',
+        glow: 'rgba(28, 126, 214, 0.38)',
+        panelTop: 'rgba(35, 118, 188, 0.3)',
+        panelBot: 'rgba(9, 24, 38, 0.72)',
+        cardBg: 'linear-gradient(180deg, #2173b8 0%, #0b2640 100%)',
+        divider: 'linear-gradient(90deg, #38bdf8, rgba(56,189,248,0.4), transparent)',
+        nameClass: 'text-sky-200',
+        sliderPos: '87.5%',
+        bars: {
+          Comedy: ['"Rebuttal off the dome! Tawa na lang sa talo!"', '"Mas matalim pa ang punchline ko kaysa porma mo!"'],
+          Wordplay: ['"Skwaterhawz flow, smooth na multis sa mikropono!"', '"Tondo represent, bawat bara swak sa beat!"'],
+          Aggression: ['"Hindi lang puro tawa, kaya ko ring mambasag!"', '"Huwag mong subukan ang rebuttal king ng Ahon!"']
+        }
+      },
+      {"id": "sinio", "name": "Sinio", "overall": 94, "style": "Comedy", "hp": 117, "city": "Pampanga", "joined": 2011, "affiliations": "Reppin Outright, Ground Zero, Real Jokes Clothing", "title": "Known as FlipTop’s “joke king”", "bio": "Comedic bars that stick, written or freestyle.", "wins": 0, "losses": 0, "skin": "#dca67e", "defaultTint": "#a855f7", "expression": "smile", "glow": "rgba(168,85,247,0.35)", "panelTop": "rgba(168,85,247,0.28)", "panelBot": "rgba(9,24,38,0.72)", "cardBg": "linear-gradient(180deg, #a855f7 0%, #2e1048 100%)", "divider": "linear-gradient(90deg, #a855f7, transparent)", "nameClass": "text-sky-100", "sliderPos": "12.5%", "bars": {"Wordplay": ["Sinio lands a layered multi-rhyme scheme!", "Sinio flips a double meaning!"], "Comedy": ["Sinio lands the punchline and the crowd cracks up!", "Sinio turns a setup into a huge laugh!"], "Aggression": ["Sinio turns up the pressure!", "Sinio closes the round with a heavy haymaker!"]}},
+      {"id": "loonie", "name": "Loonie", "overall": 98, "style": "Wordplay", "hp": 120, "city": "Pasig/Cebu", "joined": 2010, "affiliations": "Reppin Stick Figgas, Brgy. Tibay, Konektado", "title": "Isabuhay 2016 Champion", "bio": "Famous for his signature multisyllabic rhymes.", "wins": 0, "losses": 0, "skin": "#dca67e", "defaultTint": "#0ea5a4", "expression": "serious", "glow": "rgba(14,165,164,0.35)", "panelTop": "rgba(14,165,164,0.28)", "panelBot": "rgba(9,24,38,0.72)", "cardBg": "linear-gradient(180deg, #0ea5a4 0%, #063334 100%)", "divider": "linear-gradient(90deg, #0ea5a4, transparent)", "nameClass": "text-sky-100", "sliderPos": "37.5%", "bars": {"Wordplay": ["Loonie lands a layered multi-rhyme scheme!", "Loonie flips a double meaning!"], "Comedy": ["Loonie lands the punchline and the crowd cracks up!", "Loonie turns a setup into a huge laugh!"], "Aggression": ["Loonie turns up the pressure!", "Loonie closes the round with a heavy haymaker!"]}},
+      {"id": "poison13", "name": "Poison 13", "overall": 96, "style": "Wordplay", "hp": 118, "city": "Bataan", "joined": 2015, "affiliations": "Reppin 3GS, Rhyming in Tandem, TLNR", "title": "Isabuhay 2026 Champion", "bio": "Creative bars and jokes in multisyllabic rhymes; adapts to any style.", "wins": 0, "losses": 0, "skin": "#dca67e", "defaultTint": "#65a30d", "expression": "serious", "glow": "rgba(101,163,13,0.35)", "panelTop": "rgba(101,163,13,0.28)", "panelBot": "rgba(9,24,38,0.72)", "cardBg": "linear-gradient(180deg, #65a30d 0%, #1c2e05 100%)", "divider": "linear-gradient(90deg, #65a30d, transparent)", "nameClass": "text-sky-100", "sliderPos": "62.5%", "bars": {"Wordplay": ["Poison 13 lands a layered multi-rhyme scheme!", "Poison 13 flips a double meaning!"], "Comedy": ["Poison 13 lands the punchline and the crowd cracks up!", "Poison 13 turns a setup into a huge laugh!"], "Aggression": ["Poison 13 turns up the pressure!", "Poison 13 closes the round with a heavy haymaker!"]}},
+      {"id": "sixththreat", "name": "Sixth Threat", "overall": 95, "style": "Aggression", "hp": 119, "city": "Davao", "joined": 2015, "affiliations": "Reppin 3 Digitz", "title": "Isabuhay 2019 Champion", "bio": "First emcee from Mindanao to win Isabuhay.", "wins": 0, "losses": 0, "skin": "#dca67e", "defaultTint": "#e11d48", "expression": "serious", "glow": "rgba(225,29,72,0.35)", "panelTop": "rgba(225,29,72,0.28)", "panelBot": "rgba(9,24,38,0.72)", "cardBg": "linear-gradient(180deg, #e11d48 0%, #3f0715 100%)", "divider": "linear-gradient(90deg, #e11d48, transparent)", "nameClass": "text-sky-100", "sliderPos": "87.5%", "bars": {"Wordplay": ["Sixth Threat lands a layered multi-rhyme scheme!", "Sixth Threat flips a double meaning!"], "Comedy": ["Sixth Threat lands the punchline and the crowd cracks up!", "Sixth Threat turns a setup into a huge laugh!"], "Aggression": ["Sixth Threat turns up the pressure!", "Sixth Threat closes the round with a heavy haymaker!"]}}
+    ];
+
+    let selectedId = 'dello';
+    const DECK = {"Wordplay": ["Ang pangarap mong korona, hanggang guhit lang sa papel; ako ang hari, ikaw ang pahina na pinupunit ko sa libel.", "Sabi mo malalim ka, pero sa linya mo ako'y nababaw; parang balon na walang tubig, puro alingawngaw.", "Bawat bara ko may susi, bawat susi may pinto; ikaw nakakandado pa rin sa luma mong istilo.", "Ang tugma mo'y pilit, parang sapatos na masikip; ang tugma ko'y swabe, pati hurado napapaisip.", "Ako ang tuldok sa dulo ng mahaba mong kuwento; tapos ka na, hindi mo pa alam ang punto.", "Kung letra ang labanan, ubos na ang abakada mo; A pa lang ang sagot ko, Z na agad ang kaba mo.", "Naghanda ka ng bala, pero blangko ang laman; ang sa akin isang salita, dalawa ang tinatamaan.", "Ang flow mo parang trapik, hinto, andar, hinto; ang flow ko parang baha, pasok hanggang kuwarto.", "Tinimbang ko ang bars mo, kulang pa sa isang guhit; kahit dayain ang timbangan, hindi ka pa rin sulit.", "Ikaw ay salamin, kopya lang ang pinapakita; ako ang mukha na ginagaya mo tuwing umaga.", "Ang bara mo parang load, ubos bago pa makatawag.", "Sulat mo lapis lang, kaya ang dali mong burahin.", "Hari ka raw? Sa baraha ka lang may korona.", "Matalas ka raw, pero pantasa lang pala ang dala.", "Akala mo alas ka, sa dulo ikaw ang natalo sa baraha.", "Ang tugma mo parang tsinelas na magkaiba ang pares.", "Notebook mo makapal, pero laman puro margin.", "Puro ka taas ng kamay, wala namang taas ang antas.", "Ang rhyme mo nakatali, ang rhyme ko nakakakalas.", "Linya mo tuwid na daan, kaya alam ko na ang dulo."], "Comedy": ["Ang ganda ng sulat mo... (pause) ...sayang, ikaw ang nagbasa.", "Sabi mo idol ka ng bayan. Anong bayan? Bayad-center?", "Nag-research ka tungkol sa akin? Salamat, ikaw lang ang may oras.", "Ang tapang ng porma mo, pero yung boses mo nagpapaalam pa kay mama.", "Huwag kang mag-alala sa choke, sanay na kami. Season 5 na 'yan.", "Pinaghandaan mo 'ko ng tatlong buwan? Ako, tatlong tulog lang.", "Yung punchline mo parang delivery rider: naligaw, hindi na dumating.", "Pinalakpakan ka kanina... kasi tapos ka na.", "Sa hina ng bara mo, yung judge nag-order muna ng milk tea.", "Lodi, ang lalim mo! Kasing lalim ng platito.", "Sa hina ng punchline mo, pati mic nagtanong kung naka-on ba siya.", "Nag-ensayo ka raw sa salamin? Pati salamin, tumalikod.", "Ang baon mong linya, parang ulam sa katapusan: paulit-ulit at tinipid.", "Choke ka na naman? Tubig muna, idol, libre ko pa ang baso.", "Ang tagal mong nag-isip, nakapag-rice cooker na ako, luto na, nakakain na.", "Yung crowd nag-ingay nung turn mo, kasi may nagtitinda ng balot.", "Porma mo pang-champion, bars mo pang-group project na ikaw ang walang ambag.", "Sabi mo lulunurin mo ako? Eh sa tabo ka nga lang marunong lumangoy.", "Ang joke mo parang load na expired: hindi pumasok, sayang pa ang bayad.", "Pati nanonood sa YouTube, nag-skip na. Buti pa ang ads, tinapos.", "Kinabisado mo buong gabi, nakalimutan mo pa rin!", "Yung joke mo, pati echo ayaw ulitin.", "Ang haba ng pause mo, nakapagkape na ang hurado.", "Kumpiyansa mo naka-unli, laman naka-piso WiFi.", "Fans mo dalawa: nanay mo at yung nagwawalis.", "Sigaw ka nang sigaw, nagtitinda ka ba ng taho?", "Humingi ka ng time, akala ko ORAS mo na umuwi.", "Bara mo parang tinapay kahapon, matigas na, wala pang palaman.", "Nag-rebuttal ka pa, sarili mo lang tinamaan.", "Ang intro mo ang haba, natapos na yung sinaing ko."], "Aggression": ["Tumayo ka nang tuwid, dahil pagbagsak mo, rinig hanggang kabilang bayan!", "Hindi ako nandito para makipagkaibigan, nandito ako para tapusin ang usapan!", "Isang round pa lang 'to, nanginginig na ang tuhod mo!", "Ang entablado akin, bisita ka lang, umuwi ka nang maaga!", "Bawat sigaw ko lindol, bawat linya ko bagyo, wala kang masisilungan!", "Ilabas mo na lahat, dahil pagkatapos ko, wala ka nang ibabalik!", "Ako ang huling boses na maririnig mo bago ka matahimik!", "Matapang ka sa chat, pero sa harap ko, seen ka lang!", "Walang awa, walang preno, diretso ang banat hanggang dulo!", "Isulat mo ang petsa ngayon, dito natapos ang yabang mo!", "Umatras ka na habang may daan pa!", "Lunukin mo lahat ng yabang mo ngayong gabi!", "Boses mo nanginginig na, umpisa pa lang!", "Tapos na ang warm-up, ngayon ka na masusunog!", "Harapin mo ako, huwag sa sahig ang tingin!", "Itong round na 'to, wala kang mapagtataguan!", "Ang ingay mo kanina, bakit ngayon pabulong ka na?", "Kumapit ka sa mic, dahil liliparin ka nito!", "Hindi mo kaya ang bigat, bitawan mo na ang laban!", "Huling bara na 'to, pagkatapos nito, uwian na!"]};
+    const KEYS = ['wins','losses','expression','defaultTint','skin'];
+    try {
+      const d = JSON.parse(localStorage.getItem('flipapp2') || '{}');
+      fighters.forEach(f => KEYS.forEach(k => { if (d[f.id] && d[f.id][k] !== undefined) f[k] = d[f.id][k]; }));
+    } catch (e) {}
+
+    function getSelectedFighter() {
+      return fighters.find(f => f.id === selectedId) || fighters[3];
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2100);
+    }
+
+    // =========================================================================
+    // 2. CUSTOM SVG PORTRAITS
+    // =========================================================================
+    function generatePortraitSVG(fighter, mode = 'hero') {
+      const tint = fighter.defaultTint || '#3b97e8';
+      const skin = fighter.skin || '#dca67e';
+      const expr = fighter.expression || 'smile';
+
+      let mouthPath = '';
+      let browLeft = '';
+      let browRight = '';
+      if (expr === 'smile') {
+        mouthPath = '<path d="M84 134 Q100 146 116 134 Q112 141 100 142 Q88 141 84 134 Z" fill="#fff" stroke="#4a2c2a" stroke-width="2"/>';
+        browLeft = '<path d="M72 95 Q82 88 92 94" stroke="#1e1b18" stroke-width="4" stroke-linecap="round" fill="none"/>';
+        browRight = '<path d="M108 94 Q118 88 128 95" stroke="#1e1b18" stroke-width="4" stroke-linecap="round" fill="none"/>';
+      } else if (expr === 'serious') {
+        mouthPath = '<path d="M87 137 L113 136" stroke="#4a2c2a" stroke-width="3.5" stroke-linecap="round"/>';
+        browLeft = '<path d="M73 94 L92 98" stroke="#1e1b18" stroke-width="4" stroke-linecap="round"/>';
+        browRight = '<path d="M108 98 L127 94" stroke="#1e1b18" stroke-width="4" stroke-linecap="round"/>';
+      } else {
+        mouthPath = '<path d="M82 132 Q100 152 118 132 Z" fill="#7f1d1d" stroke="#2c1614" stroke-width="2.5"/><path d="M85 133 L115 133 L113 137 L87 137 Z" fill="#ffffff"/>';
+        browLeft = '<path d="M71 91 L92 99" stroke="#1e1b18" stroke-width="4.5" stroke-linecap="round"/>';
+        browRight = '<path d="M108 99 L129 91" stroke="#1e1b18" stroke-width="4.5" stroke-linecap="round"/>';
+      }
+
+      let headgear = '';
+      let facialHair = '';
+      const shirtColor = tint;
+      const chainSVG = `
+        <path d="M68 178 Q100 218 132 178" fill="none" stroke="#eab308" stroke-width="5" stroke-dasharray="6 4"/>
+        <polygon points="100,202 110,213 100,224 90,213" fill="#e0f2fe" stroke="#38bdf8" stroke-width="2"/>
+      `;
+
+      if (fighter.id === 'mhot') {
+        headgear = `
+          <circle cx="100" cy="40" r="14" fill="#1e1b18"/>
+          <path d="M62 84 Q100 42 138 84 L138 96 Q100 72 62 96 Z" fill="#1e1b18"/>
+          <path d="M88 43 Q100 37 112 43" fill="none" stroke="${tint}" stroke-width="4"/>
+        `;
+      } else if (fighter.id === 'aklas') {
+        headgear = `
+          <path d="M56 95 Q52 46 100 44 Q148 46 144 95 L152 176 L132 172 L134 94 Q100 70 66 94 L68 172 L48 176 Z" fill="#1c1917"/>
+          <path d="M66 80 Q100 66 134 80" fill="none" stroke="${tint}" stroke-width="4"/>
+        `;
+        facialHair = `
+          <path d="M64 114 Q62 154 100 162 Q138 154 136 114 Q128 140 100 144 Q72 140 64 114 Z" fill="#1c1917" opacity="0.92"/>
+          <path d="M84 126 Q100 121 116 126" fill="none" stroke="#1c1917" stroke-width="5" stroke-linecap="round"/>
+        `;
+      } else if (fighter.id === 'tipsyd') {
+        headgear = `
+          <path d="M58 84 Q100 36 142 84 Z" fill="${tint}" stroke="#0f172a" stroke-width="2"/>
+          <path d="M46 86 Q100 70 154 86 L146 92 Q100 78 54 92 Z" fill="#0f172a"/>
+          <polygon points="100,52 110,64 100,76 90,64" fill="#fef3c7"/>
+        `;
+        facialHair = `
+          <path d="M66 120 Q68 156 100 160 Q132 156 134 120 Q126 144 100 146 Q74 144 66 120 Z" fill="#1c1917" opacity="0.88"/>
+        `;
+      } else {
+        // Dello (blue cap with white diamond)
+        headgear = `
+          <path d="M58 82 Q100 34 142 82 Z" fill="${tint}" stroke="#0f172a" stroke-width="2"/>
+          <path d="M45 84 Q100 68 158 84 L148 90 Q100 76 52 90 Z" fill="#0f172a"/>
+          <polygon points="100,48 111,62 100,76 89,62" fill="#e0f2fe"/>
+          <circle cx="100" cy="40" r="4" fill="#0f172a"/>
+        `;
+      }
+
+      const micSVG = mode === 'hero' ? `
+        <g transform="translate(115, 165) rotate(-14)">
+          <rect x="6" y="18" width="12" height="58" rx="4" fill="#1e293b"/>
+          <circle cx="12" cy="14" r="14" fill="#cbd5e1" stroke="#475569" stroke-width="2.5"/>
+          <line x1="2" y1="6" x2="22" y2="22" stroke="#64748b" stroke-width="2"/>
+          <line x1="22" y1="6" x2="2" y2="22" stroke="#64748b" stroke-width="2"/>
+          <circle cx="12" cy="48" r="12" fill="${skin}" stroke="#8a5a3c" stroke-width="1.5"/>
+          <circle cx="12" cy="70" r="10" fill="none" stroke="#eab308" stroke-width="3"/>
+        </g>
+      ` : '';
+
+      const viewBox = mode === 'hero' ? '0 0 210 270' : '25 25 150 165';
+
+      return `
+        <svg viewBox="${viewBox}" class="w-full h-full drop-shadow-[0_8px_18px_rgba(0,0,0,0.65)]" preserveAspectRatio="xMidYMax meet">
+          <path d="M35 270 L48 190 Q100 168 152 190 L165 270 Z" fill="${shirtColor}" stroke="#0f172a" stroke-width="3"/>
+          <path d="M48 190 Q100 220 152 190 L152 210 Q100 240 48 210 Z" fill="#0f172a" opacity="0.22"/>
+          <rect x="84" y="148" width="32" height="36" rx="10" fill="${skin}"/>
+          <path d="M84 156 Q100 166 116 156 L116 148 L84 148 Z" fill="#000" opacity="0.16"/>
+          ${chainSVG}
+          <ellipse cx="62" cy="112" rx="10" ry="15" fill="${skin}" stroke="#8a5a3c" stroke-width="1.5"/>
+          <ellipse cx="138" cy="112" rx="10" ry="15" fill="${skin}" stroke="#8a5a3c" stroke-width="1.5"/>
+          <path d="M62 96 Q62 156 100 160 Q138 156 138 96 Q138 58 100 58 Q62 58 62 96 Z" fill="${skin}" stroke="#7c4d2f" stroke-width="1.5"/>
+          <ellipse cx="78" cy="122" rx="9" ry="5" fill="#e11d48" opacity="0.14"/>
+          <ellipse cx="122" cy="122" rx="9" ry="5" fill="#e11d48" opacity="0.14"/>
+          <path d="M100 100 L96 122 Q100 126 106 122" fill="none" stroke="#8a5a3c" stroke-width="2.5" stroke-linecap="round"/>
+          <ellipse cx="82" cy="108" rx="9" ry="6" fill="#fff"/>
+          <circle cx="82" cy="108" r="4" fill="#18181b"/>
+          <circle cx="83.5" cy="106.5" r="1.4" fill="#fff"/>
+          <ellipse cx="118" cy="108" rx="9" ry="6" fill="#fff"/>
+          <circle cx="118" cy="108" r="4" fill="#18181b"/>
+          <circle cx="119.5" cy="106.5" r="1.4" fill="#fff"/>
+          ${browLeft}
+          ${browRight}
+          ${facialHair}
+          ${mouthPath}
+          ${headgear}
+          ${micSVG}
+        </svg>
+      `;
+    }
+
+    // =========================================================================
+    // 3. RENDER HERO & ROSTER
+    // =========================================================================
+    function renderHero(animate = true) {
+      try { localStorage.setItem('flipapp2', JSON.stringify(Object.fromEntries(fighters.map(f => [f.id, Object.fromEntries(KEYS.map(k => [k, f[k]]))])))); } catch (e) {}
+      const f = getSelectedFighter();
+      const frame = document.getElementById('appFrame');
+      frame.style.setProperty('--hero-glow', f.glow);
+      frame.style.setProperty('--hero-panel-top', f.panelTop);
+      frame.style.setProperty('--hero-panel-bot', f.panelBot);
+
+      const nameEl = document.getElementById('fighterName');
+      nameEl.textContent = f.name.toUpperCase();
+      nameEl.className = `font-display text-[44px] font-bold leading-[0.95] drop-shadow-[0_3px_12px_rgba(125,211,252,0.45)] ${f.nameClass}`;
+
+      document.getElementById('fighterOverall').textContent = `OVERALL ${f.overall}/99`;
+      document.getElementById('fighterStats').textContent = `${f.style}, ${f.hp} HP, ${f.city}, joined ${f.joined}`;
+      document.getElementById('fighterAffiliations').textContent = f.affiliations;
+      document.getElementById('fighterTitle').textContent = f.title;
+      document.getElementById('fighterRecord').textContent = `${f.wins} win${f.wins === 1 ? '' : 's'}, ${f.losses} loss${f.losses === 1 ? '' : 'es'}`;
+      document.getElementById('recordDivider').style.background = f.divider;
+      document.getElementById('fighterBio').textContent = f.bio;
+      document.getElementById('battleBtn').textContent = `BATTLE AS ${f.name.toUpperCase()}`;
+      document.getElementById('sliderThumb').style.left = f.sliderPos;
+
+      const portraitWrap = document.getElementById('heroPortraitWrap');
+      portraitWrap.innerHTML = generatePortraitSVG(f, 'hero');
+
+      if (animate) {
+        const info = document.getElementById('heroInfo');
+        info.classList.remove('animate-hero');
+        portraitWrap.classList.remove('animate-portrait');
+        void info.offsetWidth;
+        info.classList.add('animate-hero');
+        portraitWrap.classList.add('animate-portrait');
+      }
+    }
+
+    function renderRoster() {
+      const grid = document.getElementById('rosterGrid');
+      grid.innerHTML = fighters.map(f => {
+        const isSel = f.id === selectedId;
+        return `
+          <div class="flex flex-col items-center">
+            <div class="roster-card w-full ${isSel ? 'selected' : ''}" data-fighter-id="${f.id}">
+              <div class="roster-card-inner" style="background: ${f.cardBg}">
+                <div class="w-full h-full flex items-end justify-center pt-1">
+                  ${generatePortraitSVG(f, 'mini')}
+                </div>
+                <span class="absolute bottom-1 right-1 bg-slate-950/90 border border-white/25 text-white font-display text-[13px] font-bold px-1.5 py-0.5 rounded-md leading-none shadow">
+                  ${f.overall}
+                </span>
+              </div>
+            </div>
+            <span class="font-display text-[13px] font-bold mt-1.5 tracking-wide ${isSel ? 'text-white' : 'text-slate-300'}">
+              ${f.name}
+            </span>
+          </div>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.roster-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const id = card.getAttribute('data-fighter-id');
+          if (id === selectedId) return;
+          selectedId = id;
+          renderHero(true);
+          renderRoster();
+          if (window.__playSelectFx) window.__playSelectFx();
+        });
+      });
+    }
+
+    // =========================================================================
+    // 4. RAP BATTLE MINI-GAME
+    // =========================================================================
+    let currentOpponent = null;
+    let battlePlayerHp = 100;
+    let battleOppHp = 100;
+    let battleRound = 1;
+    let battleOver = false;
+
+    function updateBattleHpUI(player, opp) {
+      const pPct = Math.max(0, Math.min(100, (battlePlayerHp / player.hp) * 100));
+      const oPct = Math.max(0, Math.min(100, (battleOppHp / opp.hp) * 100));
+      document.getElementById('battlePlayerHpBar').style.width = `${pPct}%`;
+      document.getElementById('battleOppHpBar').style.width = `${oPct}%`;
+      document.getElementById('battlePlayerHpText').textContent = `${Math.max(0, battlePlayerHp)} / ${player.hp} HP`;
+      document.getElementById('battleOppHpText').textContent = `${Math.max(0, battleOppHp)} / ${opp.hp} HP`;
+      document.getElementById('battleRoundLabel').textContent = battleOver ? 'Battle Finished' : `Round ${battleRound}`;
+    }
+
+    function openBattleModal() {
+      const player = getSelectedFighter();
+      const others = fighters.filter(f => f.id !== player.id);
+      currentOpponent = others[Math.floor(Math.random() * others.length)];
+      battlePlayerHp = player.hp;
+      battleOppHp = currentOpponent.hp;
+      battleRound = 1;
+      battleOver = false;
+
+      document.getElementById('battlePlayerName').textContent = player.name.toUpperCase();
+      document.getElementById('battlePlayerStyle').textContent = player.style;
+      document.getElementById('battlePlayerAvatar').innerHTML = generatePortraitSVG(player, 'mini');
+
+      document.getElementById('battleOppName').textContent = currentOpponent.name.toUpperCase();
+      document.getElementById('battleOppStyle').textContent = currentOpponent.style;
+      document.getElementById('battleOppAvatar').innerHTML = generatePortraitSVG(currentOpponent, 'mini');
+
+      updateBattleHpUI(player, currentOpponent);
+
+      document.getElementById('battleResultBox').innerHTML = `
+        <p class="text-sm text-sky-200 font-bold">Drop your bars! Choose your style:</p>
+        <p class="text-xs text-slate-300 mt-1">Wordplay &gt; Comedy &gt; Aggression &gt; Wordplay</p>
+      `;
+      document.getElementById('battleMovesWrap').classList.remove('hidden');
+      document.getElementById('battleAgainBtn').classList.add('hidden');
+      document.getElementById('battleModal').classList.remove('hidden');
+    }
+
+    function showLines(move) {
+      if (battleOver || !currentOpponent) return;
+      const box = document.getElementById('battleResultBox');
+      const DELIVERY = { sinio: 'Joke king: kalmado sa setup, pause, sabay pasabog ng punchline.', loonie: 'Sunod-sunod na multis, malinis ang bigkas.', poison13: 'Jokes na naka-multis, bumabagay sa kalaban.', sixththreat: 'Mabilis na multis at pabago-bagong flow.', mhot: 'Surgical na wordplay, kontrolado ang tono.', aklas: 'Sigaw at buong enerhiya sa entablado.', tipsyd: 'Siksik na punchline at matalas na anggulo.', dello: 'Pabiro at mabilis mag-rebuttal.' };
+      box.innerHTML = '<p class="text-sm font-bold text-sky-200">Pumili ng linya (' + move + ')</p><p class="text-[11px] text-amber-200 mb-2">Delivery: ' + (DELIVERY[selectedId] || '') + '</p>';
+      const list = document.createElement('div');
+      list.className = 'w-full max-h-52 overflow-y-auto space-y-1.5';
+      DECK[move].forEach(line => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'w-full text-left text-xs rounded-lg border border-white/15 bg-white/10 px-2.5 py-2 active:scale-95';
+        b.textContent = line;
+        b.addEventListener('click', () => resolveBattleRound(move, line));
+        list.appendChild(b);
+      });
+      box.appendChild(list);
+    }
+
+    function resolveBattleRound(playerMove, chosenLine) {
+      if (battleOver || !currentOpponent) return;
+      const player = getSelectedFighter();
+      const moves = ['Wordplay', 'Comedy', 'Aggression'];
+      const oppMove = moves[Math.floor(Math.random() * moves.length)];
+
+      const box = document.getElementById('battleResultBox');
+      let outcome = 'draw';
+      if (playerMove === oppMove) {
+        outcome = 'draw';
+      } else if (
+        (playerMove === 'Wordplay' && oppMove === 'Comedy') ||
+        (playerMove === 'Comedy' && oppMove === 'Aggression') ||
+        (playerMove === 'Aggression' && oppMove === 'Wordplay')
+      ) {
+        outcome = 'win';
+      } else {
+        outcome = 'loss';
+      }
+
+      const styleBonusP = playerMove === player.style ? 6 : 0;
+      const styleBonusO = oppMove === currentOpponent.style ? 6 : 0;
+
+      if (outcome === 'win') {
+        const dmg = 34 + styleBonusP + Math.floor(Math.random() * 10);
+        battleOppHp = Math.max(0, battleOppHp - dmg);
+        const barLine = chosenLine;
+        box.innerHTML = `
+          <div class="font-display text-lg font-bold text-emerald-400">DIRECT HIT! -${dmg} HP</div>
+          <p class="text-[11px] text-sky-100 italic mt-0.5">${barLine}</p>
+          <p class="text-[10px] text-slate-300 mt-1">${playerMove} beat ${currentOpponent.name}'s ${oppMove}.</p>
+        `;
+      } else if (outcome === 'loss') {
+        const dmg = 30 + styleBonusO + Math.floor(Math.random() * 10);
+        battlePlayerHp = Math.max(0, battlePlayerHp - dmg);
+        const barLine = DECK[oppMove][Math.floor(Math.random() * DECK[oppMove].length)];
+        box.innerHTML = `
+          <div class="font-display text-lg font-bold text-rose-400">COUNTERED! -${dmg} HP</div>
+          <p class="text-[11px] text-rose-100 italic mt-0.5">${barLine}</p>
+          <p class="text-[10px] text-slate-300 mt-1">${currentOpponent.name}'s ${oppMove} beat your ${playerMove}.</p>
+        `;
+      } else {
+        const chip = 12;
+        battleOppHp = Math.max(0, battleOppHp - chip);
+        battlePlayerHp = Math.max(0, battlePlayerHp - chip);
+        box.innerHTML = `
+          <div class="font-display text-lg font-bold text-amber-300">BAR CLASH! -${chip} HP EACH</div>
+          <p class="text-xs text-slate-200 mt-1">Both emcees dropped ${playerMove}. Crowd goes wild!</p>
+        `;
+      }
+
+      if (battleOppHp <= 0 && battlePlayerHp <= 0) {
+        battleOver = true;
+        box.innerHTML += `<div class="font-display text-base font-bold text-amber-300 mt-1.5">DOUBLE KO — DRAW!</div>`;
+      } else if (battleOppHp <= 0) {
+        battleOver = true;
+        player.wins += 1;
+        box.innerHTML += `<div class="font-display text-base font-bold text-emerald-300 mt-1.5">🏆 ${player.name.toUpperCase()} WINS!</div>`;
+        renderHero(false);
+      } else if (battlePlayerHp <= 0) {
+        battleOver = true;
+        player.losses += 1;
+        box.innerHTML += `<div class="font-display text-base font-bold text-rose-300 mt-1.5">💀 ${currentOpponent.name.toUpperCase()} WINS!</div>`;
+        renderHero(false);
+      } else {
+        battleRound += 1;
+      }
+
+      updateBattleHpUI(player, currentOpponent);
+
+      if (battleOver) {
+        document.getElementById('battleMovesWrap').classList.add('hidden');
+        document.getElementById('battleAgainBtn').classList.remove('hidden');
+      }
+    }
+
+    // =========================================================================
+    // 5. EDIT FACE MODAL
+    // =========================================================================
+    function openEditModal() {
+      const f = getSelectedFighter();
+      document.getElementById('editPreview').innerHTML = generatePortraitSVG(f, 'mini');
+      document.getElementById('editModal').classList.remove('hidden');
+    }
+
+    function updateEditPreview() {
+      const f = getSelectedFighter();
+      document.getElementById('editPreview').innerHTML = generatePortraitSVG(f, 'mini');
+      renderHero(false);
+      renderRoster();
+    }
+
+    // Core Event Listeners
+    document.getElementById('backBtn').addEventListener('click', () => showToast('Arena Select Menu'));
+    document.getElementById('battleBtn').addEventListener('click', openBattleModal);
+    document.getElementById('closeBattleBtn').addEventListener('click', () => {
+      document.getElementById('battleModal').classList.add('hidden');
+    });
+    document.getElementById('battleAgainBtn').addEventListener('click', openBattleModal);
+    document.querySelectorAll('.battle-move-btn').forEach(btn => {
+      btn.addEventListener('click', () => showLines(btn.dataset.move));
+    });
+
+    document.getElementById('editFaceBtn').addEventListener('click', openEditModal);
+    document.getElementById('closeEditBtn').addEventListener('click', () => {
+      document.getElementById('editModal').classList.add('hidden');
+    });
+    document.getElementById('saveEditBtn').addEventListener('click', () => {
+      document.getElementById('editModal').classList.add('hidden');
+      showToast('Look updated!');
+    });
+
+    document.querySelectorAll('.expr-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        getSelectedFighter().expression = btn.dataset.expr;
+        updateEditPreview();
+      });
+    });
+
+    document.querySelectorAll('.tint-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        getSelectedFighter().defaultTint = btn.dataset.tint;
+        updateEditPreview();
+      });
+    });
+
+    document.querySelectorAll('.skin-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        getSelectedFighter().skin = btn.dataset.skin;
+        updateEditPreview();
+      });
+    });
+
+    // =========================================================================
+    // 6. ISOLATED MUSIC & EQ PLAYER (GINTO - MHOT & BALEWALA - LOONIE)
+    // =========================================================================
+    (function initMusicPlayer() {
+      const mpTracks = [
+        {
+          id: 'ginto',
+          title: 'Ginto',
+          artist: 'Mhot',
+          bpm: 88,
+          kick:      [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0],
+          snare:     [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1],
+          hat:       [1, 0, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 1, 0, 1, 0],
+          bassNotes: [65.41, 0, 65.41, 0, 58.27, 0, 0, 0, 55.00, 0, 55.00, 0, 49.00, 0, 0, 0],
+          fileUrl: null,
+          fileName: null
+        },
+        {
+          id: 'balewala',
+          title: 'Balewala',
+          artist: 'Loonie',
+          bpm: 96,
+          kick:      [1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0],
+          snare:     [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
+          hat:       [1, 1, 1, 0, 1, 0, 1, 1, 1, 1, 1, 0, 1, 0, 1, 1],
+          bassNotes: [82.41, 0, 0, 82.41, 0, 0, 73.42, 0, 65.41, 0, 0, 65.41, 0, 73.42, 0, 0],
+          fileUrl: null,
+          fileName: null
+        }
+      ];
+
+      let currentIdx = 0;
+      let audioCtx = null;
+      let masterGain = null;
+      let bassFilter = null;
+      let midFilter = null;
+      let trebleFilter = null;
+      let analyser = null;
+      let mediaSource = null;
+
+      let isPlaying = false;
+      let isLooping = true;
+      let beatTimer = null;
+      let beatStep = 0;
+      let vizRaf = null;
+      let pendingUploadIdx = 0;
+
+      let vol = 0.8;
+      let speed = 1.0;
+      let eqBass = 0;
+      let eqMid = 0;
+      let eqTreble = 0;
+
+      const songAudio = document.getElementById('mp_songAudio');
+      const fileInput = document.getElementById('mp_fileInput');
+      songAudio.loop = true;
+
+      function fmtTime(sec) {
+        if (!isFinite(sec) || sec < 0) return '0:00';
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60);
+        return `${m}:${s < 10 ? '0' : ''}${s}`;
+      }
+
+      function ensureAudio() {
+        try {
+          if (!audioCtx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return false;
+            audioCtx = new AC();
+
+            bassFilter = audioCtx.createBiquadFilter();
+            bassFilter.type = 'lowshelf';
+            bassFilter.frequency.value = 120;
+            bassFilter.gain.value = eqBass;
+
+            midFilter = audioCtx.createBiquadFilter();
+            midFilter.type = 'peaking';
+            midFilter.frequency.value = 1000;
+            midFilter.Q.value = 1;
+            midFilter.gain.value = eqMid;
+
+            trebleFilter = audioCtx.createBiquadFilter();
+            trebleFilter.type = 'highshelf';
+            trebleFilter.frequency.value = 4000;
+            trebleFilter.gain.value = eqTreble;
+
+            masterGain = audioCtx.createGain();
+            masterGain.gain.value = vol;
+
+            analyser = audioCtx.createAnalyser();
+            analyser.fftSize = 64;
+
+            bassFilter.connect(midFilter);
+            midFilter.connect(trebleFilter);
+            trebleFilter.connect(masterGain);
+            masterGain.connect(analyser);
+            analyser.connect(audioCtx.destination);
+          }
+
+          if (!mediaSource && songAudio) {
+            try {
+              mediaSource = audioCtx.createMediaElementSource(songAudio);
+              mediaSource.connect(bassFilter);
+            } catch (e) {}
+          }
+
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume().catch(() => {});
+          }
+          return true;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      window.__playSelectFx = function() {
+        try {
+          if (!audioCtx || audioCtx.state !== 'running') return;
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(860, now + 0.06);
+          gain.gain.setValueAtTime(0.06, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.08);
+        } catch (e) {}
+      };
+
+      function playKick(t) {
+        try {
+          const osc = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          osc.frequency.setValueAtTime(140, t);
+          osc.frequency.exponentialRampToValueAtTime(36, t + 0.14);
+          g.gain.setValueAtTime(0.5, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.24);
+          osc.connect(g); g.connect(bassFilter);
+          osc.start(t); osc.stop(t + 0.25);
+        } catch (e) {}
+      }
+
+      function playSnare(t) {
+        try {
+          const len = Math.floor(audioCtx.sampleRate * 0.12);
+          const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+          const d = buf.getChannelData(0);
+          for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+          const n = audioCtx.createBufferSource(); n.buffer = buf;
+          const f = audioCtx.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 1100;
+          const g = audioCtx.createGain();
+          g.gain.setValueAtTime(0.22, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.12);
+          n.connect(f); f.connect(g); g.connect(midFilter); n.start(t);
+        } catch (e) {}
+      }
+
+      function playHat(t) {
+        try {
+          const len = Math.floor(audioCtx.sampleRate * 0.04);
+          const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+          const d = buf.getChannelData(0);
+          for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+          const n = audioCtx.createBufferSource(); n.buffer = buf;
+          const f = audioCtx.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 6000;
+          const g = audioCtx.createGain();
+          g.gain.setValueAtTime(0.07, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.04);
+          n.connect(f); f.connect(g); g.connect(trebleFilter); n.start(t);
+        } catch (e) {}
+      }
+
+      function playBass(t, freq) {
+        if (!freq) return;
+        try {
+          const osc = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          osc.type = 'sawtooth';
+          const lp = audioCtx.createBiquadFilter();
+          lp.type = 'lowpass'; lp.frequency.value = 260;
+          osc.frequency.setValueAtTime(freq, t);
+          g.gain.setValueAtTime(0.16, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.28);
+          osc.connect(lp); lp.connect(g); g.connect(bassFilter);
+          osc.start(t); osc.stop(t + 0.3);
+        } catch (e) {}
+      }
+
+      function stopDemo() {
+        if (beatTimer) { clearInterval(beatTimer); beatTimer = null; }
+      }
+
+      function startDemo() {
+        stopDemo();
+        const tr = mpTracks[currentIdx];
+        const stepMs = Math.max(90, Math.round((60000 / tr.bpm / 4) / speed));
+        beatTimer = setInterval(() => {
+          if (!isPlaying || !audioCtx) return;
+          const now = audioCtx.currentTime;
+          const i = beatStep % 16;
+          if (tr.kick[i]) playKick(now);
+          if (tr.snare[i]) playSnare(now);
+          if (tr.hat[i]) playHat(now);
+          if (tr.bassNotes[i]) playBass(now, tr.bassNotes[i]);
+          beatStep++;
+        }, stepMs);
+      }
+
+      function buildViz() {
+        document.getElementById('mp_visualizerBars').innerHTML =
+          Array.from({ length: 18 }, () => '<div class="viz-bar" style="height:12%"></div>').join('');
+      }
+
+      function startViz() {
+        const bars = document.querySelectorAll('#mp_visualizerBars .viz-bar');
+        const data = analyser ? new Uint8Array(analyser.frequencyBinCount) : null;
+        function tick() {
+          if (!isPlaying) { bars.forEach(b => (b.style.height = '10%')); return; }
+          if (analyser && data) {
+            try {
+              analyser.getByteFrequencyData(data);
+              bars.forEach((b, i) => {
+                const v = data[i % data.length] || 0;
+                b.style.height = `${Math.max(12, Math.min(100, (v / 255) * 115))}%`;
+              });
+            } catch (e) {}
+          }
+          vizRaf = requestAnimationFrame(tick);
+        }
+        cancelAnimationFrame(vizRaf);
+        vizRaf = requestAnimationFrame(tick);
+      }
+
+      function renderList() {
+        const list = document.getElementById('mp_trackList');
+        list.innerHTML = mpTracks.map((t, i) => `
+          <div class="track-item ${i === currentIdx ? 'active' : ''} rounded-xl p-2.5 flex items-center justify-between gap-2">
+            <button type="button" data-select-track="${i}" class="flex-1 text-left min-w-0">
+              <div class="font-display text-base font-bold text-white leading-tight truncate">${t.title}</div>
+              <div class="text-[11px] text-sky-300/90 font-bold truncate">
+                ${t.artist} ${t.fileUrl ? '• ✅ Full Song Loaded' : '• Demo Beat'}
+              </div>
+            </button>
+            <button type="button" data-load-track="${i}" class="shrink-0 top-pill rounded-lg px-2.5 py-1.5 text-[10px] font-display font-bold tracking-wider text-sky-200 hover:text-white">
+              ${t.fileUrl ? 'REPLACE MP3' : 'LOAD MP3'}
+            </button>
+          </div>
+        `).join('');
+
+        list.querySelectorAll('[data-select-track]').forEach(btn => {
+          btn.addEventListener('click', () => selectTrack(Number(btn.getAttribute('data-select-track'))));
+        });
+        list.querySelectorAll('[data-load-track]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            pendingUploadIdx = Number(btn.getAttribute('data-load-track'));
+            fileInput.value = '';
+            fileInput.click();
+          });
+        });
+      }
+
+      function updateUI() {
+        const t = mpTracks[currentIdx];
+        const headerBtn = document.getElementById('musicBtn');
+        document.getElementById('mp_npTitle').textContent = t.title;
+        document.getElementById('mp_npArtist').textContent = t.fileUrl
+          ? `${t.artist} • Local Full Song`
+          : `${t.artist} • Demo Instrumental (${t.bpm} BPM)`;
+        document.getElementById('mp_sourceBadge').textContent = t.fileUrl
+          ? `Playing File: ${t.fileName || 'Full Song'}`
+          : 'Demo Instrumental Mode (Load MP3 for full song)';
+
+        if (isPlaying) {
+          headerBtn.classList.add('playing');
+          document.getElementById('musicLabel').textContent = 'STOP';
+          document.getElementById('musicIcon').textContent = '■';
+          document.getElementById('mp_playBtn').textContent = '⏸';
+        } else {
+          headerBtn.classList.remove('playing');
+          document.getElementById('musicLabel').textContent = 'PLAY';
+          document.getElementById('musicIcon').textContent = '♪';
+          document.getElementById('mp_playBtn').textContent = '▶';
+        }
+
+        if (!t.fileUrl) document.getElementById('mp_duration').textContent = '∞ DEMO';
+        document.getElementById('mp_loopStatus').textContent = isLooping ? 'ON' : 'OFF';
+        renderList();
+      }
+
+      function playTrack() {
+        ensureAudio();
+        const t = mpTracks[currentIdx];
+        isPlaying = true;
+        if (t.fileUrl) {
+          stopDemo();
+          if (songAudio.src !== t.fileUrl) songAudio.src = t.fileUrl;
+          songAudio.playbackRate = speed;
+          songAudio.loop = isLooping;
+          songAudio.play().catch(() => {});
+        } else {
+          songAudio.pause();
+          startDemo();
+        }
+        updateUI();
+        startViz();
+      }
+
+      function pauseTrack() {
+        isPlaying = false;
+        stopDemo();
+        try { songAudio.pause(); } catch (e) {}
+        cancelAnimationFrame(vizRaf);
+        updateUI();
+      }
+
+      function togglePlay() {
+        if (isPlaying) {
+          pauseTrack();
+          showToast('Playback paused');
+        } else {
+          playTrack();
+          const t = mpTracks[currentIdx];
+          showToast(`Playing: ${t.title} — ${t.artist}`);
+        }
+      }
+
+      function selectTrack(idx) {
+        currentIdx = idx;
+        beatStep = 0;
+        stopDemo();
+        try { songAudio.pause(); } catch (e) {}
+        const t = mpTracks[currentIdx];
+        if (t.fileUrl) {
+          songAudio.src = t.fileUrl;
+          songAudio.playbackRate = speed;
+          songAudio.loop = isLooping;
+        }
+        if (isPlaying) playTrack(); else updateUI();
+      }
+
+      document.getElementById('musicBtn').addEventListener('click', togglePlay);
+      document.getElementById('settingsBtn').addEventListener('click', () => {
+        ensureAudio();
+        updateUI();
+        document.getElementById('musicModal').classList.remove('hidden');
+      });
+      document.getElementById('mp_closeBtn').addEventListener('click', () => {
+        document.getElementById('musicModal').classList.add('hidden');
+      });
+
+      document.getElementById('mp_playBtn').addEventListener('click', togglePlay);
+      document.getElementById('mp_prevBtn').addEventListener('click', () => {
+        selectTrack((currentIdx - 1 + mpTracks.length) % mpTracks.length);
+      });
+      document.getElementById('mp_nextBtn').addEventListener('click', () => {
+        selectTrack((currentIdx + 1) % mpTracks.length);
+      });
+      document.getElementById('mp_loopBtn').addEventListener('click', () => {
+        isLooping = !isLooping;
+        songAudio.loop = isLooping;
+        document.getElementById('mp_loopStatus').textContent = isLooping ? 'ON' : 'OFF';
+      });
+
+      fileInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const url = URL.createObjectURL(file);
+        mpTracks[pendingUploadIdx].fileUrl = url;
+        mpTracks[pendingUploadIdx].fileName = file.name;
+        currentIdx = pendingUploadIdx;
+        playTrack();
+        showToast(`Loaded full song for ${mpTracks[pendingUploadIdx].title}!`);
+      });
+
+      songAudio.addEventListener('loadedmetadata', () => {
+        if (mpTracks[currentIdx].fileUrl) {
+          document.getElementById('mp_duration').textContent = fmtTime(songAudio.duration);
+          document.getElementById('mp_seekSlider').max = songAudio.duration || 100;
+        }
+      });
+      songAudio.addEventListener('timeupdate', () => {
+        if (mpTracks[currentIdx].fileUrl && isFinite(songAudio.duration)) {
+          document.getElementById('mp_currentTime').textContent = fmtTime(songAudio.currentTime);
+          document.getElementById('mp_seekSlider').value = songAudio.currentTime;
+        }
+      });
+      songAudio.addEventListener('ended', () => {
+        if (!isLooping) selectTrack((currentIdx + 1) % mpTracks.length);
+      });
+
+      document.getElementById('mp_seekSlider').addEventListener('input', (e) => {
+        if (mpTracks[currentIdx].fileUrl && isFinite(songAudio.duration)) {
+          songAudio.currentTime = Number(e.target.value);
+        }
+      });
+
+      document.getElementById('mp_volumeSlider').addEventListener('input', (e) => {
+        vol = Number(e.target.value) / 100;
+        document.getElementById('mp_volumeVal').textContent = `${e.target.value}%`;
+        if (masterGain) masterGain.gain.value = vol;
+      });
+
+      document.getElementById('mp_speedSlider').addEventListener('input', (e) => {
+        speed = Number(e.target.value);
+        document.getElementById('mp_speedVal').textContent = `${speed.toFixed(2)}x`;
+        songAudio.playbackRate = speed;
+        if (isPlaying && !mpTracks[currentIdx].fileUrl) startDemo();
+      });
+
+      document.getElementById('mp_bassSlider').addEventListener('input', (e) => {
+        eqBass = Number(e.target.value);
+        document.getElementById('mp_bassVal').textContent = `${eqBass > 0 ? '+' : ''}${eqBass}dB`;
+        if (bassFilter) bassFilter.gain.value = eqBass;
+      });
+      document.getElementById('mp_midSlider').addEventListener('input', (e) => {
+        eqMid = Number(e.target.value);
+        document.getElementById('mp_midVal').textContent = `${eqMid > 0 ? '+' : ''}${eqMid}dB`;
+        if (midFilter) midFilter.gain.value = eqMid;
+      });
+      document.getElementById('mp_trebleSlider').addEventListener('input', (e) => {
+        eqTreble = Number(e.target.value);
+        document.getElementById('mp_trebleVal').textContent = `${eqTreble > 0 ? '+' : ''}${eqTreble}dB`;
+        if (trebleFilter) trebleFilter.gain.value = eqTreble;
+      });
+
+      document.getElementById('mp_resetBtn').addEventListener('click', () => {
+        vol = 0.8; speed = 1.0; eqBass = 0; eqMid = 0; eqTreble = 0;
+        document.getElementById('mp_volumeSlider').value = 80;
+        document.getElementById('mp_volumeVal').textContent = '80%';
+        document.getElementById('mp_speedSlider').value = 1;
+        document.getElementById('mp_speedVal').textContent = '1.00x';
+        document.getElementById('mp_bassSlider').value = 0;
+        document.getElementById('mp_bassVal').textContent = '0dB';
+        document.getElementById('mp_midSlider').value = 0;
+        document.getElementById('mp_midVal').textContent = '0dB';
+        document.getElementById('mp_trebleSlider').value = 0;
+        document.getElementById('mp_trebleVal').textContent = '0dB';
+        if (masterGain) masterGain.gain.value = vol;
+        if (bassFilter) bassFilter.gain.value = 0;
+        if (midFilter) midFilter.gain.value = 0;
+        if (trebleFilter) trebleFilter.gain.value = 0;
+        songAudio.playbackRate = 1.0;
+        if (isPlaying && !mpTracks[currentIdx].fileUrl) startDemo();
+        showToast('Audio adjustments reset');
+      });
+
+      buildViz();
+      updateUI();
+    })();
+
+    // Initial render
+    window.onload = () => {
+      renderHero(false);
+      renderRoster();
+    };
+  </script>
+<!-- ONLINE MODE + MIC -->
+<script src="https://cdn.jsdelivr.net/npm/firebase@10.14.1/firebase-app-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/firebase@10.14.1/firebase-auth-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/firebase@10.14.1/firebase-firestore-compat.js"></script>
+<script>
+// ILAGAY DITO ANG CONFIG MULA SA FIREBASE
+const firebaseConfig = {
+  apiKey: "AIzaSyBdNFvq3QX75Bv0HT4HYwcNHcAcgqzFYaQ",
+  authDomain: "flipapp-66b17.firebaseapp.com",
+  projectId: "flipapp-66b17",
+  storageBucket: "flipapp-66b17.firebasestorage.app",
+  messagingSenderId: "1510906047",
+  appId: "1:1510906047:web:960aa9b3e19d3edf760e0a",
+  measurementId: "G-5J3MDQKT9B"
+};
+</script>
+<button id="onOpen" class="icy-btn" style="position:fixed;right:12px;bottom:12px;z-index:90;padding:10px 16px;border-radius:999px">🎤 ONLINE</button>
+<div id="onBox" style="display:none;position:fixed;inset:0;z-index:100;background:#09131bf7;overflow:auto;padding:18px">
+ <div style="max-width:400px;margin:auto;text-align:center">
+  <h2 class="font-display" style="font-size:24px">ONLINE BATTLE</h2>
+  <p id="onStatus" style="margin:8px 0;color:#bae6fd"></p>
+  <div id="onLobby">
+   <button id="onHost" class="icy-btn" style="width:100%;padding:12px;border-radius:12px">GUMAWA NG ROOM</button>
+   <input id="onCode" maxlength="6" placeholder="ROOM CODE" autocapitalize="characters" style="width:100%;margin:12px 0 8px;padding:12px;border-radius:12px;color:#000;text-align:center;text-transform:uppercase">
+   <button id="onJoin" class="icy-btn" style="width:100%;padding:12px;border-radius:12px">SUMALI</button>
+  </div>
+  <div id="onGame"></div>
+  <button id="onMic" class="top-pill" style="display:none;margin:12px 4px;padding:10px 16px;border-radius:10px">🎤 MIC: ON</button>
+  <button id="onExit" class="top-pill" style="margin:12px 4px;padding:10px 16px;border-radius:10px">UMALIS</button>
+  <audio id="onAudio" autoplay playsinline></audio>
+ </div>
+</div>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const MOVES = ['Wordplay','Comedy','Aggression'];
+  const BEATS = { Wordplay:'Comedy', Comedy:'Aggression', Aggression:'Wordplay' };
+  let pc, conn, mic, unsub, isHost, picks = {}, hp = [100,100];
+  const status = s => $('onStatus').textContent = s;
+  const me = () => isHost ? 0 : 1;
+  const add = (tag, text, fn) => {
+    const e = document.createElement(tag); e.textContent = text;
+    e.style.cssText = 'display:block;width:100%;margin:6px 0;padding:10px;border-radius:10px';
+    if (fn) { e.className = 'top-pill'; e.onclick = fn; }
+    $('onGame').appendChild(e); return e;
+  };
+  const clear = () => $('onGame').innerHTML = '';
+  const score = () => add('b', `IKAW ${hp[me()]} HP  •  KALABAN ${hp[1-me()]} HP`);
+
+  function chooseMove(note) {
+    clear(); if (note) add('p', note); score();
+    MOVES.forEach(m => add('button', m.toUpperCase(), () => {
+      clear(); score(); add('p', 'Pumili ng linya:');
+      DECK[m].forEach(line => add('button', line, () => {
+        const pick = { t:'pick', move:m, line };
+        clear(); score(); add('p', 'Hinihintay ang kalaban...');
+        if (isHost) { picks[0] = pick; resolve(); } else conn.send(pick);
+      }));
+    }));
+  }
+  function resolve() {
+    const [a,b] = [picks[0], picks[1]];
+    if (!a || !b) return;
+    picks = {};
+    const hit = () => 30 + Math.floor(Math.random()*10);
+    if (a.move === b.move) { hp[0] -= 12; hp[1] -= 12; }
+    else if (BEATS[a.move] === b.move) hp[1] -= hit();
+    else hp[0] -= hit();
+    hp = hp.map(h => Math.max(0,h));
+    const res = { t:'res', hp, a, b };
+    conn.send(res); show(res);
+  }
+  function show(r) {
+    hp = r.hp;
+    const mine = isHost ? r.a : r.b, theirs = isHost ? r.b : r.a;
+    const note = `Ikaw (${mine.move}): ${mine.line}\n\nKalaban (${theirs.move}): ${theirs.line}`;
+    const done = hp[0] <= 0 || hp[1] <= 0;
+    if (!done) chooseMove(note);
+    else {
+      clear(); add('p', note); score();
+      add('h3', hp[0] === hp[1] ? 'TABLA!' : hp[me()] > 0 ? '🏆 PANALO KA!' : '💀 TALO KA!');
+      if (isHost) add('button', 'ULIT', () => { conn.send({t:'new'}); start(); });
+    }
+    const p = $('onGame').querySelector('p'); if (p) p.style.whiteSpace = 'pre-line';
+  }
+  function start() { hp = [100,100]; picks = {}; chooseMove(); }
+
+  async function sendSdp() {
+    await pc.setLocalDescription(pc.signalingState === 'have-remote-offer' ? await pc.createAnswer() : await pc.createOffer());
+    await new Promise(ok => {
+      if (pc.iceGatheringState === 'complete') return ok();
+      pc.onicegatheringstatechange = () => pc.iceGatheringState === 'complete' && ok();
+      setTimeout(ok, 3000);
+    });
+    conn.send({ t:'sdp', sdp:{ type:pc.localDescription.type, sdp:pc.localDescription.sdp } });
+  }
+  function makePc() {
+    pc = new RTCPeerConnection({ iceServers:[{ urls:'stun:stun.l.google.com:19302' }] });
+    if (mic) mic.getTracks().forEach(t => pc.addTrack(t, mic));
+    else if (isHost) pc.addTransceiver('audio', { direction:'recvonly' });
+    pc.ontrack = e => {
+      $('onAudio').srcObject = e.streams[0] || new MediaStream([e.track]);
+      $('onAudio').play().catch(() => status('Tap ang screen para marinig.'));
+    };
+  }
+  async function onMsg(d) {
+    if (d.t === 'hello' && isHost && !pc) { status('Konektado! Magsalita na.'); makePc(); start(); await sendSdp(); }
+    else if (d.t === 'sdp' && pc) { await pc.setRemoteDescription(d.sdp); if (!isHost) await sendSdp(); }
+    else if (d.t === 'pick' && isHost && MOVES.includes(d.move)) { picks[1] = d; resolve(); }
+    else if (d.t === 'res' && !isHost) show(d);
+    else if (d.t === 'new' && !isHost) start();
+    else if (d.t === 'bye') { clear(); status('Umalis ang kalaban. Pindutin ang UMALIS.'); }
+  }
+  async function connect(host) {
+    if (!firebaseConfig) return status('Wala pang Firebase config sa file.');
+    const code = host ? Math.random().toString(36).slice(2,8).toUpperCase() : $('onCode').value.trim().toUpperCase();
+    if (!code) return status('Ilagay muna ang room code.');
+    isHost = host;
+    $('onLobby').style.display = 'none';
+    status('Kumokonekta...');
+    try {
+      mic = await navigator.mediaDevices.getUserMedia({ audio:{ echoCancellation:true, noiseSuppression:true } });
+      $('onMic').style.display = 'inline-block';
+    } catch (e) { mic = null; }
+    try {
+      if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+      const uid = (await firebase.auth().signInAnonymously()).user.uid;
+      const room = firebase.firestore().collection('rooms').doc(code);
+      if (host) await room.set({ host:uid, guest:null });
+      else await room.update({ guest:uid });
+      conn = { send: d => room.collection('msgs').add({ from:uid, d, at:firebase.firestore.FieldValue.serverTimestamp() }).catch(e => status('Error: ' + e.code)) };
+      unsub = room.collection('msgs').orderBy('at').onSnapshot(q => q.docChanges().forEach(c => {
+        const m = c.doc.data();
+        if (c.type === 'added' && m.from !== uid) onMsg(m.d).catch(() => status('May error sa koneksyon.'));
+      }), e => status('Error: ' + e.code));
+      if (host) status(`ROOM CODE: ${code} — i-send sa tropa` + (mic ? '' : ' (walang mic)'));
+      else { makePc(); status('Konektado! Magsalita na.'); start(); conn.send({ t:'hello' }); }
+    } catch (e) {
+      status((host ? 'Hindi magawa ang room: ' : 'Hindi makasali (mali ang code o puno na): ') + (e.code || e.message) + '. UMALIS tapos ulit.');
+    }
+  }
+  $('onOpen').onclick = () => $('onBox').style.display = 'block';
+  $('onBox').addEventListener('click', () => { if ($('onAudio').srcObject) $('onAudio').play().catch(() => {}); });
+  $('onHost').onclick = () => connect(true);
+  $('onJoin').onclick = () => connect(false);
+  $('onMic').onclick = () => {
+    const tr = mic.getAudioTracks()[0]; tr.enabled = !tr.enabled;
+    $('onMic').textContent = tr.enabled ? '🎤 MIC: ON' : '🔇 MIC: OFF';
+  };
+  $('onExit').onclick = () => {
+    if (conn) conn.send({ t:'bye' });
+    if (unsub) unsub();
+    if (pc) pc.close();
+    if (mic) mic.getTracks().forEach(t => t.stop());
+    pc = conn = mic = unsub = null; $('onAudio').srcObject = null; clear(); status('');
+    $('onLobby').style.display = 'block'; $('onMic').style.display = 'none'; $('onBox').style.display = 'none';
+  };
+})();
+</script>
+</body>
+</html>
