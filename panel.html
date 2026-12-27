@@ -1,0 +1,77 @@
+<!doctype html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FlipApp Admin</title>
+<style>body{font-family:sans-serif;background:#140b24;color:#f3e8ff;max-width:440px;margin:auto;padding:16px}
+h2{color:#c084fc}button{padding:12px 16px;border-radius:999px;border:0;margin:4px;background:#9333ea;color:#fff;font-weight:bold}
+.row{background:#24143d;border:1px solid #6b21a8;border-radius:14px;padding:12px;margin:10px 0}.row button{display:block;margin:8px 0 0;background:#be123c}</style>
+<h2>FlipApp Admin</h2>
+<p id="who"></p>
+<button id="out" hidden>Palit account</button>
+<p id="msg">Mag-login gamit ang admin email.</p>
+<button id="login">Login with Google</button>
+<button id="load" hidden>I-refresh</button>
+<div id="list"></div>
+<script src="https://cdn.jsdelivr.net/npm/firebase@10.14.1/firebase-app-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/firebase@10.14.1/firebase-auth-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/firebase@10.14.1/firebase-firestore-compat.js"></script>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyBdNFvq3QX75Bv0HT4HYwcNHcAcgqzFYaQ",
+  authDomain: "flipapp-66b17.firebaseapp.com",
+  projectId: "flipapp-66b17",
+  storageBucket: "flipapp-66b17.firebasestorage.app",
+  messagingSenderId: "1510906047",
+  appId: "1:1510906047:web:960aa9b3e19d3edf760e0a",
+  measurementId: "G-5J3MDQKT9B"
+};
+const app = firebase.initializeApp(firebaseConfig, 'admin');
+const db = app.firestore(), $ = id => document.getElementById(id);
+const fail = e => $('msg').textContent = e.code === 'permission-denied'
+  ? 'Ayaw ng rules. Dapat damosynx@gmail.com ang login at naka-Publish ang rules na may function admin().'
+  : 'Error: ' + (e.code || e.message);
+function row(text, fn) {
+  const d = document.createElement('div'); d.className = 'row'; d.textContent = text;
+  const b = document.createElement('button'); b.textContent = 'Burahin';
+  b.onclick = () => confirm('Burahin ito?') && fn().then(load).catch(fail);
+  d.appendChild(b); $('list').appendChild(d);
+}
+async function removeRoom(ref) {
+  const msgs = await ref.collection('msgs').get();
+  for (const m of msgs.docs) await m.ref.delete();
+  await ref.delete();
+}
+async function info(r) {
+  const msgs = await r.ref.collection('msgs').orderBy('at').get();
+  let names = 'wala pang pangalan', state = r.data().guest ? 'nagsisimula' : 'naghihintay ng kalaban';
+  msgs.forEach(m => {
+    const d = m.data().d;
+    if (d.names) names = d.names.join(' vs ');
+    if (d.t === 'toss') state = 'coin toss';
+    if (d.t === 'turn') state = d.say;
+    if (d.t === 'judge') state = 'naghihintay ng hatol';
+    if (d.t === 'verdict') state = 'tapos, panalo si ' + d.names[d.w];
+    if (d.t === 'bye') state = 'may umalis';
+  });
+  return `${r.id} • ${names} • ${state}${r.data().judge ? ' • may hurado' : ''}`;
+}
+async function load() {
+  const rooms = await db.collection('rooms').get();
+  const q = await db.collection('queue').doc('waiting').get();
+  const lines = await Promise.all(rooms.docs.map(info));
+  $('list').textContent = '';
+  const full = rooms.docs.filter(r => r.data().guest).length;
+  $('msg').textContent = `Rooms: ${rooms.size} • May dalawang player: ${full} • Naghihintay: ${q.exists ? 1 : 0}`;
+  if (q.exists) row('Naghihintay: ' + q.data().code, () => q.ref.delete());
+  rooms.docs.forEach((r, i) => row(lines[i], () => removeRoom(r.ref)));
+}
+$('login').onclick = () => app.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider().setCustomParameters({ prompt:'select_account' })).catch(fail);
+$('load').onclick = () => load().catch(fail);
+$('out').onclick = () => app.auth().signOut().then(() => location.reload());
+app.auth().onAuthStateChanged(u => {
+  if (!u) return;
+  $('who').textContent = 'Naka-login: ' + u.email; $('out').hidden = false;
+  $('login').hidden = true; $('load').hidden = false;
+  load().catch(fail);
+  setInterval(() => load().catch(fail), 15000);
+});
+</script>
