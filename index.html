@@ -279,8 +279,7 @@
   <meta name="theme-color" content="#09131b">
   <link rel="apple-touch-icon" href="icon-192.png">
 <style>
-.talk{transform-box:fill-box;transform-origin:center;animation:talk 4s infinite}
-@keyframes talk{0%,55%,100%{transform:scaleY(1)}60%,72%,84%{transform:scaleY(2)}66%,78%,90%{transform:scaleY(.4)}}
+.talk{transform-box:fill-box;transform-origin:center}
 </style>
 </head>
 <body>
@@ -500,6 +499,7 @@
               <button data-tint="#f59e0b" class="tint-btn w-8 h-8 rounded-full border-2 border-white/40 shadow" style="background:#f59e0b"></button>
               <button data-tint="#ef4444" class="tint-btn w-8 h-8 rounded-full border-2 border-white/40 shadow" style="background:#ef4444"></button>
               <button data-tint="#a855f7" class="tint-btn w-8 h-8 rounded-full border-2 border-white/40 shadow" style="background:#a855f7"></button>
+              <button data-tint="#000000" aria-label="Itim" class="tint-btn w-8 h-8 rounded-full border-2 border-white/40 shadow" style="background:#000000"></button>
               <button data-tint="#e2e8f0" class="tint-btn w-8 h-8 rounded-full border-2 border-white/40 shadow" style="background:#e2e8f0"></button>
             </div>
           </div>
@@ -721,6 +721,14 @@
         }
       },
       {
+        id: 'abra', name: 'Abra', overall: 93, style: 'Wordplay', hp: 116, city: 'Manila', joined: 2010,
+        affiliations: 'Emcee', title: 'Fan-made na character', bio: 'Fan-made na stats para sa laro.',
+        wins: 0, losses: 0, skin: '#dca67e', defaultTint: '#e5b83b', expression: 'serious',
+        glow: 'rgba(229,184,59,0.35)', panelTop: 'rgba(120,95,30,0.3)', panelBot: 'rgba(20,16,8,0.72)',
+        cardBg: 'linear-gradient(180deg, #b8912f 0%, #2b2109 100%)',
+        divider: 'linear-gradient(90deg, #facc15, rgba(250,204,21,0.4), transparent)', nameClass: 'text-amber-200',
+      },
+      {
         id: 'dello',
         name: 'Dello',
         overall: 90,
@@ -752,7 +760,8 @@
       {"id": "sinio", "name": "Sinio", "overall": 94, "style": "Comedy", "hp": 117, "city": "Pampanga", "joined": 2011, "affiliations": "Reppin Outright, Ground Zero, Real Jokes Clothing", "title": "Known as FlipTop’s “joke king”", "bio": "Comedic bars that stick, written or freestyle.", "wins": 0, "losses": 0, "skin": "#dca67e", "defaultTint": "#a855f7", "expression": "smile", "glow": "rgba(168,85,247,0.35)", "panelTop": "rgba(168,85,247,0.28)", "panelBot": "rgba(9,24,38,0.72)", "cardBg": "linear-gradient(180deg, #a855f7 0%, #2e1048 100%)", "divider": "linear-gradient(90deg, #a855f7, transparent)", "nameClass": "text-sky-100", "sliderPos": "12.5%", "bars": {"Wordplay": ["Sinio lands a layered multi-rhyme scheme!", "Sinio flips a double meaning!"], "Comedy": ["Sinio lands the punchline and the crowd cracks up!", "Sinio turns a setup into a huge laugh!"], "Aggression": ["Sinio turns up the pressure!", "Sinio closes the round with a heavy haymaker!"]}},
       {"id": "loonie", "name": "Loonie", "overall": 98, "style": "Wordplay", "hp": 120, "city": "Pasig/Cebu", "joined": 2010, "affiliations": "Reppin Stick Figgas, Brgy. Tibay, Konektado", "title": "Isabuhay 2016 Champion", "bio": "Famous for his signature multisyllabic rhymes.", "wins": 0, "losses": 0, "skin": "#dca67e", "defaultTint": "#0ea5a4", "expression": "serious", "glow": "rgba(14,165,164,0.35)", "panelTop": "rgba(14,165,164,0.28)", "panelBot": "rgba(9,24,38,0.72)", "cardBg": "linear-gradient(180deg, #0ea5a4 0%, #063334 100%)", "divider": "linear-gradient(90deg, #0ea5a4, transparent)", "nameClass": "text-sky-100", "sliderPos": "37.5%", "bars": {"Wordplay": ["Loonie lands a layered multi-rhyme scheme!", "Loonie flips a double meaning!"], "Comedy": ["Loonie lands the punchline and the crowd cracks up!", "Loonie turns a setup into a huge laugh!"], "Aggression": ["Loonie turns up the pressure!", "Loonie closes the round with a heavy haymaker!"]}},
       {"id": "poison13", "name": "Poison 13", "overall": 96, "style": "Wordplay", "hp": 118, "city": "Bataan", "joined": 2015, "affiliations": "Reppin 3GS, Rhyming in Tandem, TLNR", "title": "Isabuhay 2026 Champion", "bio": "Creative bars and jokes in multisyllabic rhymes; adapts to any style.", "wins": 0, "losses": 0, "skin": "#dca67e", "defaultTint": "#65a30d", "expression": "serious", "glow": "rgba(101,163,13,0.35)", "panelTop": "rgba(101,163,13,0.28)", "panelBot": "rgba(9,24,38,0.72)", "cardBg": "linear-gradient(180deg, #65a30d 0%, #1c2e05 100%)", "divider": "linear-gradient(90deg, #65a30d, transparent)", "nameClass": "text-sky-100", "sliderPos": "62.5%", "bars": {"Wordplay": ["Poison 13 lands a layered multi-rhyme scheme!", "Poison 13 flips a double meaning!"], "Comedy": ["Poison 13 lands the punchline and the crowd cracks up!", "Poison 13 turns a setup into a huge laugh!"], "Aggression": ["Poison 13 turns up the pressure!", "Poison 13 closes the round with a heavy haymaker!"]}},
-      {"id": "sixththreat", "name": "Sixth Threat", "overall": 95, "style": "Aggression", "hp": 119, "city": "Davao", "joined": 2015, "affiliations": "Reppin 3 Digitz", "title": "Isabuhay 2019 Champion", "bio": "First emcee from Mindanao to win Isabuhay.", "wins": 0, "losses": 0, "skin": "#dca67e", "defaultTint": "#e11d48", "expression": "serious", "glow": "rgba(225,29,72,0.35)", "panelTop": "rgba(225,29,72,0.28)", "panelBot": "rgba(9,24,38,0.72)", "cardBg": "linear-gradient(180deg, #e11d48 0%, #3f0715 100%)", "divider": "linear-gradient(90deg, #e11d48, transparent)", "nameClass": "text-sky-100", "sliderPos": "87.5%", "bars": {"Wordplay": ["Sixth Threat lands a layered multi-rhyme scheme!", "Sixth Threat flips a double meaning!"], "Comedy": ["Sixth Threat lands the punchline and the crowd cracks up!", "Sixth Threat turns a setup into a huge laugh!"], "Aggression": ["Sixth Threat turns up the pressure!", "Sixth Threat closes the round with a heavy haymaker!"]}}
+      {"id": "sixththreat", "name": "Sixth Threat", "overall": 95, "style": "Aggression", "hp": 119, "city": "Davao", "joined": 2015, "affiliations": "Reppin 3 Digitz", "title": "Isabuhay 2019 Champion", "bio": "First emcee from Mindanao to win Isabuhay.", "wins": 0, "losses": 0, "skin": "#dca67e", "defaultTint": "#e11d48", "expression": "serious", "glow": "rgba(225,29,72,0.35)", "panelTop": "rgba(225,29,72,0.28)", "panelBot": "rgba(9,24,38,0.72)", "cardBg": "linear-gradient(180deg, #e11d48 0%, #3f0715 100%)", "divider": "linear-gradient(90deg, #e11d48, transparent)", "nameClass": "text-sky-100", "sliderPos": "87.5%", "bars": {"Wordplay": ["Sixth Threat lands a layered multi-rhyme scheme!", "Sixth Threat flips a double meaning!"], "Comedy": ["Sixth Threat lands the punchline and the crowd cracks up!", "Sixth Threat turns a setup into a huge laugh!"], "Aggression": ["Sixth Threat turns up the pressure!", "Sixth Threat closes the round with a heavy haymaker!"]}},
+      {"id": "smugglaz", "name": "Smugglaz", "overall": 96, "style": "Wordplay", "hp": 118, "city": "Pilipinas", "joined": 2010, "affiliations": "FlipTop emcee", "title": "Bagong hamon sa entablado", "bio": "Mabilis at teknikal na bitaw.", "wins": 0, "losses": 0, "skin": "#dca67e", "defaultTint": "#eab308", "expression": "serious", "glow": "rgba(234,179,8,0.35)", "panelTop": "rgba(234,179,8,0.28)", "panelBot": "rgba(9,24,38,0.72)", "cardBg": "linear-gradient(180deg, #d9a406 0%, #3d2c03 100%)", "divider": "linear-gradient(90deg, #eab308, transparent)", "nameClass": "text-sky-100", "sliderPos": "87.5%", "bars": {"Wordplay": ["Smugglaz lands a layered multi-rhyme scheme!", "Smugglaz flips a double meaning!"], "Comedy": ["Smugglaz lands the punchline and the crowd cracks up!", "Smugglaz turns a setup into a huge laugh!"], "Aggression": ["Smugglaz turns up the pressure!", "Smugglaz closes the round with a heavy haymaker!"]}}
     ];
 
     let selectedId = 'dello';
@@ -763,6 +772,10 @@
       Aggression: ['Tumayo ka nang tuwid, haharap ka sa bagyo!','Wala kang takas, sarado ang pinto, ako ang susi!','Ang boses mo bulong, ang akin kulog sa bubong!','Umatras ka na habang may daan pa pauwi!','Itong gabing to, sa akin ang entablado!','Bawat linya ko martilyo, ikaw ang pako!','Sigaw mo hangin lang, sigaw ko lindol!','Tapos ang palabas mo bago pa magsimula!'],
       Multi: ['Sa tugmaang malupit, kusang guguhit ang pangalan ko sa langit; ikaw, pasulpot-sulpot, pilit kumakapit.','Bawat pantig may bigat, bawat titik may ugat; bara ko lumalagpak, bara mo pakalat-kalat.','Kabisado ko ang sukat, tugma ko patong-patong; ikaw pautal-utal, parang gulong na paurong.','Ang letra ko de-makina, sunod-sunod ang dating; ang letra mo de-lata, expired na bago dumating.','Sa pluma ko may apoy, sa tinta ko may usok; ang kumanta ng kalaban, parang batang inaantok.','Sinulat ko nang pulido, binigkas ko nang sigurado; ikaw nagkalito-lito, nakalimot sa entablado.','Ritmo ko kalkulado, bawat bagsak planado; ritmo mo aksidente, parang trapik sa Commonwealth, sarado.','Apat na patong ang tugma, di mo kayang habulin; isang linya mo pa lang, hinihingal ka na rin.']
     };
+    DAGDAG.Comedy.push(...["Porma mong pang-champion, galing ukay, may pangalan pa ng iba.", "Sabi mo off the dome, may kodigo ka pala sa palad.", "Rebuttal mo ang tagal, nag-loading pa, pang-piso wifi.", "Angas mo sa video, sa personal nagpapa-picture ka.", "Kodigo mo nabasa ng pawis, ayan, pati ikaw nabura.", "Pinaghandaan mo 'ko ng isang taon? Sayang ang taon.", "Tumawa ang nanay mo, hindi sa joke mo, sa 'yo.", "Joke mo parang utang: paulit-ulit, wala namang bayad."]);
+    DAGDAG.Aggression.push(...["Lunukin mo 'yang yabang, may kasunod pang isang sako!", "Hindi ito sparring, ito na ang huli mong ensayo!", "Ang mic mo nanginginig, ang sahig ko umuuga!", "Isang hinga ko lang, burado ang tatlong round mo!", "Tinawag mo 'kong halimaw? Ngayon mo ako pakainin!", "Itaas mo ang baba mo, para kita mo kung sino tumalo!", "Wala nang overtime, dito ka na ililibing ng hiyawan!", "Ang tapang mo kanina, naiwan yata sa parking!"]);
+    DAGDAG.Wordplay.push(...["Binuksan mo ang libro, pero sarado ang isip mo.", "Puro ka pasakalye, kaya hanggang kalye ka lang.", "Gusto mong sumikat? Sumilip ka muna sa anino ko.", "Ang bara mo may preno, ang bara ko walang hinto.", "Hinahanap mo ang korona? Nasa ulo, wala sa bibig.", "Ikaw ang patlang na kahit sagutan, mali pa rin."]);
+    DAGDAG.Multi.push(...["Ang dala mong letra, halatang tira-tira; ang dala kong metro, pati sahig gumigiba.", "Hinasa ko sa gabi, kaya matalas sa umaga; ikaw nag-cramming lang, kaya kalat ang panimula.", "Planado ang pasok, kalkulado ang labas; ikaw paikot-ikot, hanggang maubusan ng oras.", "Bitbit ko ay bigat, bawat bitaw may kagat; ikaw puro pabibo, wala namang maiangat."]);
     DECK.Wordplay.push(...DAGDAG.Wordplay); DECK.Comedy.push(...DAGDAG.Comedy); DECK.Aggression.push(...DAGDAG.Aggression);
     fighters.forEach(f => { f.power = f.style; if (/^poison/i.test(f.id)) { f.style = 'Wordplay'; f.power = 'Multi'; } if (f.id === 'sinio') f.power = f.style = 'Comedy'; });
     const pickLines = (move, f) => {
@@ -796,6 +809,9 @@
     // =========================================================================
     // 2. CUSTOM SVG PORTRAITS
     // =========================================================================
+    var delloItems = { bandana: true, shades: false, cap: false, mask: false };
+    try { Object.assign(delloItems, JSON.parse(localStorage.getItem('delloItems'))); } catch (e) {}
+    const MOUTHS = {"dello": ["<path d=\"M89 135 Q100 134 111 135 Q108 143 100 143 Q92 143 89 135 Z\" fill=\"#4a0f14\" stroke=\"#4a2c2a\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M92 135.5 H108 L107 137.5 H93 Z\" fill=\"#fff\"/>", ".16s"], "sinio": ["<path d=\"M88 137 Q98 135 113 133 Q110 143 100 143 Q92 142 88 137 Z\" fill=\"#4a0f14\" stroke=\"#4a2c2a\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M93 137 L108 135 L107 137 L94 138.5 Z\" fill=\"#fff\"/>", ".22s"], "loonie": ["<path d=\"M92 135 Q100 133 108 135 Q107 140 100 140 Q93 140 92 135 Z\" fill=\"#4a0f14\" stroke=\"#4a2c2a\" stroke-width=\"2\" stroke-linejoin=\"round\"/>", ".11s"], "poison13": ["<path d=\"M91 135 Q100 134 109 135 L107 139 Q100 141 93 139 Z\" fill=\"#4a0f14\" stroke=\"#4a2c2a\" stroke-width=\"2\" stroke-linejoin=\"round\"/>", ".14s"], "sixththreat": ["<path d=\"M90 134 L110 134 L107 141 L93 141 Z\" fill=\"#4a0f14\" stroke=\"#4a2c2a\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M92 134.5 H108 V136.5 H92 Z\" fill=\"#fff\"/>", ".12s"], "mhot": ["<ellipse cx=\"100\" cy=\"138\" rx=\"5.5\" ry=\"5\" fill=\"#4a0f14\" stroke=\"#4a2c2a\" stroke-width=\"2\"/>", ".19s"], "aklas": ["<path d=\"M91 135 Q100 132 109 135 Q110 147 100 147 Q90 147 91 135 Z\" fill=\"#4a0f14\" stroke=\"#4a2c2a\" stroke-width=\"2\" stroke-linejoin=\"round\"/>", ".24s"], "tipsyd": ["<path d=\"M87 136 Q100 134 113 136 Q108 141 100 141 Q92 141 87 136 Z\" fill=\"#4a0f14\" stroke=\"#4a2c2a\" stroke-width=\"2\" stroke-linejoin=\"round\"/>", ".2s"], "abra": ["<path d=\"M93 136 Q101 133 108 136 Q106 141 100 141 Q95 141 93 136 Z\" fill=\"#4a0f14\" stroke=\"#4a2c2a\" stroke-width=\"2\" stroke-linejoin=\"round\"/>", ".13s"], "smugglaz": ["<path d=\"M90 137 Q100 134 110 136 Q107 142 99 142 Q93 141 90 137 Z\" fill=\"#4a0f14\" stroke=\"#4a2c2a\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M94 136.5 L106 135.8 L105 137.6 L95 138 Z\" fill=\"#fff\"/>", ".09s"]};
     function generatePortraitSVG(fighter, mode = 'hero') {
       const tint = fighter.defaultTint || '#3b97e8';
       const skin = fighter.skin || '#dca67e';
@@ -820,7 +836,7 @@
 
       let headgear = '';
       let facialHair = '';
-      const shirtColor = fighter.id === 'sixththreat' ? '#231d1c' : fighter.id === 'poison13' ? '#1b2a2c' : fighter.id === 'dello' ? '#0e0e11' : fighter.id === 'tipsyd' ? '#121216' : fighter.id === 'aklas' ? skin : fighter.id === 'sinio' ? '#111113' : fighter.id === 'mhot' ? '#141416' : fighter.id === 'loonie' ? '#18181b' : tint;
+      const shirtColor = fighter.id === 'abra' ? '#101013' : fighter.id === 'sixththreat' ? '#231d1c' : fighter.id === 'poison13' ? '#1b2a2c' : fighter.id === 'dello' ? '#0e0e11' : fighter.id === 'tipsyd' ? '#121216' : fighter.id === 'aklas' ? skin : fighter.id === 'sinio' ? '#111113' : fighter.id === 'mhot' ? '#141416' : fighter.id === 'loonie' ? '#18181b' : tint;
       const chainSVG = `
         <path d="M68 178 Q100 218 132 178" fill="none" stroke="#eab308" stroke-width="5" stroke-dasharray="6 4"/>
         <polygon points="100,202 110,213 100,224 90,213" fill="#e0f2fe" stroke="#38bdf8" stroke-width="2"/>
@@ -866,6 +882,16 @@
           <path d="M86 73.5 h1 M93 72 h1 M100 71.5 h1 M107 72 h1 M114 73.5 h1" stroke="#9ca3af" stroke-width="3" stroke-linecap="round"/>
           <circle cx="78" cy="48" r="2" fill="#374151"/><circle cx="112" cy="40" r="2" fill="#374151"/>
         `;
+      } else if (fighter.id === 'smugglaz') {
+        headgear = `
+          <path d="M61 108 C54 82 56 66 66 56 L70 78 L66 106 Z M139 108 C146 82 144 66 134 56 L130 78 L134 106 Z" fill="#3a2e28"/>
+          <path d="M63 86 C54 56 72 36 98 36 C112 22 146 30 147 54 C148 66 144 76 138 88 Q136 68 124 62 Q102 72 82 68 Q70 70 63 86 Z" fill="#15100e" stroke="#050505" stroke-width="1.5"/>
+          <path d="M74 64 Q92 40 134 40 M84 66 Q108 48 142 52 M72 56 Q84 44 100 40" fill="none" stroke="#453630" stroke-width="2"/>
+          <path d="M64 101 Q82 98 97 103 L103 103 Q118 98 136 101 L135 113 Q132 119 121 119 Q108 119 104 109 L96 109 Q92 119 79 119 Q68 119 65 113 Z" fill="#111116" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M70 104 L82 103 M110 104 L122 103" stroke="#6b7280" stroke-width="2" stroke-linecap="round"/>
+          <path d="M64 104 L57 107 M136 104 L143 107" stroke="#000" stroke-width="3"/>
+          <path d="M65 102 h6 M129 102 h6" stroke="#e5e7eb" stroke-width="2"/>
+        `;
       } else if (fighter.id === 'sinio') {
         headgear = `
           <path d="M59 82 C56 46 78 36 100 36 C124 36 146 46 141 82 Z" fill="#151517" stroke="#000" stroke-width="2"/>
@@ -873,6 +899,11 @@
           <path d="M55 82 Q100 68 145 82 L148 89 Q100 78 52 89 Z" fill="#242428" stroke="#000" stroke-width="1.5"/>
         `;
         facialHair = `<path d="M91 151 Q100 160 109 151 Q100 154 91 151 Z" fill="#1c1917"/>`;
+      } else if (fighter.id === 'abra') {
+        // baliktad na itim na cap at mahabang buhok
+        headgear = '<path d="M65 92 Q52 130 56 168 Q64 178 72 170 Q62 140 70 100 Z M135 92 Q148 130 144 168 Q136 178 128 170 Q138 140 130 100 Z" fill="#141114"/><path d="M59 98 Q52 40 100 38 Q148 40 141 98 Q122 74 100 78 Q78 74 59 98 Z" fill="#0d0d10" stroke="#000" stroke-width="2"/><path d="M80 78 Q100 62 120 78 Z" fill="#1c1917"/><rect x="84" y="65" width="32" height="8" rx="3" fill="#2b2f38"/><path d="M116 76 Q134 80 136 112 Q126 92 108 80 Z" fill="#141114"/>';
+        // mas tugma sa reference: hawi ng buhok sa isang mata, strap ng cap, kilay at labi
+        headgear += '<path d="M108 76 Q138 78 137 122 Q128 104 118 110 Q122 94 104 82 Z" fill="#141114"/><path d="M86 70 Q100 56 114 70" fill="none" stroke="#2b2f38" stroke-width="3"/><path d="M71 98 Q82 93 93 99" fill="none" stroke="#141114" stroke-width="4" stroke-linecap="round"/><path d="M92 150 Q100 153 108 150" fill="none" stroke="#8a5a3c" stroke-width="2" stroke-linecap="round"/>';
       } else if (fighter.id === 'dello') {
         // makapal na itim na buhok at bandana na piring
         headgear = `
@@ -884,6 +915,9 @@
             <path d="M72 108 q2-10 12-8 q9 2 5 8 q-4 4-7-1 M128 108 q-2-10-12-8 q-9 2-5 8 q4 4 7-1 M90 99 q10-7 20 0 M68 113 q14 6 24-1 M132 113 q-14 6-24-1"/>
           </g>
         `;
+        if (!delloItems.bandana) headgear = headgear.slice(0, headgear.indexOf('<path d="M59 96'));
+        if (delloItems.shades) headgear += '<path d="M66 101 H96 L93 117 H71 Z M104 101 H134 L129 117 H107 Z" fill="#0f172a" stroke="#facc15" stroke-width="2"/><path d="M96 104 H104" stroke="#facc15" stroke-width="2.5"/>';
+        if (delloItems.cap) headgear += '<path d="M60 70 Q62 28 100 28 Q138 28 140 70 Q100 58 60 70 Z" fill="#b91c1c" stroke="#450a0a" stroke-width="2"/><path d="M62 68 Q100 56 150 72 Q120 78 62 68 Z" fill="#7f1d1d"/>';
       } else if (fighter.id === 'poison13') {
         // baliktad na cap, salamin, balbas, hikaw sa labi
         headgear = `
@@ -957,12 +991,10 @@
 
       const tipsyShirt = `
         <path d="M78 178 Q100 196 122 178" fill="none" stroke="#2c2c33" stroke-width="5"/>
-        <text x="94" y="248" text-anchor="middle" font-family="Oswald, sans-serif" font-weight="700" font-size="30" fill="#e5e7eb">TIPSY</text>
       `;
 
       const delloShirt = `
         <path d="M80 177 Q100 196 120 177" fill="none" stroke="#2c2c33" stroke-width="5"/>
-        <text x="94" y="246" text-anchor="middle" font-family="Oswald, sans-serif" font-style="italic" font-weight="700" font-size="28" fill="#f8fafc">DELLO</text>
       `;
 
       const poisonJacket = `
@@ -989,13 +1021,21 @@
 
       const viewBox = mode === 'hero' ? '0 0 210 270' : '25 25 150 165';
 
+      if (fighter.id === 'sixththreat' && delloItems.mask) headgear += '<g stroke="#aab4c4" stroke-width="1.3" stroke-linejoin="round"><path d="M64 92 L82 86 L100 74 L118 86 L136 92 L134 126 L120 148 L100 162 L80 148 L66 126 Z" fill="#0c0d10"/><path d="M100 74 L92 94 L100 101 L108 94 Z M64 92 L86 99 L92 94 L82 86 Z M136 92 L114 99 L108 94 L118 86 Z M100 101 L93 128 L100 133 L107 128 Z M66 126 L84 122 L93 128 L80 148 Z M134 126 L116 122 L107 128 L120 148 Z M80 148 L100 140 L120 148 L100 162 Z" fill="#23262d"/><path d="M71 106 L92 103 L89 113 L77 114 Z M129 106 L108 103 L111 113 L123 114 Z" fill="#000" stroke="#e5e7eb"/><path d="M87 141 L94 137 L100 142 L106 137 L113 141" fill="none"/></g>';
       return `
         <svg viewBox="${viewBox}" class="w-full h-full drop-shadow-[0_8px_18px_rgba(0,0,0,0.65)]" preserveAspectRatio="xMidYMax meet">
           <path d="M35 270 L48 190 Q100 168 152 190 L165 270 Z" fill="${shirtColor}" stroke="#0f172a" stroke-width="3"/>
           ${fighter.id === 'aklas' ? '' : '<path d="M48 190 Q100 220 152 190 L152 210 Q100 240 48 210 Z" fill="#0f172a" opacity="0.22"/>'}
           <rect x="84" y="148" width="32" height="36" rx="10" fill="${skin}"/>
           <path d="M84 156 Q100 166 116 156 L116 148 L84 148 Z" fill="#000" opacity="0.16"/>
-          ${fighter.id === 'loonie' ? `
+          ${fighter.id === 'smugglaz' ? `
+          <path d="M35 270 L48 190 Q100 168 152 190 L165 270 Z" fill="#201a18" stroke="#0b0908" stroke-width="3"/>
+          <path d="M82 175 Q100 194 118 175" fill="none" stroke="#f1f5f9" stroke-width="4"/>
+          <path d="M80 179 Q100 201 120 179" fill="none" stroke="#3f3a38" stroke-width="5"/>
+          <path d="M79 176 Q82 210 100 226 Q118 210 121 176" fill="none" stroke="#eab308" stroke-width="5" stroke-dasharray="4 2"/>
+          <circle cx="100" cy="233" r="9" fill="#facc15" stroke="#a16207" stroke-width="2.5"/>
+          <text x="100" y="260" text-anchor="middle" font-family="Oswald, sans-serif" font-weight="700" font-size="19" fill="#f8fafc">SMUGGLAZ</text>
+          ` : fighter.id === 'loonie' ? `
           <path d="M35 270 L48 190 Q100 168 152 190 L165 270 Z" fill="#18181b" stroke="#000" stroke-width="3"/>
           <path d="M84 178 L100 214 L116 178 Z" fill="#09090b"/>
           <path d="M84 174 L62 186 L88 208 L100 192 Z M116 174 L138 186 L112 208 L100 192 Z" fill="#26262b" stroke="#52525b" stroke-width="1.5"/>
@@ -1008,9 +1048,7 @@
           <path d="M82 176 Q100 188 118 176" fill="none" stroke="#3f3f46" stroke-width="4"/>
           <path d="M80 176 Q86 206 100 218 Q114 206 120 176" fill="none" stroke="#eab308" stroke-width="4" stroke-dasharray="5 2"/>
           <circle cx="100" cy="222" r="6" fill="#facc15" stroke="#a16207" stroke-width="2"/>
-          <text x="92" y="252" text-anchor="middle" transform="rotate(-6 92 252)" font-family="Oswald, sans-serif" font-style="italic" font-weight="700" font-size="28" fill="#f8fafc">MHOT</text>
-          <path d="M60 259 Q92 250 128 251" fill="none" stroke="#f8fafc" stroke-width="2.5" stroke-linecap="round"/>
-          ` : fighter.id === 'sinio' ? sinioOutfit : fighter.id === 'aklas' ? aklasBody : fighter.id === 'tipsyd' ? tipsyShirt : fighter.id === 'dello' ? delloShirt : fighter.id === 'poison13' ? poisonJacket : fighter.id === 'sixththreat' ? sixthSweater : chainSVG}
+          ` : fighter.id === 'abra' ? '<path d="M76 188 Q100 214 124 188 L112 186 L100 194 L88 186 Z" fill="#1f2026"/><path d="M100 202 V270" stroke="#33353d" stroke-width="3"/><path d="M46 228 H91 M109 228 H154" stroke="#aeb6c2" stroke-width="7"/><circle cx="70" cy="210" r="10" fill="#f1ece4" stroke="#b91c1c" stroke-width="3"/><rect x="122" y="206" width="15" height="10" rx="2" fill="#c2410c"/>' : fighter.id === 'sinio' ? sinioOutfit : fighter.id === 'aklas' ? aklasBody : fighter.id === 'tipsyd' ? tipsyShirt : fighter.id === 'dello' ? delloShirt : fighter.id === 'poison13' ? poisonJacket : fighter.id === 'sixththreat' ? sixthSweater : chainSVG}
           <ellipse cx="62" cy="112" rx="10" ry="15" fill="${skin}" stroke="#8a5a3c" stroke-width="1.5"/>
           <ellipse cx="138" cy="112" rx="10" ry="15" fill="${skin}" stroke="#8a5a3c" stroke-width="1.5"/>
           <path d="${['tipsyd','poison13'].includes(fighter.id) ? 'M62 96 C50 134 62 160 100 162 C138 160 150 134 138 96 Q138 58 100 58 Q62 58 62 96 Z' : 'M62 96 Q62 156 100 160 Q138 156 138 96 Q138 58 100 58 Q62 58 62 96 Z'}" fill="${skin}" stroke="#7c4d2f" stroke-width="1.5"${fighter.id === 'dello' ? ' transform="translate(7 0) scale(.93 1)"' : ''}/>
@@ -1026,7 +1064,7 @@
           ${browLeft}
           ${browRight}
           ${facialHair}
-          <g class="talk">${mouthPath}</g>
+          <g class="talk">${mouthPath}</g><g class="jaw" style="animation-duration:${(MOUTHS[fighter.id] || MOUTHS.dello)[1]}">${(MOUTHS[fighter.id] || MOUTHS.dello)[0]}</g>
           ${headgear}
           ${micSVG}
         </svg>
@@ -1156,7 +1194,7 @@
     function showLines(move) {
       if (battleOver || !currentOpponent) return;
       const box = document.getElementById('battleResultBox');
-      const DELIVERY = { sinio: 'Joke king: kalmado sa setup, pause, sabay pasabog ng punchline.', loonie: 'Sunod-sunod na multis, malinis ang bigkas.', poison13: 'Jokes na naka-multis, bumabagay sa kalaban.', sixththreat: 'Mabilis na multis at pabago-bagong flow.', mhot: 'Surgical na wordplay, kontrolado ang tono.', aklas: 'Sigaw at buong enerhiya sa entablado.', tipsyd: 'Siksik na punchline at matalas na anggulo.', dello: 'Pabiro at mabilis mag-rebuttal.' };
+      const DELIVERY = { sinio: 'Joke king: kalmado sa setup, pause, sabay pasabog ng punchline.', loonie: 'Sunod-sunod na multis, malinis ang bigkas.', poison13: 'Jokes na naka-multis, bumabagay sa kalaban.', sixththreat: 'Mabilis na multis at pabago-bagong flow.', mhot: 'Surgical na wordplay, kontrolado ang tono.', aklas: 'Sigaw at buong enerhiya sa entablado.', tipsyd: 'Siksik na punchline at matalas na anggulo.', dello: 'Pabiro at mabilis mag-rebuttal.', smugglaz: 'Mabilis at teknikal na bitaw.' };
       box.innerHTML = '<p class="text-sm font-bold text-sky-200">Pumili ng linya (' + move + ')</p><p class="text-[11px] text-amber-200 mb-2">Delivery: ' + (DELIVERY[selectedId] || '') + '</p>';
       const list = document.createElement('div');
       list.className = 'w-full max-h-52 overflow-y-auto space-y-1.5';
@@ -1239,6 +1277,7 @@
         battleRound += 1;
       }
 
+      botSpit(box);
       updateBattleHpUI(player, currentOpponent);
 
       if (battleOver) {
@@ -1264,7 +1303,6 @@
     }
 
     // Core Event Listeners
-    document.getElementById('backBtn').addEventListener('click', () => showToast('Arena Select Menu'));
     document.getElementById('battleBtn').addEventListener('click', openBattleModal);
     document.getElementById('closeBattleBtn').addEventListener('click', () => {
       document.getElementById('battleModal').classList.add('hidden');
@@ -1821,7 +1859,7 @@ const firebaseConfig = {
     if (mic) mic.getAudioTracks()[0].enabled = on;
     $('onMic').textContent = !wantMic ? '🔇 MIC: OFF' : on ? '🎤 MIC: ON' : '🔇 TURN NG KALABAN';
   }
-  const stop = () => { timers.forEach(clearInterval); timers = []; turn = null; setMic(); };
+  const stop = () => { document.querySelectorAll('.onTalking').forEach(e => e.classList.remove('onTalking', 'onVoice')); timers.forEach(clearInterval); timers = []; turn = null; setMic(); };
   const stopWait = () => { clearInterval(beat); if (leaveQ) leaveQ(); beat = leaveQ = null; };
   const send = d => conn && conn.send(d);
   const both = m => { send(m); handle(m); };
@@ -1853,7 +1891,7 @@ const firebaseConfig = {
     const iv = setInterval(() => {
       if (an) {
         an.getFloatTimeDomainData(data);
-        if (Math.sqrt(data.reduce((a, v) => a + v * v, 0) / data.length) > 0.03) voice++;
+        if (Math.sqrt(data.reduce((a, v) => a + v * v, 0) / data.length) > 0.015) voice++;
       }
       if (voice >= 5) return clearInterval(iv);
       if (Date.now() - t0 >= 20000) {
@@ -1872,10 +1910,110 @@ const firebaseConfig = {
     pv = [null, null];
     both({ t:'verdict', w:res, names });
   }
+  // Gagalaw lang ang bibig kapag may totoong boses na naririnig
+  function lipSync(side, i) {
+    let src, an, data, hold = 0;
+    timers.push(setInterval(() => {
+      if (!an) {
+        const p = role === 2 ? (pcs || {})[i] : pc;
+        const stream = i === role ? mic : p && p.audio && p.audio.srcObject;
+        if (!ac || !stream || !stream.getAudioTracks().length) return;
+        ac.resume();
+        src = ac.createMediaStreamSource(stream);
+        an = ac.createAnalyser(); data = new Float32Array(an.fftSize);
+        src.connect(an);
+      }
+      an.getFloatTimeDomainData(data);
+      const loud = Math.sqrt(data.reduce((a, v) => a + v * v, 0) / data.length) > 0.015;
+      hold = loud ? 3 : Math.max(0, hold - 1);
+      side.classList.toggle('onVoice', hold > 0);
+    }, 80));
+  }
+  function stage(m) {
+    let st = $('onStage');
+    if (!st) { st = document.createElement('div'); st.id = 'onStage'; $('onGame').before(st); }
+    st.style.display = 'flex';
+    st.innerHTML = '<b>VS</b>';
+    names.forEach((name, i) => {
+      const f = fighters.find(x => name.includes('(' + x.name + ')')) || fighters[i];
+      const side = document.createElement('div'), tag = document.createElement('p');
+      side.innerHTML = generatePortraitSVG(f, 'hero');
+      const svg = side.querySelector('svg');
+      svg.setAttribute('viewBox', '0 0 210 390');
+      svg.insertAdjacentHTML('afterbegin', '<ellipse cx="100" cy="382" rx="80" ry="8" fill="#000" opacity=".45"/><path d="M50 262 H150 L142 372 H112 L100 296 L88 372 H58 Z" fill="#1c1f2b" stroke="#05060a" stroke-width="3"/><path d="M58 368 H89 V382 H46 Q46 370 58 368 Z M111 368 H142 Q154 370 154 382 H111 Z" fill="#f1f5f9" stroke="#0f172a" stroke-width="3"/>');
+      if (m.t === 'turn' && m.who === i) { side.className = 'onTalking'; lipSync(side, i); }
+      tag.textContent = (i === role ? 'IKAW: ' : '') + name;
+      side.appendChild(tag); st[i ? 'append' : 'prepend'](side);
+    });
+  }
+  // TEST MATCH: buong match sa isang phone, CPU ang kalaban
+  window.__demoStage = () => {
+    const me = fighters.find(f => f.id === selectedId) || fighters[0];
+    const others = fighters.filter(f => f !== me);
+    const cpu = others[Math.floor(Math.random() * others.length)];
+    let ids = [], n = 0, first = 0;
+    const halt = () => { ids.forEach(clearInterval); ids = []; window.speechSynthesis && speechSynthesis.cancel(); };
+    const show = who => { stage(who === null ? { t:'demo' } : { t:'turn', who }); clear(); };
+    const btn = (label, fn) => {
+      const x = document.createElement('button');
+      x.className = 'icy-btn'; x.textContent = label;
+      x.style.cssText = 'width:100%;padding:12px;border-radius:12px;margin-bottom:8px';
+      x.onclick = fn; $('onGame').appendChild(x);
+    };
+    const note = (tag, text) => { const e = document.createElement(tag); e.textContent = text; e.style.margin = '8px 0'; $('onGame').appendChild(e); return e; };
+    const close = () => { halt(); clear(); $('onStage').style.display = 'none'; $('onBox').style.display = 'none'; $('onLobby').style.display = 'block'; $('onExit').style.display = ''; $('onStatus').textContent = ''; };
+    const verdict = w => {
+      halt(); show(null);
+      note('h3', w === 0 ? '🏆 Panalo ka!' : w === 1 ? '🏆 Panalo si ' + cpu.name : '🤝 TABLA');
+      btn('Ulitin', window.__demoStage); btn('Isara', close);
+    };
+    const turnOf = who => {
+      halt(); show(who);
+      note('p', 'Round ' + (Math.floor(n / 2) + 1) + ' of 3');
+      const clock = note('h3', '⏱ 60'); clock.style.fontSize = '32px';
+      const line = note('p', who === 0 ? 'IKAW NA! Bumanat ka.' : 'Makinig kay ' + cpu.name + '.');
+      let left = 60, tick = 0;
+      const done = () => {
+        halt(); n++;
+        if (n < 6) return turnOf(n % 2 ? 1 - first : first);
+        show(null); note('h3', 'Ikaw ang hurado (demo)');
+        btn('Ako ang panalo', () => verdict(0)); btn(cpu.name + ' ang panalo', () => verdict(1)); btn('Tabla', () => verdict(2));
+      };
+      if (who === 0) btn('⏱ TIME!', done);
+      else {
+        btn('⏭ Laktawan', done);
+        const bars = [...DECK.Wordplay, ...DECK.Comedy, ...DECK.Aggression].sort(() => Math.random() - 0.5);
+        const side = $('onStage').lastElementChild;
+        line.textContent = bars[0]; side.classList.add('onVoice');
+        ids.push(setInterval(() => {
+          tick++;
+          if (tick >= 16) return done();
+          if (tick % 4 === 0) line.textContent = bars[tick / 4];
+        }, 1000));
+      }
+      ids.push(setInterval(() => { clock.textContent = '⏱ ' + (--left); if (left <= 0) done(); }, 1000));
+      btn('Umalis', close);
+    };
+    names = ['Ikaw (' + me.name + ')', 'CPU (' + cpu.name + ')'];
+    role = 0;
+    $('onBox').style.display = 'block';
+    $('onLobby').style.display = 'none';
+    $('onExit').style.display = 'none';
+    $('onStatus').textContent = 'DEMO MATCH';
+    show(null);
+    note('h3', 'Coin toss...');
+    ids.push(setTimeout(() => {
+      clear();
+      const win = Math.random() < 0.5 ? 0 : 1;
+      const go = who => { first = who; turnOf(who); };
+      if (win === 0) { note('p', 'Ikaw ang nanalo sa coin toss.'); btn('AKO ANG MAUUNA', () => go(0)); btn('SIYA ANG MAUUNA', () => go(1)); }
+      else { note('p', cpu.name + ' ang nanalo sa toss. Ikaw ang mauuna.'); btn('SIGE', () => go(0)); }
+    }, 1500));
+  };
   function handle(m) {
     if (m.names) names = m.names;
     if (m.t === 'new') return coinCall();
-    stop(); clear();
+    stop(); clear(); stage(m);
     if (m.t === 'toss') {
       const coin = add('div', '?');
       coin.style.cssText = 'width:120px;height:120px;border-radius:50%;margin:16px auto;display:flex;align-items:center;justify-content:center;font:bold 24px Oswald,sans-serif;color:#3b2600;background:#e0a820;border:6px solid #a87510';
@@ -1914,6 +2052,7 @@ const firebaseConfig = {
         }));
       }
     } else if (m.t === 'verdict') {
+      addResult(m.w);
       say(m.w === 2 ? 'Magkaiba ang boto ninyo. TABLA!' : m.why ? `${m.why} Auto talo! Panalo si ${names[m.w]}!` : `Ayon sa hurado, panalo si ${names[m.w]}!`);
       if (role === 0) add('button', 'ULIT', () => both({ t:'new' }));
     }
@@ -1935,7 +2074,7 @@ const firebaseConfig = {
     send({ ...extra, sdp:{ type:p.localDescription.type, sdp:p.localDescription.sdp } });
   }
   const hear = p => p.ontrack = e => {
-    const a = new Audio(); a.srcObject = e.streams[0] || new MediaStream([e.track]); p.audio = a;
+    const a = new Audio(); a.muted = muted; heard.push(a); a.srcObject = e.streams[0] || new MediaStream([e.track]); p.audio = a;
     a.play().catch(() => { status('Tap ang screen para marinig.'); $('onBox').addEventListener('click', () => a.play(), { once:true }); });
   };
   function makePc() {
@@ -1944,6 +2083,8 @@ const firebaseConfig = {
     else if (role === 0) pc.addTransceiver('audio', { direction:'recvonly' });
   }
   async function onMsg(d, from) {
+    if (d.t === 'chat') return chatLine(String(d.who).slice(0,60), String(d.text).slice(0,120));
+    if (d.t === 'kick') { if (from === hostUid && role !== 0 && d.to === uid) { $('onExit').click(); status('Inalis ka ng host.'); } return; }
     if (d.t === 'admin') {
       // Firestore rules ang nagsisiguro na admin lang ang makakapagpadala nito
       if (d.cmd === 'watch') add('p', '👁 Nanonood ang ADMIN.');
@@ -1990,7 +2131,7 @@ const firebaseConfig = {
     try { ac = ac || new AudioContext(); ac.resume(); } catch (e) {}
     reset(); $('onLobby').style.display = 'none'; status('Kumokonekta...');
     role = kind === 'host' || kind === 'random' ? 0 : kind === 'join' ? 1 : 2;
-    wantMic = kind !== 'random';
+    wantMic = kind !== 'random' || ranked;
     if (role < 2) try {
       mic = await navigator.mediaDevices.getUserMedia({ audio:{ echoCancellation:true, noiseSuppression:true } });
       $('onMic').style.display = 'inline-block'; setMic();
@@ -2002,7 +2143,7 @@ const firebaseConfig = {
       const rooms = db.collection('rooms');
       let code = kind === 'join' || kind === 'judge' ? typed : Math.random().toString(36).slice(2,8).toUpperCase();
       if (kind === 'random') {
-        const q = db.collection('queue').doc('waiting'), mine = code;
+        const q = db.collection('queue').doc(ranked ? 'ranked' : 'waiting'), mine = code;
         await db.runTransaction(async tx => {
           const w = (await tx.get(q)).data();
           if (w && w.uid !== uid && w.at && Date.now() - w.at.toMillis() < 45000) {
@@ -2027,6 +2168,7 @@ const firebaseConfig = {
         db.collection('needJudge').doc(code).delete().catch(() => {});
       }
       room = rooms.doc(code);
+      openBox();
       const msgs = room.collection('msgs');
       conn = { send: d => msgs.add({ from:uid, d, at:stamp() }).catch(e => status('Error: ' + e.code)) };
       let first = role === 2;
@@ -2041,17 +2183,102 @@ const firebaseConfig = {
       status('Hindi makakonekta: ' + (e.code || e.message) + '. UMALIS tapos ulit.');
     }
   }
+  let muted = false, heard = [], hostUid = null, lastChat = 0;
+  const box = document.createElement('div');
+  box.style.cssText = 'display:none;margin-top:10px';
+  box.innerHTML = '<p id="onRec"></p><div id="onChatLog" style="max-height:140px;overflow:auto;text-align:left;font-size:13px"></div><div id="onReacts"></div><input id="onChat" maxlength="120" placeholder="CHAT (Enter para i-send)" style="width:100%;padding:10px;border-radius:10px;color:#000"><div id="onSafety"></div>';
+  $('onExit').parentNode.appendChild(box);
+  const clean = t => t.replace(/\S+@\S+|https?:\S+|www\.\S+|\+?\d[\d\s-]{6,}\d/gi, '***');
+  function chatLine(who, text) {
+    const e = document.createElement('p'); e.textContent = who + ': ' + clean(text);
+    $('onChatLog').appendChild(e); $('onChatLog').scrollTop = 1e6;
+  }
+  function chat(text) {
+    text = clean(text.trim()).slice(0,120);
+    if (!text || !conn || Date.now() - lastChat < 1000) return false;
+    lastChat = Date.now();
+    const who = window.flipNick || 'Hurado';
+    send({ t:'chat', who, text }); chatLine(who, text); return true;
+  }
+  const btn = (parent, label, fn) => {
+    const b = document.createElement('button'); b.textContent = label; b.className = 'top-pill';
+    b.style.cssText = 'margin:4px;padding:8px 12px;border-radius:10px'; b.onclick = fn; $(parent).appendChild(b); return b;
+  };
+  ['🔥','😂','👏','💀'].forEach(x => btn('onReacts', x, () => chat(x)));
+  $('onChat').onkeydown = e => { if (e.key === 'Enter' && chat(e.target.value)) e.target.value = ''; };
+  const muteBtn = btn('onSafety', '🔊 I-MUTE SILA', () => {
+    muted = !muted; heard.forEach(a => a.muted = muted);
+    muteBtn.textContent = muted ? '🔇 NAKA-MUTE' : '🔊 I-MUTE SILA';
+  });
+  btn('onSafety', '🚩 I-REPORT', () => {
+    if (!room) return;
+    db.collection('reports').add({ by:uid, room:room.id, players:uids, names, at:stamp() })
+      .then(() => status('Na-report na.'), () => status('Hindi naipadala ang report.'));
+  });
+  const kickBtn = btn('onSafety', '🥾 KICK', () => {
+    const to = uids.guest; if (role !== 0 || !to) return;
+    send({ t:'kick', to }); status('Na-kick ang kalaban. UMALIS para gumawa ng bagong room.'); stop(); clear();
+  });
+  const record = () => { try { return JSON.parse(localStorage.getItem('flipOnline')) || { w:0, l:0, d:0 }; } catch (e) { return { w:0, l:0, d:0 }; } };
+  const showRec = () => { const r = record(); $('onRec').textContent = `Record mo: ${r.w} panalo, ${r.l} talo, ${r.d} tabla | Ranked: ${points()} (${rankName(points())})`; };
+  let ranked = false;
+  const rankName = p => p >= 500 ? 'Kampeon' : p >= 300 ? 'Beterano' : p >= 150 ? 'Mandirigma' : p >= 50 ? 'Baguhan' : 'Rookie';
+  const points = () => { try { return Number(localStorage.getItem('flipRank')) || 0; } catch (e) { return 0; } };
+  function addRank(w) {
+    const p = Math.max(0, points() + (w === 2 ? 5 : w === role ? 25 : -15));
+    try { localStorage.setItem('flipRank', p); } catch (e) {}
+    add('p', `RANKED: ${p} puntos (${rankName(p)})`);
+    db.collection('leaderboard').doc(uid).set({ nick:String(window.flipNick || 'Emcee').slice(0,60), points:p, at:stamp() })
+      .catch(() => status('Hindi na-save sa leaderboard.'));
+  }
+  function addResult(w) {
+    if (role > 1) return;
+    if (ranked) addRank(w);
+    const r = record(); r[w === 2 ? 'd' : w === role ? 'w' : 'l']++;
+    try { localStorage.setItem('flipOnline', JSON.stringify(r)); } catch (e) {}
+    showRec();
+  }
+  function openBox() {
+    box.style.display = 'block'; kickBtn.style.display = role === 0 ? '' : 'none';
+    $('onChatLog').textContent = ''; heard = []; showRec();
+    room.get().then(x => hostUid = x.data().host).catch(() => {});
+  }
   const jb = document.createElement('button');
   jb.textContent = '⚖️ MAG-HURADO'; jb.className = 'top-pill';
   jb.style.cssText = 'width:100%;padding:12px;margin-top:8px;border-radius:12px';
   $('onLobby').appendChild(jb);
   jb.onclick = () => connect('judge');
   $('onOpen').onclick = () => $('onBox').style.display = 'block';
-  $('onRandom').onclick = () => connect('random');
-  $('onHost').onclick = () => connect('host');
-  $('onJoin').onclick = () => connect('join');
+  $('onRandom').onclick = () => { ranked = false; connect('random'); };
+  const rb = document.createElement('button');
+  rb.textContent = '🏆 RANKED MATCH'; rb.className = 'icy-btn';
+  rb.style.cssText = 'width:100%;padding:12px;border-radius:12px;margin-bottom:12px';
+  $('onRandom').after(rb);
+  rb.onclick = () => { ranked = true; connect('random'); };
+  const list = document.createElement('div');
+  const lb = document.createElement('button');
+  lb.textContent = '📊 LEADERBOARD'; lb.className = 'top-pill';
+  lb.style.cssText = 'width:100%;padding:12px;margin-top:8px;border-radius:12px';
+  $('onLobby').append(lb, list);
+  lb.onclick = async () => {
+    list.textContent = 'Kinukuha...';
+    try {
+      if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+      const q = await firebase.firestore().collection('leaderboard').orderBy('points', 'desc').limit(10).get();
+      list.textContent = q.empty ? 'Wala pang laman.' : '';
+      q.docs.forEach((d, i) => {
+        const e = document.createElement('p'), x = d.data();
+        e.textContent = `${i + 1}. ${String(x.nick).slice(0,60)}: ${Number(x.points) || 0} (${rankName(Number(x.points) || 0)})`;
+        list.appendChild(e);
+      });
+    } catch (e) { list.textContent = 'Hindi makuha: ' + (e.code || e.message); }
+  };
+  $('onHost').onclick = () => { ranked = false; connect('host'); };
+  $('onJoin').onclick = () => { ranked = false; connect('join'); };
   $('onMic').onclick = () => { wantMic = !wantMic; setMic(); };
   $('onExit').onclick = () => {
+    if ($('onStage')) $('onStage').style.display = 'none';
+    box.style.display = 'none';
     stopWait(); stop(); send({ t:'bye', role });
     if (unsub) unsub();
     [pc, pcJ, ...Object.values(pcs || {})].forEach(p => { if (p) { if (p.audio) p.audio.pause(); p.close(); } });
@@ -2187,6 +2414,385 @@ const firebaseConfig = {
   $('gateGuest').onclick = () => enter(async () => auth.currentUser && auth.currentUser.isAnonymous ? auth.currentUser : (await auth.signInAnonymously()).user);
   $('gateUp').onclick = () => withPass('createUserWithEmailAndPassword');
   $('gateBtn').onclick = () => enter(async () => (await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider())).user);
+})();
+</script>
+<style>
+:root{--fx:#3b97e8}
+#fighterName,#fighterOverall,h2.font-display,h3.font-display{text-shadow:0 0 6px var(--fx),0 0 16px var(--fx),0 0 32px var(--fx)}
+#battlePlayerAvatar{box-shadow:0 0 16px var(--fx);animation:fxBox 1.8s ease-in-out infinite alternate}
+#fighterName,#fighterOverall,h2.font-display,h3.font-display{animation:fxText 1.8s ease-in-out infinite alternate}
+#fighterTitle,#battleBtn{text-shadow:0 0 8px var(--fx)}
+#heroPortraitWrap svg{filter:drop-shadow(0 0 10px var(--fx));animation:fxAura 2.4s ease-in-out infinite alternate}
+@keyframes fxText{from{text-shadow:0 0 4px var(--fx),0 0 10px var(--fx)}to{text-shadow:0 0 8px var(--fx),0 0 22px var(--fx),0 0 44px var(--fx)}}
+@keyframes fxBox{from{box-shadow:0 0 8px var(--fx)}to{box-shadow:0 0 28px var(--fx)}}
+@keyframes fxAura{from{filter:drop-shadow(0 0 6px var(--fx))}to{filter:drop-shadow(0 0 20px var(--fx))}}
+</style>
+<style>
+body,#appFrame{background:radial-gradient(ellipse at 70% 40%,color-mix(in srgb,var(--bg,#3b97e8) 60%,#000),color-mix(in srgb,var(--bg,#3b97e8) 22%,#05080c) 55%,#05080c)!important}
+#appFrame{--hero-glow:var(--fx)!important;--hero-panel-top:color-mix(in srgb,var(--bg,#3b97e8) 45%,#05080c)!important;--hero-panel-bot:color-mix(in srgb,var(--bg,#3b97e8) 12%,#05080c)!important}
+#heroPortraitWrap::after{content:'';position:absolute;left:5%;right:5%;bottom:0;height:46px;border-radius:50%;background:var(--fx);filter:blur(22px);animation:fxFloor 2s ease-in-out infinite alternate;z-index:-1}
+@keyframes fxFloor{from{opacity:.45;transform:scaleX(.85)}to{opacity:.95;transform:scaleX(1.1)}}
+</style>
+<script>
+addEventListener('load', () => {
+  let color = '';
+  const paint = () => {
+    const col = getSelectedFighter().defaultTint || '#3b97e8';
+    if (col !== color) {
+      color = col;
+      const root = document.documentElement.style;
+      root.setProperty('--fx', col === '#000000' ? '#ffffff' : col);
+      root.setProperty('--bg', col);
+    }
+  };
+  paint(); setInterval(paint, 200);
+});
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+<style>
+#lob{position:fixed;inset:0;z-index:95;display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) 138px;gap:8px;padding:14px 10px calc(14px + env(safe-area-inset-bottom));color:#fff;background:radial-gradient(ellipse at 30% 60%,#9b0f18,#2a0306 55%,#050203);overflow:hidden}
+#lob::before,#lob::after{content:'';position:absolute;top:-10%;width:80px;height:110%;pointer-events:none;background:linear-gradient(#ffd21f99,transparent);filter:blur(16px);transform-origin:top;animation:lobBeam 4s ease-in-out infinite alternate}
+#lob::before{left:6%}#lob::after{right:30%;animation-delay:-4s}
+#lob h1{grid-column:1/-1;text-align:center;font:700 48px/1 Oswald,Impact,sans-serif;letter-spacing:3px;color:#ffd21f;animation:lobText 1.5s ease-in-out infinite alternate}
+#lobHero{display:flex;flex-direction:column;min-height:0;position:relative;z-index:1;text-align:center}
+#lobChar{flex:1;min-height:0;animation:lobAura 2s ease-in-out infinite alternate}
+#lobChar svg{width:100%;height:100%}
+#lobName{font:700 28px Oswald,Impact,sans-serif;color:#ffd21f;animation:lobText 1.5s ease-in-out infinite alternate}
+#lobMenu{display:flex;flex-direction:column;justify-content:center;gap:12px;position:relative;z-index:1}
+#lobMenu button{padding:13px 6px;font:700 15px Oswald,Impact,sans-serif;letter-spacing:1px;color:#fff;background:linear-gradient(135deg,#e11d2e,#5c050b);border:2px solid #ffd21f;border-radius:6px;transform:skewX(-6deg);animation:lobBtn 1.6s ease-in-out infinite alternate}
+#lobMenu button:active{transform:skewX(-6deg) scale(.95)}
+#lobBack{position:fixed;left:12px;bottom:12px;z-index:90;padding:10px 16px;border-radius:999px;background:#2a0306;color:#ffd21f;border:2px solid #ffd21f}
+#lob h1,#lobName,#lobMenu button,#lobBack{font-family:Anton,Impact,sans-serif;font-weight:400;font-style:italic;text-transform:uppercase}
+#lobMenu button{font-size:18px;color:#ffd21f;-webkit-text-stroke:3px #000;paint-order:stroke fill;text-shadow:0 0 8px #ffd21f}
+@keyframes lobBeam{from{transform:rotate(-18deg)}to{transform:rotate(18deg)}}
+@keyframes lobText{from{text-shadow:0 0 6px #e11d2e,0 0 12px #e11d2e}to{text-shadow:0 0 10px #ffd21f,0 0 24px #e11d2e,0 0 44px #e11d2e}}
+@keyframes lobAura{from{filter:drop-shadow(0 0 6px #ffd21f)}to{filter:drop-shadow(0 0 22px #e11d2e)}}
+@keyframes lobBtn{from{box-shadow:0 0 6px #e11d2e}to{box-shadow:0 0 22px #ffd21f}}
+</style>
+<div id="lob">
+  <h1><b>FLIP</b>APP</h1>
+  <div id="lobHero"><div id="lobChar"></div><div id="lobName"></div></div>
+  <div id="lobMenu">
+    <button data-go="off">🎤 OFFLINE</button>
+    <button data-go="on">🌐 ONLINE</button>
+    <button data-go="rank">🏆 RANKED</button>
+    <button data-go="board">📊 LEADERBOARD</button>
+    <button data-go="off">👤 PALITAN / EDIT</button>
+  </div>
+</div>
+<button id="lobBack">🏠 LOBBY</button>
+<script>
+(() => {
+  const $ = id => document.getElementById(id), lob = $('lob');
+  const legs = '<g stroke="#05070a" stroke-width="3"><path d="M55 245H155L150 300L144 405H115L106 310L96 405H65L60 300Z" fill="#182033"/><path d="M63 402H97V424H48Q48 408 63 402ZM114 402H146Q163 408 163 424H114Z" fill="#e11d2e"/></g>';
+  function draw() {
+    const f = getSelectedFighter();
+    $('lobChar').innerHTML = generatePortraitSVG(f, 'hero');
+    const svg = $('lobChar').querySelector('svg');
+    svg.setAttribute('viewBox', '0 0 210 430');
+    svg.insertAdjacentHTML('afterbegin', legs);
+    $('lobName').textContent = f.name.toUpperCase();
+  }
+  const open = () => { draw(); lob.style.display = 'grid'; };
+  const press = word => [...document.querySelectorAll('#onLobby button')].find(b => b.textContent.includes(word))?.click();
+  lob.onclick = e => {
+    const go = e.target.dataset.go;
+    if (!go) return;
+    if (go === 'off') return lob.style.display = 'none';
+    $('onOpen').click();
+    if ($('onLobby').style.display === 'none') return;
+    if (go === 'rank') press('RANKED');
+    if (go === 'board') press('LEADERBOARD');
+  };
+  $('lobBack').onclick = open;
+  $('backBtn').addEventListener('click', open);
+  open();
+  addEventListener('load', draw);
+})();
+</script>
+<style>
+#lob::before,#lob::after,#lob h1,#lobName,#lobChar,#lobMenu button,#lobBack,#fighterName,#fighterOverall,h2.font-display,h3.font-display,#battlePlayerAvatar,#heroPortraitWrap svg,#heroPortraitWrap::after{animation:none!important}
+#lob h1,#lobName{text-shadow:0 0 10px #ffd21f,0 0 22px #e11d2e}
+#lobChar{filter:drop-shadow(0 0 12px #e11d2e)}
+#lobMenu button{box-shadow:0 0 12px #e11d2e}
+#heroPortraitWrap svg{filter:drop-shadow(0 0 12px var(--fx))}
+#heroPortraitWrap::after{opacity:.7}
+</style>
+<style>
+#lob::before,#lob::after{display:none!important}
+#lob{background:linear-gradient(180deg,#d9a300 0%,#b85a06 18%,#8f1016 40%,#3a0509 68%,#070203 100%)!important}
+</style>
+<style>
+#onStage{position:relative;justify-content:space-between;align-items:flex-end;height:270px;margin:8px 0;padding:8px 4px;border:2px solid #ffd21f;border-radius:12px;overflow:hidden;background:radial-gradient(ellipse at 50% 100%,#ffd21f66,transparent 55%),linear-gradient(#3a0509,#8f1016 70%,#1a0c04 71%,#4a2a0a)}
+#onStage>div{width:46%;height:100%;display:flex;flex-direction:column;opacity:.6}
+#onStage>div svg{flex:1;min-height:0;width:100%}
+#onStage>div:last-child svg{transform:scaleX(-1)}
+#onStage>div.onTalking{opacity:1;filter:drop-shadow(0 0 12px #ffd21f)}
+#onStage p{font-size:11px;font-weight:700;color:#fff;background:#000a;border-radius:6px;padding:3px}
+#onStage>b{text-align:center;position:absolute;left:0;right:0;top:40%;font:italic 34px Anton,Impact,sans-serif;color:#ffd21f;text-shadow:0 0 12px #e11d2e}
+.onVoice .talk{transform-box:fill-box;transform-origin:center;animation:onMouth .16s ease-in-out infinite alternate}
+@keyframes onMouth{from{transform:scaleY(.4)}to{transform:scaleY(2)}}
+</style>
+<script>
+// Nagsasalitang bot sa offline battle: 100 bara, walang ulit hangga't hindi ubos
+(() => {
+  const BARS = ["Dumating ka na maingay, uuwi kang tahimik.", "Ang tapang mo sa chat, sa entablado ay pilit.", "Hawak mo ang mikropono pero ako ang may tinig.", "Binaon mo ang linya, pati ikaw ay naligpit.", "Akala mo bagyo ka, ambon ka lang na saglit.", "Ang rima mo ay marupok, parang tsinelas na gipit.", "Nagpraktis ka magdamag, iyan lang ang nakamit?", "Sumugod kang leon, umatras kang kuting na maliit.", "Ang korona mong karton, nabasa na't napunit.", "Sa bawat bara ko, noo mo ang kumukunot.", "Ang banat mo ay luma, parang kalendaryong kupas.", "Pati anino mo sa likod, gusto nang tumakas.", "Ang yabang mo ay mataas, ang laman ay butas.", "Binilang ko ang punchline mo, wala pa ring lumabas.", "Ikaw ay trailer lang, ako ang buong palabas.", "Magbaon ka ng tubig, mahaba pa ang oras.", "Sa sobrang hina mo, mikropono'y nag-aklas.", "Ang tula mong dala, pang-Buwan ng Wikang lumipas.", "Nagkodigo ka pa sa palad, pawis lang ang kumatas.", "Uwi ka na, idol, bago ka pa maubusan ng lakas.", "Ang bara mo ay kanin na walang kasamang ulam.", "Tinatanong ka ng crowd, tapos na ba? Di namin alam.", "Para kang wifi sa probinsya, putol-putol ang laman.", "Mas may dating pa ang patalastas na paulit-ulit lang.", "Ang porma mo pang-kampeon, ang laro mo pang-hiraman.", "Naghanda ka ng bomba, lumabas ay lobong may hangin lang.", "Kung ang talo ay sining, ikaw na ang huwaran.", "Ang flow mo parang trapik, walang patutunguhan.", "Nag-imbita ka pa ng tropa, sila rin ay nag-uwian.", "Matulog ka nang maaga, bukas mo na ako labanan.", "Ang lalim daw ng linya mo, tabo lang pala ang sukat.", "Binuklat ko ang banat mo, blangko ang bawat pahina't aklat.", "Sumigaw ka nang sumigaw, wala namang nagulat.", "Ako ang araw sa tanghali, ikaw ang payong na may lamat.", "Ang tira mo ay saranggola, putol na ang sinulid at kumalat.", "Di kita kailangang sirain, kusa kang nagkakalat.", "Sa sobrang ingat mo sa rima, nakalimutan ang sumulat.", "Ang hurado ay humikab, ang katabi niya ay namulat.", "Ang dala mong sandata, lapis na walang tulis at ulat.", "Pag natapos ang laban, ako pa ang magpapasalamat.", "Ikaw ang sinigang na nakalimutang lagyan ng asim.", "Ang punchline mo ay ilaw na pundido sa dilim.", "Nagtanim ka ng yabang, kahihiyan ang inani mo't kinimkim.", "Parang lumang dyip ang boses mo, maingay pero mabagal at itim ang usok na kay dilim.", "Ang akala mong malalim, mababaw pa sa platito kung sisisirin.", "Kabisado mo ang linya, di mo naman kayang damhin.", "Ako ang dagat, ikaw ang baso, huwag mo akong sukatin.", "Kung bara ang pera, wala kang pambili kahit isang kakanin.", "Ang pangarap mong manalo, sa panaginip mo na lang angkinin.", "Huminga ka muna, idol, baka mautal ka na rin.", "Ang bilis mong magsalita, wala namang sinasabi.", "Para kang alarm sa umaga, pinapatay ng marami.", "Inubos mo ang oras sa porma at sa arte.", "Ang bara mo ay sukli, barya na lang ang natabi.", "Pumasok kang hari, lalabas kang tagasilbi.", "Nagdala ka ng apoy, posporong basa pala sa tabi.", "Ang linya mo ay gasgas, narinig ko na 'yan kagabi.", "Kahit ulitin mo pa, hindi pa rin 'yan bebenta rine.", "Tinawag kang halimaw, maamo ka palang tupang mabait at pipi.", "Sa dulo ng round na ito, ikaw ang magsisisi.", "Sumulat ka sa notebook, pati tinta ay nahiya.", "Ang tapang mo ay hiram, isauli mo na kaya.", "Binato mo ako ng bara, sinalo ko lang na parang bula.", "Ang galing mo raw sabi ng salamin, siya lang ang naniniwala.", "Para kang lobo sa pista, lumaki tapos biglang nawala.", "Ang tono mo ay paakyat, ang laman ay pababa.", "Di ka kinabahan? Ang tuhod mo ang nagbabalita.", "Ako ang pinal na pagsusulit, ikaw ang walang handa.", "Ang ganti mo ay mabagal, nauna pa ang pagtanda.", "Salamat sa pagdalo, may pabaon kang luha.", "Ang rap mo ay ulan sa bubong, ingay lang ang dala.", "Naghahanap ka ng palakpak, kuliglig ang nakita.", "Ang estilo mo ay kopya, pati mali ay ginaya.", "Binuhos mo na ang lahat, kutsarita lang pala.", "Ako ang huling kabanata, ikaw ay paunang salita.", "Kung may premyo ang pasakalye, sigurado kang sagana.", "Ang mata mo ay palaban, ang dila mo ay nadapa.", "Di mo ako matatamaan, malabo ang iyong mapa.", "Ang liga mo ay praktis, ang liga ko ay gera na.", "Isara mo na ang libro, tapos na ang iyong drama.", "Akala mo ikaw ang bida, extra ka lang sa eksena.", "Ang hangin mo ay malakas, pang-electric fan talaga.", "Tinimbang ang banat mo, mas mabigat pa ang pluma.", "Nagbaon ka ng sampu, isa lang ang may kwenta.", "Ang kumpiyansa mo ay sale, limampung porsiyento na.", "Sa tugmaan natin ngayon, ikaw ang naiwan sa parada.", "Hinamon mo ang alon gamit ang bangkang papel na sira.", "Ang hiyaw mo ay mahaba, ang punto ay wala pa.", "Uulitin mo ang round? Sige, pareho pa rin ang resulta.", "Ako ang tuldok sa dulo, kaya tumahimik ka na.", "Ang bagsik mo sa ensayo, naiwan mo sa kusina.", "Parang yelo ang tapang mo, natunaw nang maaga.", "Pumalakpak ka na lang, mas bagay sa iyo ang manood sa gilid.", "Ang utak mo ay nag-loading, hanggang ngayon ay nakapinid.", "Huling bara ko na ito, itago mo sa iyong isip.", "Talo ka man ngayon, bumawi ka kahit sa panaginip.", "Ang medalya mo ay tansan, pinukpok lang para kuminang.", "Sinukat ko ang galing mo, kinapos pa ang isang dangkal.", "Ang preno ng dila mo, pudpod na kaya ka sumasablay.", "Bago ka humamon ulit, magpaalam ka muna kay nanay."];
+  let deck = [], t;
+  const av = () => document.getElementById('battleOppAvatar');
+  window.botStop = () => { clearTimeout(t); if (window.speechSynthesis) speechSynthesis.cancel(); av().classList.remove('onVoice'); };
+  window.botSpit = box => {
+    botStop();
+    if (!deck.length) deck = BARS.slice().sort(() => Math.random() - 0.5);
+    const line = deck.pop(), p = document.createElement('p');
+    p.className = 'text-[12px] text-rose-100 mt-2';
+    p.textContent = '🤖 ' + line;
+    box.appendChild(p);
+    if (window.micMode || !window.speechSynthesis) return;
+    const u = new SpeechSynthesisUtterance(line); u.lang = 'fil-PH';
+    const quiet = () => { clearTimeout(t); av().classList.remove('onVoice'); };
+    av().classList.add('onVoice'); t = setTimeout(quiet, Math.min(9000, line.length * 75));
+    u.onend = u.onerror = quiet;
+    speechSynthesis.speak(u);
+  };
+  ['closeBattleBtn','battleAgainBtn'].forEach(id => document.getElementById(id).addEventListener('click', botStop));
+})();
+</script>
+<script>
+// Dalawang mode sa offline: MIC (ikaw magsasalita, text lang ang bot) o TEXT
+(() => {
+  const wrap = document.getElementById('battleMovesWrap'), av = () => document.getElementById('battlePlayerAvatar');
+  let stopMic = () => {}, ticket = 0;
+  const btn = document.createElement('button');
+  btn.type = 'button'; btn.className = 'w-full top-pill rounded-full py-2 text-sm mb-2';
+  const label = () => btn.textContent = window.micMode ? '🎤 MODE: MIC (pindutin para TEXT)' : '⌨️ MODE: TEXT (pindutin para MIC)';
+  label(); wrap.before(btn);
+  const cancel = () => { ticket++; stopMic(); stopMic = () => {}; };
+  const reset = () => { cancel(); document.getElementById('battleResultBox').innerHTML = '<p class="text-sm text-sky-200 font-bold">Pumili ng style</p>'; };
+  btn.onclick = () => { window.micMode = !window.micMode; botStop(); label(); if (!wrap.classList.contains('hidden')) reset(); };
+  ['closeBattleBtn','battleAgainBtn','battleBtn'].forEach(id => document.getElementById(id).addEventListener('click', cancel));
+  document.addEventListener('click', async e => {
+    const move = e.target.closest('.battle-move-btn');
+    if (!move || !window.micMode) return;
+    e.stopImmediatePropagation(); cancel(); botStop();
+    const mine = ticket, box = document.getElementById('battleResultBox');
+    box.innerHTML = '<p class="text-sm text-sky-200">Payagan ang mic...</p>';
+    let stream, ac;
+    try {
+      ac = new AudioContext();
+      stream = await navigator.mediaDevices.getUserMedia({ audio:{ echoCancellation:true, noiseSuppression:true } });
+    } catch (err) { if (ac) ac.close(); box.innerHTML = '<p class="text-sm text-rose-300">Hindi mabuksan ang mic. Payagan ito o lumipat sa TEXT mode.</p>'; return; }
+    if (mine !== ticket) { stream.getTracks().forEach(t => t.stop()); ac.close(); return; }
+    const an = ac.createAnalyser(), data = new Float32Array(an.fftSize);
+    ac.createMediaStreamSource(stream).connect(an); ac.resume();
+    let hold = 0, voice = 0;
+    box.innerHTML = '<p class="text-sm font-bold text-sky-200">Turn mo na, ibato mo ang bara mo!</p>';
+    const done = document.createElement('button');
+    done.type = 'button'; done.className = 'icy-btn rounded-full px-5 py-2 mt-2'; done.textContent = 'TAPOS NA';
+    box.appendChild(done);
+    const iv = setInterval(() => {
+      an.getFloatTimeDomainData(data);
+      const loud = Math.sqrt(data.reduce((a, v) => a + v * v, 0) / data.length) > 0.015;
+      if (loud) voice++;
+      hold = loud ? 3 : Math.max(0, hold - 1);
+      av().classList.toggle('onVoice', hold > 0);
+    }, 80);
+    stopMic = () => { clearInterval(iv); av().classList.remove('onVoice'); stream.getTracks().forEach(t => t.stop()); ac.close(); };
+    done.onclick = () => {
+      if (voice < 5) { done.textContent = 'Wala pang narinig. Magsalita muna.'; return; }
+      cancel(); resolveBattleRound(move.dataset.move, '🎤 Sarili mong bara');
+    };
+  }, true);
+})();
+</script>
+<script>
+// Items ni Dello: isuot o tanggalin
+(() => {
+  const bar = document.createElement('div');
+  bar.style.cssText = 'display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:8px 0';
+  const draw = () => {
+    bar.innerHTML = '';
+    (selectedId === 'sixththreat' ? [['mask','Maskara']] : [['bandana','Bandana'],['shades','Shades'],['cap','Sumbrero']]).forEach(([key, name]) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'top-pill';
+      b.style.cssText = 'padding:8px 10px;border-radius:999px;font-size:12px;color:#fff';
+      b.textContent = (delloItems[key] ? '✅ ' : '➕ ') + name;
+      b.onclick = () => {
+        delloItems[key] = !delloItems[key];
+        try { localStorage.setItem('delloItems', JSON.stringify(delloItems)); } catch (e) {}
+        draw(); updateEditPreview();
+      };
+      bar.appendChild(b);
+    });
+  };
+  const show = () => { draw(); bar.style.display = ['dello','sixththreat'].includes(selectedId) ? 'flex' : 'none'; };
+  draw(); show(); document.getElementById('editPreview').after(bar);
+  document.addEventListener('click', e => { if (!bar.contains(e.target)) setTimeout(show, 0); });
+  renderHero(false); renderRoster();
+})();
+</script>
+<style>
+/* HD background: spotlight, beam, at madilim na gilid na sumusunod sa kulay ng character */
+body,#appFrame{background:
+ conic-gradient(from 150deg at 40% 68%,transparent 0 0deg,#ffffff0d 8deg 52deg,transparent 60deg),
+ radial-gradient(ellipse 80% 45% at 72% 30%,color-mix(in srgb,var(--bg,#3b97e8) 75%,transparent),transparent 70%),
+ radial-gradient(ellipse 90% 40% at 0% 0%,#9fc4dd40,transparent 70%),
+ linear-gradient(180deg,color-mix(in srgb,var(--bg,#3b97e8) 30%,#05080c),#05080c 68%,color-mix(in srgb,var(--bg,#3b97e8) 22%,#05080c))!important}
+/* Text na may kulay na fade */
+#fighterName{background:linear-gradient(100deg,#fff,color-mix(in srgb,var(--fx) 45%,#fff),var(--fx),#fff);background-size:250% 100%;
+ -webkit-background-clip:text;background-clip:text;color:transparent!important;text-shadow:none!important;
+ filter:drop-shadow(0 0 10px var(--fx));animation:nameFade 5s ease-in-out infinite alternate!important}
+@keyframes nameFade{from{background-position:0 0}to{background-position:100% 0}}
+@media (prefers-reduced-motion:reduce){#fighterName{animation:none!important}}
+</style>
+<style>
+/* Parehong HD background at fade text sa offline battle */
+#battleModal{background:
+ conic-gradient(from 150deg at 50% 70%,transparent 0 0deg,#ffffff10 8deg 52deg,transparent 60deg),
+ radial-gradient(ellipse 80% 40% at 50% 15%,color-mix(in srgb,var(--bg,#3b97e8) 70%,transparent),transparent 70%),
+ linear-gradient(180deg,color-mix(in srgb,var(--bg,#3b97e8) 30%,#05080c),#05080c 68%,color-mix(in srgb,var(--bg,#3b97e8) 22%,#05080c))!important}
+#battleModal>div{background:#05080c99!important}
+#battlePlayerName,#battleOppName{background:linear-gradient(100deg,#fff,var(--c),#fff);background-size:250% 100%;
+ -webkit-background-clip:text;background-clip:text;color:transparent!important;filter:drop-shadow(0 0 8px var(--c));
+ animation:nameFade 4s ease-in-out infinite alternate}
+#battlePlayerName{--c:#38bdf8}#battleOppName{--c:#fb7185}
+@media (prefers-reduced-motion:reduce){#battlePlayerName,#battleOppName{animation:none}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap">
+<style>
+/* Lobby: itim at ginto, spotlight, brush, crowd, graffiti na pangalan */
+#lob{background:conic-gradient(from 115deg at 0% 24%,#0000,#ffe9a855 12deg 22deg,#0000 34deg),conic-gradient(from 210deg at 100% 24%,#0000,#ffe9a855 12deg 22deg,#0000 34deg),linear-gradient(135deg,#f5b301 0 3%,#0000 9%),linear-gradient(315deg,#f5b301 0 3%,#0000 10%),radial-gradient(ellipse 90% 30% at 50% 40%,#8a620088,#0000),#0b0a08!important}
+#lob h1,#lobName{font-family:'Permanent Marker',Impact,sans-serif!important;color:#ffc20e!important;transform:rotate(-4deg);-webkit-text-stroke:7px #000;paint-order:stroke fill;text-shadow:0 0 14px #f5b30199,4px 5px 0 #000!important}
+#lob h1{font-size:clamp(46px,15vw,66px)!important}
+#lob h1::before{content:'👑';display:block;font-size:36px;line-height:1}
+#lob h1 b{color:#f2f2f2;font-weight:400}
+#lobName{font-size:34px!important}
+#lobChar{filter:drop-shadow(3px 0 0 #ffc20e) drop-shadow(-3px 0 0 #ffc20e) drop-shadow(0 0 12px #ffc20e88)!important}
+#lobMenu button,#lobBack{font-size:15px!important;letter-spacing:0!important;padding-left:2px!important;padding-right:2px!important;font-family:'Permanent Marker',Impact,sans-serif!important;color:#fff!important;background:linear-gradient(160deg,#26210f,#090806 60%)!important;border:3px solid #ffc20e!important;border-radius:6px 16px!important;text-shadow:2px 2px 0 #000!important;box-shadow:0 0 12px #ffc20e88,inset 0 0 14px #ffc20e33!important;-webkit-text-stroke:0!important}
+</style>
+<script>
+// Maliit na chat button para sa emcees at hurado
+(() => {
+  const $ = id => document.getElementById(id), log = $('onChatLog'), input = $('onChat'), reacts = $('onReacts');
+  if (!log || !input || !reacts) return;
+  const panel = document.createElement('div'), btn = document.createElement('button');
+  panel.style.cssText = 'display:none;position:fixed;right:10px;bottom:64px;width:min(300px,calc(100vw - 20px));z-index:101;background:#12100a;border:2px solid #ffc20e;border-radius:14px;padding:10px';
+  btn.type = 'button'; btn.textContent = '💬'; btn.setAttribute('aria-label', 'Chat');
+  btn.style.cssText = 'position:fixed;right:10px;bottom:12px;z-index:101;width:44px;height:44px;border-radius:50%;border:2px solid #ffc20e;background:#1c180a;font-size:20px';
+  log.parentNode.append(panel, btn);
+  panel.append(log, reacts, input);
+  ['👑','🎤','👍','⚖️'].forEach(x => {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = x; b.className = 'top-pill';
+    b.style.cssText = 'margin:4px;padding:8px 12px;border-radius:10px';
+    b.onclick = () => { input.value = x; input.onkeydown({ key:'Enter' }); };
+    reacts.appendChild(b);
+  });
+  const send = document.createElement('button');
+  send.type = 'button'; send.textContent = 'I-SEND'; send.className = 'icy-btn';
+  send.style.cssText = 'width:100%;margin-top:6px;padding:8px;border-radius:10px';
+  send.onclick = () => input.onkeydown({ key:'Enter' });
+  panel.appendChild(send);
+  btn.onclick = () => { const open = panel.style.display === 'none'; panel.style.display = open ? 'block' : 'none'; if (open) { btn.textContent = '💬'; log.scrollTop = 1e6; } };
+  new MutationObserver(m => { if (panel.style.display === 'none' && m.some(x => x.addedNodes.length)) btn.textContent = '🔴'; }).observe(log, { childList:true });
+})();
+</script>
+<style>
+/* roster na naii-swipe pakaliwa at pakanan */
+#rosterGrid{display:flex!important;overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;padding:6px 4px 10px;scrollbar-width:none}
+#rosterGrid::-webkit-scrollbar{display:none}
+#rosterGrid>div{flex:0 0 92px;scroll-snap-align:center}
+</style>
+<script>
+(() => {
+  const g = document.getElementById('rosterGrid');
+  let x = 0;
+  g.addEventListener('scroll', () => x = g.scrollLeft, { passive:true });
+  // huwag bumalik sa simula kapag pumili ng character
+  new MutationObserver(() => g.scrollLeft = x).observe(g, { childList:true });
+})();
+</script>
+<style>
+/* swipeable na bar sa ilalim ng roster */
+#barSwipe{position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%);overflow-x:auto;overflow-y:hidden;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch;scrollbar-width:none;z-index:2}
+#barSwipe::-webkit-scrollbar{display:none}
+#barSwipe>div{height:100%}
+#sliderThumb{transition:none}
+</style>
+<script>
+(() => {
+  const g = document.getElementById('rosterGrid');
+  const thumb = document.getElementById('sliderThumb');
+  const bar = document.createElement('div');
+  const space = document.createElement('div');
+  bar.id = 'barSwipe';
+  bar.appendChild(space);
+  thumb.parentElement.appendChild(bar);
+  let fromBar = false, t;
+
+  const sync = () => {
+    const max = g.scrollWidth - g.clientWidth;
+    const p = max > 0 ? Math.min(1, Math.max(0, g.scrollLeft / max)) : 0;
+    thumb.style.left = `calc(18px + (100% - 36px) * ${p})`;
+    if (!fromBar) {
+      space.style.width = bar.clientWidth + Math.max(0, max) + 'px';
+      bar.scrollLeft = g.scrollLeft;
+    }
+  };
+  // naka-off muna ang snap habang bar ang sina-swipe para smooth
+  const release = () => { clearTimeout(t); t = setTimeout(() => { fromBar = false; g.style.scrollSnapType = ''; sync(); }, 180); };
+  const grab = () => { clearTimeout(t); fromBar = true; g.style.scrollSnapType = 'none'; };
+
+  bar.addEventListener('touchstart', grab, { passive:true });
+  bar.addEventListener('wheel', grab, { passive:true });
+  ['touchend','touchcancel','wheel'].forEach(e => bar.addEventListener(e, release, { passive:true }));
+  bar.addEventListener('scroll', () => { if (fromBar) { g.scrollLeft = bar.scrollLeft; release(); } }, { passive:true });
+  g.addEventListener('touchstart', () => { clearTimeout(t); fromBar = false; g.style.scrollSnapType = ''; }, { passive:true });
+  g.addEventListener('scroll', sync, { passive:true });
+  new MutationObserver(sync).observe(g, { childList:true });
+  new ResizeObserver(sync).observe(g);
+  sync();
+})();
+</script>
+<style>
+/* totoong entablado sa online battle */
+#onStage{height:360px;padding:8px 4px 36px;background:
+ linear-gradient(105deg,transparent 12%,#fff3b026 26%,transparent 40%),
+ linear-gradient(255deg,transparent 12%,#fff3b026 26%,transparent 40%),
+ linear-gradient(#0000 0 74%,#ffd21f 74% 74.8%,#0000 74.8%),
+ linear-gradient(#0000 0 74.8%,#8a5424 74.8%,#3b220c),
+ repeating-linear-gradient(90deg,#5c060c 0 14px,#96121b 26px,#5c060c 40px)}
+#onStage>div{position:relative;z-index:1;opacity:.75}
+#onStage>div.onTalking{opacity:1}
+#onStage>div:last-child svg{transform:none}
+#onStage::before{content:"";position:absolute;top:0;left:0;right:0;height:18px;z-index:2;background:radial-gradient(circle at 50% 4px,#fffbe0 0 4px,#ffd21f66 7px,#0000 13px) 0 0/25% 18px,#111}
+#onStage::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34px;z-index:2;pointer-events:none;background:radial-gradient(circle at 50% 14px,#050505 0 10px,#0000 11px) 0 0/34px 34px,radial-gradient(ellipse at 50% 34px,#050505 0 16px,#0000 17px) 0 0/34px 34px}
+</style>
+<script>
+(() => {
+  const b = document.createElement('button');
+  b.className = 'icy-btn';
+  b.textContent = '🎪 TEST MATCH';
+  b.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:64px;z-index:90;padding:8px 14px;border-radius:999px;white-space:nowrap';
+  b.onclick = () => window.__demoStage();
+  document.body.appendChild(b);
+})();
+</script>
+<style>
+/* bumubukang bibig habang nagsasalita */
+.jaw{display:none;transform-box:fill-box;transform-origin:center top}
+.talking .jaw,.onVoice .jaw{display:inline;animation:jawOpen .18s ease-in-out infinite alternate}
+.talking .talk,.onVoice .talk{visibility:hidden}
+@keyframes jawOpen{from{transform:scaleY(.2)}to{transform:scaleY(1)}}
+</style>
+<script>
+(() => {
+  let t;
+  document.addEventListener('click', e => {
+    if (!e.target.closest('.roster-card')) return;
+    const hero = document.getElementById('heroPortraitWrap');
+    clearTimeout(t);
+    hero.classList.add('talking');
+    t = setTimeout(() => hero.classList.remove('talking'), 2500);
+  });
 })();
 </script>
 </body>
