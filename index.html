@@ -1953,6 +1953,7 @@ const firebaseConfig = {
     const cpu = others[Math.floor(Math.random() * others.length)];
     let ids = [], n = 0, first = 0;
     const halt = () => { ids.forEach(clearInterval); ids = []; window.speechSynthesis && speechSynthesis.cancel(); };
+    const speak = text => { if (!window.speechSynthesis) return; const u = new SpeechSynthesisUtterance(text); u.lang = 'fil-PH'; speechSynthesis.speak(u); };
     const show = who => { stage(who === null ? { t:'demo' } : { t:'turn', who }); clear(); };
     const btn = (label, fn) => {
       const x = document.createElement('button');
@@ -1984,11 +1985,11 @@ const firebaseConfig = {
         btn('⏭ Laktawan', done);
         const bars = [...DECK.Wordplay, ...DECK.Comedy, ...DECK.Aggression].sort(() => Math.random() - 0.5);
         const side = $('onStage').lastElementChild;
-        line.textContent = bars[0]; side.classList.add('onVoice');
+        line.textContent = bars[0]; side.classList.add('onVoice'); speak(bars[0]);
         ids.push(setInterval(() => {
           tick++;
           if (tick >= 16) return done();
-          if (tick % 4 === 0) line.textContent = bars[tick / 4];
+          if (tick % 4 === 0) { line.textContent = bars[tick / 4]; speak(bars[tick / 4]); }
         }, 1000));
       }
       ids.push(setInterval(() => { clock.textContent = '⏱ ' + (--left); if (left <= 0) done(); }, 1000));
@@ -2001,14 +2002,31 @@ const firebaseConfig = {
     $('onExit').style.display = 'none';
     $('onStatus').textContent = 'DEMO MATCH';
     show(null);
-    note('h3', 'Coin toss...');
-    ids.push(setTimeout(() => {
-      clear();
-      const win = Math.random() < 0.5 ? 0 : 1;
-      const go = who => { first = who; turnOf(who); };
-      if (win === 0) { note('p', 'Ikaw ang nanalo sa coin toss.'); btn('AKO ANG MAUUNA', () => go(0)); btn('SIYA ANG MAUUNA', () => go(1)); }
-      else { note('p', cpu.name + ' ang nanalo sa toss. Ikaw ang mauuna.'); btn('SIGE', () => go(0)); }
-    }, 1500));
+    const flip = call => {
+      clear(); note('h3', 'Pinili mo: ' + call);
+      const coin = note('div', '?');
+      coin.style.cssText = 'width:120px;height:120px;border-radius:50%;margin:16px auto;display:flex;align-items:center;justify-content:center;font:bold 24px Oswald,sans-serif;color:#3b2600;background:#e0a820;border:6px solid #a87510';
+      coin.animate([{ transform:'rotateY(0)' }, { transform:'rotateY(1800deg)' }], { duration:1800, easing:'ease-out' });
+      ids.push(setTimeout(() => {
+        const res = Math.random() < 0.5 ? 'Buhay' : 'Patay';
+        const win = call === res ? 0 : 1;
+        coin.textContent = res;
+        const go = who => { first = who; turnOf(who); };
+        say(res + '! Nanalo sa coin toss si ' + names[win] + '.');
+        note('h3', res + '! Panalo sa toss: ' + names[win]);
+        if (win === 0) { btn('AKO ANG MAUUNA', () => go(0)); btn('SIYA ANG MAUUNA', () => go(1)); }
+        else {
+          const pick = Math.random() < 0.5 ? 0 : 1;
+          note('p', pick === 0 ? 'Ikaw ang pinauna niya.' : 'Siya ang mauuna.');
+          btn('SIGE', () => go(pick));
+        }
+      }, 1900));
+    };
+    note('h3', 'Coin toss: Buhay o Patay?');
+    btn('BUHAY', () => flip('Buhay'));
+    btn('PATAY', () => flip('Patay'));
+    btn('Umalis', close);
+    say('Coin toss muna. Buhay o patay?');
   };
   function handle(m) {
     if (m.names) names = m.names;
@@ -2026,7 +2044,7 @@ const firebaseConfig = {
         }));
       }, 1900));
     } else if (m.t === 'turn') {
-      turn = m.who; setMic(); say(m.say);
+      turn = m.who; if (turn === role) wantMic = true; setMic(); heard.forEach(x => x.play().catch(() => {})); say(m.say);
       const clock = add('h3', '⏱ 60'), end = Date.now() + 60000; clock.style.fontSize = '32px';
       const mine = m.who === role;
       const finish = () => { stop(); clear(); add('p', 'Tapos na ang turn.'); if (role === 0) { n++; nextTurn(); } else send({ t:'done' }); };
@@ -2063,7 +2081,23 @@ const firebaseConfig = {
     timers.push(setTimeout(nextTurn, 3000));
   }
 
-  const newPc = () => new RTCPeerConnection({ iceServers:[{ urls:'stun:stun.l.google.com:19302' }] });
+  // ILAGAY DITO ang TURN galing sa metered.ca, halimbawa:
+  // const TURN = [{ urls:'turn:SERVER:443', username:'USER', credential:'PASS' }];
+  const TURN = [];
+  const newPc = () => new RTCPeerConnection({ iceServers:[{ urls:'stun:stun.l.google.com:19302' }, ...TURN] });
+  // MIC CHECK: ipinapakita kung may boses na napapadala at natatanggap
+  const micCheck = document.createElement('p');
+  micCheck.style.cssText = 'font-size:12px;opacity:.8;margin:6px 4px';
+  $('onStatus').after(micCheck);
+  setInterval(async () => {
+    if (!pc || pc.signalingState === 'closed') { micCheck.textContent = ''; return; }
+    let out = 0, inn = 0;
+    (await pc.getStats()).forEach(r => {
+      if (r.type === 'outbound-rtp') out += r.bytesSent || 0;
+      if (r.type === 'inbound-rtp') inn += r.bytesReceived || 0;
+    });
+    micCheck.textContent = `MIC CHECK | koneksyon: ${pc.connectionState} | mic: ${mic ? 'meron' : 'WALA'} | padala: ${Math.round(out / 1024)} KB | tanggap: ${Math.round(inn / 1024)} KB`;
+  }, 1500);
   async function sdp(p, extra) {
     await p.setLocalDescription(p.signalingState === 'have-remote-offer' ? await p.createAnswer() : await p.createOffer());
     await new Promise(ok => {
@@ -2073,10 +2107,13 @@ const firebaseConfig = {
     });
     send({ ...extra, sdp:{ type:p.localDescription.type, sdp:p.localDescription.sdp } });
   }
-  const hear = p => p.ontrack = e => {
+  const hear = p => (p.onconnectionstatechange = () => {
+    if (p.connectionState === 'connected') status('🔊 Konektado ang boses.');
+    if (p.connectionState === 'failed') status('⚠️ Hindi makakonekta ang boses. Subukan ang parehong WiFi.');
+  }, p.ontrack = e => {
     const a = new Audio(); a.muted = muted; heard.push(a); a.srcObject = e.streams[0] || new MediaStream([e.track]); p.audio = a;
     a.play().catch(() => { status('Tap ang screen para marinig.'); $('onBox').addEventListener('click', () => a.play(), { once:true }); });
-  };
+  });
   function makePc() {
     pc = newPc(); hear(pc);
     if (mic) mic.getTracks().forEach(t => pc.addTrack(t, mic));
@@ -2131,7 +2168,7 @@ const firebaseConfig = {
     try { ac = ac || new AudioContext(); ac.resume(); } catch (e) {}
     reset(); $('onLobby').style.display = 'none'; status('Kumokonekta...');
     role = kind === 'host' || kind === 'random' ? 0 : kind === 'join' ? 1 : 2;
-    wantMic = kind !== 'random' || ranked;
+    wantMic = true;
     if (role < 2) try {
       mic = await navigator.mediaDevices.getUserMedia({ audio:{ echoCancellation:true, noiseSuppression:true } });
       $('onMic').style.display = 'inline-block'; setMic();
