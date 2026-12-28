@@ -1,71 +1,292 @@
-<!doctype html>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
 <title>FlipApp Admin</title>
-<style>body{font-family:sans-serif;background:#09131b;color:#e0f2fe;max-width:440px;margin:auto;padding:16px}
-button{padding:10px 14px;border-radius:10px;border:0;margin:4px 0}
-.row{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1e3a4c;padding:8px 0}</style>
-<h2>FlipApp Admin</h2>
-<p id="msg">Mag-login gamit ang admin email.</p>
-<button id="login">Login with Google</button>
-<button id="load" hidden>I-refresh</button>
-<div id="list"></div>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;700&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--y:#f5c400;--r:#d7262e;--bg:#0a0a0b;--p:#151517;--l:#2a2a2e;--t:#f4f1e8;--m:#9a968c}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg) radial-gradient(ellipse at 50% -10%,#3a2f06 0,transparent 55%) fixed;color:var(--t);font:15px 'Roboto Condensed',sans-serif;min-height:100vh;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:Anton,Oswald,sans-serif;font-weight:400;letter-spacing:.04em;text-transform:uppercase}
+.wrap{max-width:860px;margin:auto;padding:14px}
+.tape{height:8px;background:repeating-linear-gradient(-45deg,var(--y) 0 14px,#000 14px 28px)}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.logo{font-size:30px;line-height:1;transform:skew(-6deg)}
+.logo span{color:var(--y)}
+.badge{display:inline-block;background:var(--r);font:700 11px Oswald,sans-serif;letter-spacing:.2em;padding:2px 8px;transform:skew(-10deg)}
+button{font:700 13px Oswald,sans-serif;letter-spacing:.08em;text-transform:uppercase;background:var(--p);color:var(--t);border:1px solid var(--l);padding:10px 14px;cursor:pointer;border-radius:3px}
+button.y{background:var(--y);color:#111;border-color:var(--y)}
+button.r{background:var(--r);border-color:var(--r)}
+input,textarea{width:100%;background:#000;border:1px solid var(--l);color:var(--t);padding:12px;border-radius:3px;font:inherit;margin-bottom:8px}
+.card{background:var(--p);border:1px solid var(--l);border-left:4px solid var(--y);padding:14px;margin:10px 0}
+.card h3{font-size:18px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:640px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat b{display:block;font:44px Anton,sans-serif;color:var(--y);line-height:1.1}
+.row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--l)}
+.row>div{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.row small,.mut{color:var(--m);display:block;font-size:13px}
+.dot{width:9px;height:9px;border-radius:50%;background:#555;flex:none}
+.dot.on{background:#3ddc68;box-shadow:0 0 8px #3ddc68}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+nav{position:fixed;left:0;right:0;bottom:0;background:#000;border-top:3px solid var(--y);display:flex;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;border:0;background:none;padding:16px 4px;color:var(--m)}
+nav button.on{color:#111;background:var(--y)}
+.vs{display:flex;align-items:center;text-align:center;gap:8px;background:#000;padding:18px 10px;border:1px solid var(--l)}
+.vs div{flex:1;font:22px Anton,sans-serif;text-transform:uppercase;word-break:break-word}
+.vs i{font:40px Anton,sans-serif;color:var(--r)}
+.vs .live{color:var(--y);text-shadow:0 0 18px var(--y)}
+#feed p{padding:7px 0;border-bottom:1px dashed var(--l)}
+#feed{max-height:38vh;overflow:auto}
+[hidden]{display:none!important}
+#login{max-width:360px;margin:10vh auto;text-align:center;padding:20px}
+#login .logo{font-size:52px;margin-bottom:6px}
+#login button{width:100%;margin-bottom:8px}
+code{display:block;background:#000;padding:10px;word-break:break-all;margin:8px 0;color:var(--y)}
+</style>
+</head>
+<body>
+<div class="tape"></div>
+
+<section id="login">
+  <h1 class="logo">FLIP<span>APP</span></h1>
+  <div class="badge">ADMIN LANG</div>
+  <p id="msg" class="mut" style="margin:16px 0"></p>
+  <div id="who" hidden><code id="myUid"></code><button id="copy">Kopyahin ang UID</button><button id="retry">Subukan ulit</button><button id="out2">Mag-log out</button></div>
+  <div id="form">
+    <input id="email" type="email" placeholder="EMAIL" autocomplete="email">
+    <input id="pass" type="password" placeholder="PASSWORD" autocomplete="current-password">
+    <button class="y" id="signIn">Pasok</button>
+    <button id="google">Google login</button>
+  </div>
+</section>
+
+<main id="app" class="wrap" hidden>
+  <header>
+    <div><h1 class="logo">FLIP<span>APP</span></h1><div class="badge">CONTROL ROOM</div></div>
+    <button id="out">Log out</button>
+  </header>
+
+  <section data-tab="home">
+    <div class="stats">
+      <div class="card stat"><b id="sOn">0</b>Online ngayon</div>
+      <div class="card stat"><b id="sAll">0</b>Lahat ng player</div>
+      <div class="card stat"><b id="sRoom">0</b>Room (1 oras)</div>
+      <div class="card stat"><b id="sBan">0</b>Naka-ban</div>
+    </div>
+    <div class="card"><h3>Sino ang online</h3><div id="online"></div></div>
+  </section>
+
+  <section data-tab="rooms" hidden>
+    <div id="watch" hidden>
+      <div class="btns"><button id="back">‹ Balik</button></div>
+      <div class="card">
+        <h3 id="wTitle"></h3>
+        <div class="vs"><div id="e0">Emcee 1</div><i>VS</i><div id="e1">Emcee 2</div></div>
+        <h2 id="wState" style="text-align:center;margin:12px 0">Naghihintay</h2>
+        <div id="feed"></div>
+      </div>
+      <div class="card">
+        <h3>Kontrol sa laban</h3>
+        <input id="roomSay" maxlength="200" placeholder="Mensahe sa mga emcee">
+        <div class="btns">
+          <button class="y" id="sendSay">Ipadala</button>
+          <button data-w="0">Panalo: Emcee 1</button>
+          <button data-w="1">Panalo: Emcee 2</button>
+          <button data-w="2">Tabla</button>
+          <button class="r" id="endRoom">Tapusin ang laban</button>
+        </div>
+      </div>
+    </div>
+    <div id="list" class="card"><h3>Mga laban</h3><div id="rooms"></div></div>
+  </section>
+
+  <section data-tab="players" hidden>
+    <div class="card">
+      <h3>Players</h3>
+      <input id="search" placeholder="Hanapin ang palayaw o email">
+      <div id="players"></div>
+      <div class="btns"><button id="csv">I-download ang CSV</button></div>
+    </div>
+  </section>
+
+  <section data-tab="tools" hidden>
+    <div class="card">
+      <h3>Anunsyo sa lahat</h3>
+      <textarea id="ann" rows="2" maxlength="200" placeholder="Hal: May tournament mamayang 8PM!"></textarea>
+      <div class="btns"><button class="y" id="annSend">I-post</button><button id="annClear">Burahin</button></div>
+    </div>
+    <div class="card">
+      <h3>Switches</h3>
+      <div class="btns"><button id="tOnline"></button><button id="tMaint"></button></div>
+    </div>
+    <div class="card">
+      <h3>Linis</h3>
+      <span class="mut">Burahin ang mga room na mahigit 2 oras na.</span>
+      <div class="btns"><button class="r" id="clean">Linisin</button></div>
+    </div>
+  </section>
+</main>
+
+<nav id="nav" hidden>
+  <button data-go="home" class="on">Home</button><button data-go="rooms">Spectate</button>
+  <button data-go="players">Players</button><button data-go="tools">Mods</button>
+</nav>
+
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.14.1/firebase-app-compat.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.14.1/firebase-auth-compat.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.14.1/firebase-firestore-compat.js"></script>
 <script>
-const firebaseConfig = {
+firebase.initializeApp({
   apiKey: "AIzaSyBdNFvq3QX75Bv0HT4HYwcNHcAcgqzFYaQ",
   authDomain: "flipapp-66b17.firebaseapp.com",
   projectId: "flipapp-66b17",
   storageBucket: "flipapp-66b17.firebasestorage.app",
   messagingSenderId: "1510906047",
-  appId: "1:1510906047:web:960aa9b3e19d3edf760e0a",
-  measurementId: "G-5J3MDQKT9B"
-};
-const app = firebase.initializeApp(firebaseConfig, 'admin');
-const db = app.firestore(), $ = id => document.getElementById(id);
-const fail = e => $('msg').textContent = 'Error: ' + (e.code || e.message);
-function row(text, fn) {
-  const d = document.createElement('div'); d.className = 'row'; d.textContent = text;
-  const b = document.createElement('button'); b.textContent = 'Burahin';
-  b.onclick = () => confirm('Burahin ito?') && fn().then(load).catch(fail);
-  d.appendChild(b); $('list').appendChild(d);
-}
-async function removeRoom(ref) {
-  const msgs = await ref.collection('msgs').get();
-  for (const m of msgs.docs) await m.ref.delete();
-  await ref.delete();
-}
-async function info(r) {
-  const msgs = await r.ref.collection('msgs').orderBy('at').get();
-  let names = 'wala pang pangalan', state = r.data().guest ? 'nagsisimula' : 'naghihintay ng kalaban';
-  msgs.forEach(m => {
-    const d = m.data().d;
-    if (d.names) names = d.names.join(' vs ');
-    if (d.t === 'toss') state = 'coin toss';
-    if (d.t === 'turn') state = d.say;
-    if (d.t === 'judge') state = 'naghihintay ng hatol';
-    if (d.t === 'verdict') state = 'tapos, panalo si ' + d.names[d.w];
-    if (d.t === 'bye') state = 'may umalis';
-  });
-  return `${r.id} • ${names} • ${state}${r.data().judge ? ' • may hurado' : ''}`;
-}
-async function load() {
-  const rooms = await db.collection('rooms').get();
-  const q = await db.collection('queue').doc('waiting').get();
-  const lines = await Promise.all(rooms.docs.map(info));
-  $('list').textContent = '';
-  const full = rooms.docs.filter(r => r.data().guest).length;
-  $('msg').textContent = `Rooms: ${rooms.size} • May dalawang player: ${full} • Naghihintay: ${q.exists ? 1 : 0}`;
-  if (q.exists) row('Naghihintay: ' + q.data().code, () => q.ref.delete());
-  rooms.docs.forEach((r, i) => row(lines[i], () => removeRoom(r.ref)));
-}
-$('login').onclick = () => app.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(fail);
-$('load').onclick = () => load().catch(fail);
-app.auth().onAuthStateChanged(u => {
-  if (!u) return;
-  $('login').hidden = true; $('load').hidden = false;
-  load().catch(fail);
-  setInterval(() => load().catch(fail), 15000);
+  appId: "1:1510906047:web:960aa9b3e19d3edf760e0a"
 });
+const auth = firebase.auth(), db = firebase.firestore();
+const $ = id => document.getElementById(id);
+const now = () => firebase.firestore.FieldValue.serverTimestamp();
+// textContent lang ang gamit: galing sa players ang mga pangalan
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text !== undefined) e.textContent = text; if (cls) e.className = cls; return e; };
+const fail = e => alert('Error: ' + (e.code || e.message));
+let users = [], bans = {}, rooms = [], cfg = {}, subs = [], msgSub, room, names = ['Emcee 1','Emcee 2'];
+
+const ms = t => t && t.toMillis ? t.toMillis() : 0;
+const isOn = u => Date.now() - ms(u.at) < 150000;
+const nick = id => (users.find(u => u.id === id) || {}).nick || (id ? id.slice(0, 6) : '—');
+const ago = t => { if (!ms(t)) return '—'; const m = Math.floor((Date.now() - ms(t)) / 60000); return m < 1 ? 'ngayon lang' : m < 60 ? m + ' min' : m < 1440 ? Math.floor(m/60) + ' oras' : Math.floor(m/1440) + ' araw'; };
+
+function userRow(u) {
+  const row = el('div', undefined, 'row'), info = el('div');
+  row.append(el('span', undefined, 'dot' + (isOn(u) ? ' on' : '')), info);
+  info.append(el('b', (u.nick || '?') + (bans[u.id] ? ' ⛔' : '')), el('small', (u.email || 'guest') + ' · ' + ago(u.at)));
+  const b = el('button', bans[u.id] ? 'Unban' : 'Ban', bans[u.id] ? '' : 'r');
+  b.onclick = () => {
+    const ref = db.collection('bans').doc(u.id);
+    if (bans[u.id]) return ref.delete().catch(fail);
+    const reason = prompt('Dahilan ng pag-ban kay ' + u.nick + ':', '');
+    if (reason !== null) ref.set({ reason: reason.slice(0, 200), nick: u.nick || '', at: now() }).catch(fail);
+  };
+  row.append(b); return row;
+}
+function fill(box, items, empty) { box.replaceChildren(...items.length ? items : [el('p', empty, 'mut')]); }
+
+function render() {
+  const on = users.filter(isOn), live = rooms.filter(r => Date.now() - ms(r.at) < 3600000);
+  $('sOn').textContent = on.length; $('sAll').textContent = users.length;
+  $('sRoom').textContent = live.length; $('sBan').textContent = Object.keys(bans).length;
+  fill($('online'), on.map(userRow), 'Walang online ngayon.');
+  const q = $('search').value.toLowerCase();
+  fill($('players'), users.filter(u => ((u.nick || '') + (u.email || '')).toLowerCase().includes(q)).map(userRow), 'Walang nahanap.');
+  fill($('rooms'), live.map(r => {
+    const row = el('div', undefined, 'row'), info = el('div'), host = users.find(u => u.id === r.host);
+    row.append(el('span', undefined, 'dot' + (host && isOn(host) && r.guest ? ' on' : '')), info);
+    info.append(el('b', nick(r.host) + ' vs ' + (r.guest ? nick(r.guest) : '(naghihintay)')), el('small', r.id + ' · ' + ago(r.at) + (r.judge ? ' · may hurado' : '')));
+    const b = el('button', '👁 Panoorin', 'y'); b.onclick = () => spectate(r.id); row.append(b); return row;
+  }), 'Walang laban sa nakaraang oras.');
+  $('tOnline').textContent = 'Online battle: ' + (cfg.onlineOff ? 'SARADO' : 'BUKAS');
+  $('tOnline').className = cfg.onlineOff ? 'r' : 'y';
+  $('tMaint').textContent = 'Maintenance: ' + (cfg.maintenance ? 'ON' : 'OFF');
+  $('tMaint').className = cfg.maintenance ? 'r' : '';
+}
+
+const send = d => db.collection('rooms').doc(room).collection('msgs').add({ from: auth.currentUser.uid, d: { t: 'admin', ...d }, at: now() }).catch(fail);
+
+function event(d) {
+  if (Array.isArray(d.names)) names = d.names.map(String);
+  $('e0').textContent = names[0]; $('e1').textContent = names[1];
+  const state = s => $('wState').textContent = s, live = w => [0,1].forEach(i => $('e' + i).classList.toggle('live', i === w));
+  const win = w => w === 2 ? 'TABLA' : 'Panalo si ' + names[w];
+  let line;
+  if (d.t === 'hello') line = 'Pumasok ang challenger.';
+  else if (d.t === 'jhello') line = 'May pumasok na hurado.';
+  else if (d.t === 'call') line = 'Pinili ng challenger: ' + d.side;
+  else if (d.t === 'toss') { state('Coin toss: ' + d.res); line = names[d.win] + ' ang nanalo sa coin toss.'; }
+  else if (d.t === 'turn') { state('🎤 ' + names[d.who]); live(d.who); line = d.say; }
+  else if (d.t === 'done') line = 'Tapos na ang turn ng challenger.';
+  else if (d.t === 'judge') { state('Hatulan na!'); live(); line = 'Tapos ang 3 rounds.'; }
+  else if (d.t === 'verdict') { state(win(d.w)); live(d.w); line = win(d.w) + (d.why ? ' (' + d.why + ')' : ''); }
+  else if (d.t === 'new') { state('Rematch'); live(); line = 'Panibagong laban.'; }
+  else if (d.t === 'bye') { state('May umalis'); line = d.role === 2 ? 'Umalis ang hurado.' : 'May emcee na umalis.'; }
+  else if (d.t === 'admin' && d.cmd !== 'watch') { line = 'ADMIN: ' + (d.cmd === 'say' ? d.text : d.cmd === 'end' ? 'tinapos ang laban' : win(d.w)); if (d.cmd === 'verdict') state(win(d.w)); }
+  if (line) { $('feed').append(el('p', String(line))); $('feed').scrollTop = 1e9; }
+}
+
+function spectate(code) {
+  stopWatch(); room = code; names = ['Emcee 1','Emcee 2'];
+  $('wTitle').textContent = 'Room ' + code; $('wState').textContent = 'Naghihintay'; $('feed').replaceChildren();
+  event({});
+  $('watch').hidden = false; $('list').hidden = true;
+  msgSub = db.collection('rooms').doc(code).collection('msgs').orderBy('at').onSnapshot(s => s.docChanges().forEach(c => { if (c.type === 'added') event(c.doc.data().d || {}); }), fail);
+  send({ cmd: 'watch' });
+}
+function stopWatch() { if (msgSub) msgSub(); msgSub = room = null; $('watch').hidden = true; $('list').hidden = false; }
+
+function start() {
+  const col = (ref, fn) => subs.push(ref.onSnapshot(s => { fn(s); render(); }, fail));
+  const docs = s => s.docs.map(d => ({ id: d.id, ...d.data() }));
+  col(db.collection('users').orderBy('at', 'desc').limit(300), s => users = docs(s));
+  col(db.collection('bans'), s => bans = Object.fromEntries(docs(s).map(b => [b.id, b])));
+  col(db.collection('rooms').orderBy('at', 'desc').limit(40), s => rooms = docs(s));
+  col(db.collection('config').doc('live'), s => { cfg = s.data() || {}; if (document.activeElement !== $('ann')) $('ann').value = cfg.announcement || ''; });
+  subs.push((t => () => clearInterval(t))(setInterval(render, 30000)));
+}
+
+async function check(u) {
+  stopWatch(); subs.forEach(f => f()); subs = [];
+  let ok = false, why = 'Mag-login bilang admin.';
+  if (u) try { ok = (await db.collection('admins').doc(u.uid).get()).exists; why = 'Hindi pa admin ang account na ito. Idagdag ang UID na ito sa collection na "admins" sa Firebase Console.'; }
+  catch (e) { why = 'Hindi mabasa ang "admins" (' + e.code + '). Na-publish mo na ba ang firestore.rules?'; }
+  $('login').hidden = ok; $('app').hidden = $('nav').hidden = !ok;
+  $('msg').textContent = why; $('form').hidden = !!u; $('who').hidden = !u; $('myUid').textContent = u ? u.uid : '';
+  if (ok) start();
+}
+auth.onAuthStateChanged(u => check(u && !u.isAnonymous ? u : null));
+
+const loginErr = e => $('msg').textContent = 'Hindi naka-login: ' + (e.code || e.message);
+$('signIn').onclick = () => auth.signInWithEmailAndPassword($('email').value.trim(), $('pass').value).catch(loginErr);
+$('google').onclick = () => auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(loginErr);
+$('out').onclick = $('out2').onclick = () => auth.signOut();
+$('retry').onclick = () => check(auth.currentUser);
+$('copy').onclick = () => navigator.clipboard.writeText($('myUid').textContent);
+$('nav').onclick = e => {
+  const go = e.target.dataset.go; if (!go) return;
+  document.querySelectorAll('[data-tab]').forEach(s => s.hidden = s.dataset.tab !== go);
+  document.querySelectorAll('[data-go]').forEach(b => b.classList.toggle('on', b.dataset.go === go));
+};
+$('search').oninput = render;
+$('back').onclick = stopWatch;
+$('sendSay').onclick = () => { const text = $('roomSay').value.trim(); if (text) { send({ cmd: 'say', text }); $('roomSay').value = ''; } };
+document.querySelectorAll('[data-w]').forEach(b => b.onclick = () => confirm(b.textContent + '?') && send({ cmd: 'verdict', w: Number(b.dataset.w) }));
+$('endRoom').onclick = () => confirm('Tapusin ang laban na ito?') && send({ cmd: 'end' });
+
+const setCfg = o => db.collection('config').doc('live').set(o, { merge: true }).catch(fail);
+$('annSend').onclick = () => setCfg({ announcement: $('ann').value.trim() });
+$('annClear').onclick = () => { $('ann').value = ''; setCfg({ announcement: '' }); };
+$('tOnline').onclick = () => confirm('Palitan ang online battle?') && setCfg({ onlineOff: !cfg.onlineOff });
+$('tMaint').onclick = () => confirm('Palitan ang maintenance mode?') && setCfg({ maintenance: !cfg.maintenance });
+$('clean').onclick = async () => {
+  if (!confirm('Burahin ang mga lumang room?')) return;
+  try {
+    const old = await db.collection('rooms').where('at', '<', new Date(Date.now() - 7200000)).limit(50).get();
+    for (const r of old.docs) {
+      const msgs = await r.ref.collection('msgs').get();
+      for (const m of msgs.docs) await m.ref.delete();
+      await r.ref.delete();
+    }
+    alert('Nabura: ' + old.size + ' room');
+  } catch (e) { fail(e); }
+};
+$('csv').onclick = () => {
+  const cell = v => { v = String(v || ''); if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };
+  const rows = [['palayaw','email','pangalan','huling online'], ...users.map(u => [u.nick, u.email, u.name, ms(u.at) ? new Date(ms(u.at)).toLocaleString() : ''])];
+  const a = el('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + rows.map(r => r.map(cell).join(',')).join('\n')], { type: 'text/csv' })); a.download = 'flipapp-players.csv'; a.click();
+};
 </script>
+</body>
+</html>
