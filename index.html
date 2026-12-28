@@ -820,7 +820,7 @@
 
       let headgear = '';
       let facialHair = '';
-      const shirtColor = fighter.id === 'mhot' ? '#141416' : tint;
+      const shirtColor = fighter.id === 'sixththreat' ? '#231d1c' : fighter.id === 'poison13' ? '#1b2a2c' : fighter.id === 'dello' ? '#0e0e11' : fighter.id === 'tipsyd' ? '#121216' : fighter.id === 'aklas' ? skin : fighter.id === 'sinio' ? '#111113' : fighter.id === 'mhot' ? '#141416' : fighter.id === 'loonie' ? '#18181b' : tint;
       const chainSVG = `
         <path d="M68 178 Q100 218 132 178" fill="none" stroke="#eab308" stroke-width="5" stroke-dasharray="6 4"/>
         <polygon points="100,202 110,213 100,224 90,213" fill="#e0f2fe" stroke="#38bdf8" stroke-width="2"/>
@@ -838,26 +838,85 @@
           <path d="M87 63 H113" stroke="#1f2937" stroke-width="4" stroke-dasharray="5 2"/>
           <circle cx="62" cy="123" r="2.8" fill="#facc15" stroke="#a16207"/>
         `;
-      } else if (fighter.id === 'aklas') {
+      } else if (fighter.id === 'loonie') {
+        // Ahon 17 look: itim na flat cap at hikaw
         headgear = `
-          <path d="M56 95 Q52 46 100 44 Q148 46 144 95 L152 176 L132 172 L134 94 Q100 70 66 94 L68 172 L48 176 Z" fill="#1c1917"/>
-          <path d="M66 80 Q100 66 134 80" fill="none" stroke="${tint}" stroke-width="4"/>
+          <path d="M59 90 C50 56 76 42 108 44 C136 46 150 66 142 98 L136 100 Q134 84 128 80 Q100 70 66 84 Z" fill="#1b1b1f" stroke="#050505" stroke-width="2"/>
+          <path d="M54 84 Q64 74 100 72 Q122 72 134 80 Q100 77 58 92 Z" fill="#2c2c32" stroke="#050505" stroke-width="1.5"/>
+          <path d="M72 62 Q104 50 134 66" fill="none" stroke="#3f3f46" stroke-width="2"/>
+          <circle cx="138" cy="123" r="3.2" fill="#f8fafc" stroke="#94a3b8"/>
+        `;
+      } else if (fighter.id === 'aklas') {
+        // mahabang magulong buhok, natatakpan ang isang mata
+        headgear = `
+          <path d="M100 38 C62 36 46 66 50 108 C52 140 40 164 44 184 L56 172 L58 186 L68 166 L74 176 C66 140 64 112 68 90 Q82 76 100 66 Q90 92 70 126 Q92 110 104 88 Q102 102 96 114 Q118 94 120 70 Q130 82 134 96 C136 126 130 150 126 176 L136 168 L142 188 L146 170 L158 182 C150 156 148 134 150 108 C154 66 138 40 100 38 Z" fill="#171312" stroke="#050505" stroke-width="1.5"/>
+          <path d="M96 46 Q68 62 60 110 M112 48 Q140 66 142 120 M98 52 Q92 80 78 104" fill="none" stroke="#3a302c" stroke-width="2"/>
         `;
         facialHair = `
-          <path d="M64 114 Q62 154 100 162 Q138 154 136 114 Q128 140 100 144 Q72 140 64 114 Z" fill="#1c1917" opacity="0.92"/>
-          <path d="M84 126 Q100 121 116 126" fill="none" stroke="#1c1917" stroke-width="5" stroke-linecap="round"/>
+          <path d="M83 131 Q92 124 100 129 Q108 124 117 131" fill="none" stroke="#1c1917" stroke-width="3" stroke-linecap="round"/>
+          <path d="M86 150 Q100 172 114 150 Q100 158 86 150 Z" fill="#1c1917"/>
         `;
       } else if (fighter.id === 'tipsyd') {
+        // baliktad na puting cap, buhok sa likod, matabang pisngi
         headgear = `
-          <path d="M58 84 Q100 36 142 84 Z" fill="${tint}" stroke="#0f172a" stroke-width="2"/>
-          <path d="M46 86 Q100 70 154 86 L146 92 Q100 78 54 92 Z" fill="#0f172a"/>
-          <polygon points="100,52 110,64 100,76 90,64" fill="#fef3c7"/>
+          <path d="M60 86 C48 106 56 122 44 140 L56 136 L48 156 L60 148 L58 164 L70 148 C60 130 58 108 62 92 Z M140 86 C152 106 144 122 156 140 L144 136 L152 156 L140 148 L142 164 L130 148 C140 130 142 108 138 92 Z" fill="#171312"/>
+          <path d="M57 90 C50 50 74 34 100 34 C126 34 150 50 143 90 L134 80 Q124 74 120 74 Q116 58 100 58 Q84 58 80 74 Q72 76 66 80 Z" fill="#eceae6" stroke="#1f2937" stroke-width="2"/>
+          <path d="M80 74 Q84 58 100 58 Q116 58 120 74 Q100 68 80 74 Z" fill="#171312"/>
+          <path d="M78 76 Q100 68 122 76" fill="none" stroke="#26262b" stroke-width="7"/>
+          <path d="M86 73.5 h1 M93 72 h1 M100 71.5 h1 M107 72 h1 M114 73.5 h1" stroke="#9ca3af" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="78" cy="48" r="2" fill="#374151"/><circle cx="112" cy="40" r="2" fill="#374151"/>
+        `;
+      } else if (fighter.id === 'sinio') {
+        headgear = `
+          <path d="M59 82 C56 46 78 36 100 36 C124 36 146 46 141 82 Z" fill="#151517" stroke="#000" stroke-width="2"/>
+          <path d="M68 68 l9-12 8 9 10-17 9 13 11-12 7 14 11-5" fill="none" stroke="#6b6b73" stroke-width="3"/>
+          <path d="M55 82 Q100 68 145 82 L148 89 Q100 78 52 89 Z" fill="#242428" stroke="#000" stroke-width="1.5"/>
+        `;
+        facialHair = `<path d="M91 151 Q100 160 109 151 Q100 154 91 151 Z" fill="#1c1917"/>`;
+      } else if (fighter.id === 'dello') {
+        // makapal na itim na buhok at bandana na piring
+        headgear = `
+          <path d="M63 110 Q56 84 64 66 L72 82 L68 112 Z M137 110 Q144 84 136 66 L128 82 L132 112 Z" fill="#3a3336"/>
+          <path d="M60 124 C40 58 68 30 102 32 C138 30 162 62 141 126 L134 112 Q138 76 122 64 Q112 56 104 48 Q96 68 80 78 Q64 90 67 112 Z" fill="#111014" stroke="#000" stroke-width="1.5"/>
+          <path d="M104 46 Q90 60 72 70 M106 46 Q122 54 136 74 M100 38 Q82 42 68 58" fill="none" stroke="#34313c" stroke-width="2"/>
+          <path d="M59 96 Q100 86 141 96 L140 117 Q122 122 108 117 L100 111 L92 117 Q78 122 60 117 Z" fill="#141418" stroke="#000" stroke-width="1.5"/>
+          <g fill="none" stroke="#f1f5f9" stroke-width="1.6" stroke-linecap="round">
+            <path d="M72 108 q2-10 12-8 q9 2 5 8 q-4 4-7-1 M128 108 q-2-10-12-8 q-9 2-5 8 q4 4 7-1 M90 99 q10-7 20 0 M68 113 q14 6 24-1 M132 113 q-14 6-24-1"/>
+          </g>
+        `;
+      } else if (fighter.id === 'poison13') {
+        // baliktad na cap, salamin, balbas, hikaw sa labi
+        headgear = `
+          <path d="M57 90 C50 48 74 32 100 32 C126 32 150 48 143 90 L134 80 Q124 74 120 74 Q116 56 100 56 Q84 56 80 74 Q72 76 66 80 Z" fill="#17302c" stroke="#050505" stroke-width="2"/>
+          <path d="M80 74 Q84 56 100 56 Q116 56 120 74 Q100 68 80 74 Z" fill="#171312"/>
+          <path d="M79 76 Q100 68 121 76" fill="none" stroke="#d7dbe0" stroke-width="6"/>
+          <path d="M87 73.5 h1 M94 72 h1 M101 71.5 h1 M108 72 h1 M115 73.5 h1" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+          <g fill="#bae6fd" fill-opacity="0.14" stroke="#cbd5e1" stroke-width="2.5">
+            <rect x="68" y="98" width="28" height="21" rx="5"/><rect x="104" y="98" width="28" height="21" rx="5"/>
+            <path d="M96 104 Q100 101 104 104 M68 103 L60 101 M132 103 L140 101" fill="none"/>
+          </g>
+          <circle cx="107" cy="141" r="2.4" fill="#e2e8f0" stroke="#475569"/>
         `;
         facialHair = `
-          <path d="M66 120 Q68 156 100 160 Q132 156 134 120 Q126 144 100 146 Q74 144 66 120 Z" fill="#1c1917" opacity="0.88"/>
+          <path d="M85 131 Q93 127 100 130 Q107 127 115 131" fill="none" stroke="#1c1917" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M84 148 Q86 168 100 170 Q114 168 116 148 Q108 156 100 154 Q92 156 84 148 Z" fill="#1c1917"/>
+        `;
+      } else if (fighter.id === 'sixththreat') {
+        // maikling buhok na may fade, shades sa ulo, manipis na bigote at balbas
+        headgear = `
+          <path d="M62 104 Q58 84 66 68 L72 80 L68 104 Z M138 104 Q142 84 134 68 L128 80 L132 104 Z" fill="#453a37"/>
+          <path d="M62 88 C54 50 80 36 106 38 C136 38 148 58 138 88 Q134 70 122 68 Q96 74 80 66 Q68 72 62 88 Z" fill="#18120f" stroke="#050505" stroke-width="1.5"/>
+          <path d="M80 62 Q100 44 130 50 M76 54 Q94 42 112 42" fill="none" stroke="#3b2f29" stroke-width="2"/>
+          <g fill="#0b0b10" stroke="#52525b" stroke-width="1.5">
+            <path d="M70 52 Q84 44 97 50 Q94 62 82 62 Q72 62 70 52 Z M103 50 Q116 44 130 52 Q128 62 118 62 Q106 62 103 50 Z"/>
+            <path d="M97 50 Q100 47 103 50" fill="none"/>
+          </g>
+        `;
+        facialHair = `
+          <path d="M85 131 Q93 126 100 130 Q107 126 115 131" fill="none" stroke="#2a211d" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M90 150 Q100 166 110 150 Q100 156 90 150 Z" fill="#2a211d"/>
         `;
       } else {
-        // Dello (blue cap with white diamond)
         headgear = `
           <path d="M58 82 Q100 34 142 82 Z" fill="${tint}" stroke="#0f172a" stroke-width="2"/>
           <path d="M45 84 Q100 68 158 84 L148 90 Q100 76 52 90 Z" fill="#0f172a"/>
@@ -866,7 +925,58 @@
         `;
       }
 
-      const micSVG = mode === 'hero' ? `
+      const SUIT = {s:'M0-7C3-3 8 0 6 3S2 4 1 2L3 7H-3L-1 2C-2 4-4 6-6 3S-3-3 0-7Z', h:'M0 7C-11-1-5-10 0-3C5-10 11-1 0 7Z', d:'M0-8L6 0L0 8L-6 0Z', c:'M0-7a3.5 3.5 0 0 1 2 6a3.5 3.5 0 1 1-1 2L3 7H-3L-1 1a3.5 3.5 0 1 1-1-2a3.5 3.5 0 0 1 2-6Z'};
+      const suit = (k, x, y, z, c) => `<path transform="translate(${x} ${y}) scale(${z})" d="${SUIT[k]}" fill="${c}"/>`;
+      const strip = (x, r) => `
+        <g transform="translate(${x} 184) rotate(${r})">
+          <rect x="-7" y="0" width="14" height="90" fill="#111113" stroke="#d9a93a" stroke-width="1.5"/>
+          ${[0,1,2,3,4].map(i => `<path transform="translate(0 ${i*18})" d="M-4 3 H4 V11 H-2 V7 H1" fill="none" stroke="#d9a93a" stroke-width="1.6"/>${suit('shdcs'[i], 0, i*18+15, .45, '#d9a93a')}`).join('')}
+        </g>`;
+      const ink = (x, y, t, c, r) => `<text x="${x}" y="${y}" transform="rotate(${r} ${x} ${y})" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="11" fill="${c}">${t}</text>`;
+      const arm = d => `<path d="${d}" fill="none" stroke="#8a5a3c" stroke-width="19" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${skin}" stroke-width="17" stroke-linecap="round"/>`;
+      const sinioOutfit = `
+        ${strip(75, 3)}${strip(125, -3)}
+        ${arm('M42 224 Q52 248 90 255')}${arm('M158 224 Q148 248 110 255')}
+        <path d="M48 190 L29 224 L53 232 L62 202 Z M152 190 L171 224 L147 232 L138 202 Z" fill="#111113" stroke="#000" stroke-width="2"/>
+        <path d="M31 220 L54 228 M169 220 L146 228" stroke="#d9a93a" stroke-width="5" stroke-dasharray="6 2"/>
+        ${ink(48,242,'A','#18181b',-35)}${ink(58,251,'K','#b91c1c',-25)}${ink(69,256,'Q','#18181b',-15)}${ink(80,259,'J','#b91c1c',-8)}
+        ${suit('s',153,239,.85,'#18181b')}${suit('d',143,248,.85,'#b91c1c')}${suit('c',132,253,.85,'#18181b')}${suit('h',120,255,.85,'#b91c1c')}
+        <ellipse cx="100" cy="255" rx="17" ry="12" fill="${skin}" stroke="#8a5a3c" stroke-width="1.5"/>
+        <g fill="none" stroke="#2f4a46" stroke-width="1.3"><circle cx="100" cy="254" r="7"/><circle cx="100" cy="254" r="2.5"/><path d="M100 244 V264 M89 254 H111 M93 247 L107 261 M107 247 L93 261"/></g>
+      `;
+
+      const aklasBody = `
+        <g fill="none" stroke="#8a5a3c" stroke-width="2" stroke-linecap="round">
+          <path d="M66 195 Q82 190 95 196 M105 196 Q118 190 134 195 M62 214 Q78 228 97 217 M103 217 Q122 228 138 214 M100 222 V246 M61 212 L54 270 M139 212 L146 270"/>
+        </g>
+        <circle cx="72" cy="219" r="2" fill="#8a5a3c"/><circle cx="128" cy="219" r="2" fill="#8a5a3c"/>
+        <path d="M100 203 l2 4 5 1 -4 3 1 5 -4-3 -4 3 1-5 -4-3 5-1z" fill="#2f4a46"/>
+        <path d="M45 207 q8-5 9 4 q-7 7 -10 0 M43 224 l10 5 M42 232 l10 5 M155 208 q-9 2 -6 12 q9 2 9-6 M148 230 l10-5" fill="none" stroke="#2f4a46" stroke-width="2"/>
+        <path d="M46 256 Q100 266 154 256 L157 270 H43 Z" fill="#17171b"/>
+      `;
+
+      const tipsyShirt = `
+        <path d="M78 178 Q100 196 122 178" fill="none" stroke="#2c2c33" stroke-width="5"/>
+        <text x="94" y="248" text-anchor="middle" font-family="Oswald, sans-serif" font-weight="700" font-size="30" fill="#e5e7eb">TIPSY</text>
+      `;
+
+      const delloShirt = `
+        <path d="M80 177 Q100 196 120 177" fill="none" stroke="#2c2c33" stroke-width="5"/>
+        <text x="94" y="246" text-anchor="middle" font-family="Oswald, sans-serif" font-style="italic" font-weight="700" font-size="28" fill="#f8fafc">DELLO</text>
+      `;
+
+      const poisonJacket = `
+        <path d="M74 176 L60 194 L90 222 L100 200 Z M126 176 L140 194 L110 222 L100 200 Z" fill="#243538" stroke="#0b1416" stroke-width="2"/>
+        <path d="M86 184 L100 200 L114 184 Z" fill="#0b0f10"/>
+        <path d="M100 200 V270" stroke="#64748b" stroke-width="2.5"/>
+      `;
+
+      const sixthSweater = `
+        <path d="M80 176 Q100 196 120 176" fill="none" stroke="#3a302e" stroke-width="7"/>
+        <path d="M62 196 Q56 232 58 270 M138 196 Q144 232 142 270 M74 244 Q92 254 112 248" fill="none" stroke="#3a302e" stroke-width="2.5" stroke-linecap="round"/>
+      `;
+
+      const micSVG = mode === 'hero' && fighter.id !== 'sinio' ? `
         <g transform="translate(115, 165) rotate(-14)">
           <rect x="6" y="18" width="12" height="58" rx="4" fill="#1e293b"/>
           <circle cx="12" cy="14" r="14" fill="#cbd5e1" stroke="#475569" stroke-width="2.5"/>
@@ -882,15 +992,17 @@
       return `
         <svg viewBox="${viewBox}" class="w-full h-full drop-shadow-[0_8px_18px_rgba(0,0,0,0.65)]" preserveAspectRatio="xMidYMax meet">
           <path d="M35 270 L48 190 Q100 168 152 190 L165 270 Z" fill="${shirtColor}" stroke="#0f172a" stroke-width="3"/>
-          <path d="M48 190 Q100 220 152 190 L152 210 Q100 240 48 210 Z" fill="#0f172a" opacity="0.22"/>
+          ${fighter.id === 'aklas' ? '' : '<path d="M48 190 Q100 220 152 190 L152 210 Q100 240 48 210 Z" fill="#0f172a" opacity="0.22"/>'}
           <rect x="84" y="148" width="32" height="36" rx="10" fill="${skin}"/>
           <path d="M84 156 Q100 166 116 156 L116 148 L84 148 Z" fill="#000" opacity="0.16"/>
           ${fighter.id === 'loonie' ? `
-          <path d="M35 270 L48 190 Q100 168 152 190 L165 270 Z" fill="#111114" stroke="#000" stroke-width="3"/>
-          <path d="M82 176 Q100 186 118 176 L117 186 Q100 196 83 186 Z" fill="#111114"/>
-          <rect x="93" y="181" width="14" height="11" rx="1" fill="#fff"/>
-          <path d="M74 182 L86 270 M126 182 L114 270" stroke="#6d28d9" stroke-width="9"/>
-          <path d="M100 212 V240 M91 221 H109" stroke="#eab308" stroke-width="5" stroke-linecap="round"/>
+          <path d="M35 270 L48 190 Q100 168 152 190 L165 270 Z" fill="#18181b" stroke="#000" stroke-width="3"/>
+          <path d="M84 178 L100 214 L116 178 Z" fill="#09090b"/>
+          <path d="M84 174 L62 186 L88 208 L100 192 Z M116 174 L138 186 L112 208 L100 192 Z" fill="#26262b" stroke="#52525b" stroke-width="1.5"/>
+          <path d="M100 192 V270" stroke="#a1a1aa" stroke-width="2"/>
+          <path d="M70 188 L78 270 M130 188 L122 270" fill="none" stroke="#71717a" stroke-width="1.5"/>
+          <path d="M50 200 Q56 196 62 190" fill="none" stroke="#52525b" stroke-width="3" stroke-linecap="round"/>
+          <path d="M79 214 H89 V225 H100 V235 H89 V260 H79 V235 H68 V225 H79 Z" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linejoin="round"/>
           ` : fighter.id === 'mhot' ? `
           <path d="M35 270 L48 190 Q100 168 152 190 L165 270" fill="none" stroke="#4b5563" stroke-width="1.5"/>
           <path d="M82 176 Q100 188 118 176" fill="none" stroke="#3f3f46" stroke-width="4"/>
@@ -898,10 +1010,10 @@
           <circle cx="100" cy="222" r="6" fill="#facc15" stroke="#a16207" stroke-width="2"/>
           <text x="92" y="252" text-anchor="middle" transform="rotate(-6 92 252)" font-family="Oswald, sans-serif" font-style="italic" font-weight="700" font-size="28" fill="#f8fafc">MHOT</text>
           <path d="M60 259 Q92 250 128 251" fill="none" stroke="#f8fafc" stroke-width="2.5" stroke-linecap="round"/>
-          ` : chainSVG}
+          ` : fighter.id === 'sinio' ? sinioOutfit : fighter.id === 'aklas' ? aklasBody : fighter.id === 'tipsyd' ? tipsyShirt : fighter.id === 'dello' ? delloShirt : fighter.id === 'poison13' ? poisonJacket : fighter.id === 'sixththreat' ? sixthSweater : chainSVG}
           <ellipse cx="62" cy="112" rx="10" ry="15" fill="${skin}" stroke="#8a5a3c" stroke-width="1.5"/>
           <ellipse cx="138" cy="112" rx="10" ry="15" fill="${skin}" stroke="#8a5a3c" stroke-width="1.5"/>
-          <path d="M62 96 Q62 156 100 160 Q138 156 138 96 Q138 58 100 58 Q62 58 62 96 Z" fill="${skin}" stroke="#7c4d2f" stroke-width="1.5"/>
+          <path d="${['tipsyd','poison13'].includes(fighter.id) ? 'M62 96 C50 134 62 160 100 162 C138 160 150 134 138 96 Q138 58 100 58 Q62 58 62 96 Z' : 'M62 96 Q62 156 100 160 Q138 156 138 96 Q138 58 100 58 Q62 58 62 96 Z'}" fill="${skin}" stroke="#7c4d2f" stroke-width="1.5"${fighter.id === 'dello' ? ' transform="translate(7 0) scale(.93 1)"' : ''}/>
           <ellipse cx="78" cy="122" rx="9" ry="5" fill="#e11d48" opacity="0.14"/>
           <ellipse cx="122" cy="122" rx="9" ry="5" fill="#e11d48" opacity="0.14"/>
           <path d="M100 100 L96 122 Q100 126 106 122" fill="none" stroke="#8a5a3c" stroke-width="2.5" stroke-linecap="round"/>
