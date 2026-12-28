@@ -1819,6 +1819,17 @@ const firebaseConfig = {
     else if (role === 0) pc.addTransceiver('audio', { direction:'recvonly' });
   }
   async function onMsg(d, from) {
+    if (d.t === 'admin') {
+      // Firestore rules ang nagsisiguro na admin lang ang makakapagpadala nito
+      if (d.cmd === 'watch') add('p', '👁 Nanonood ang ADMIN.');
+      else if (d.cmd === 'say') say('ADMIN: ' + String(d.text || '').slice(0, 200));
+      else if (d.cmd === 'verdict' && [0, 1, 2].includes(d.w)) {
+        stop(); n = ROUNDS * 2; clear();
+        say(d.w === 2 ? 'Desisyon ng ADMIN: TABLA!' : `Desisyon ng ADMIN: panalo si ${names[d.w]}!`);
+        if (role === 0) add('button', 'ULIT', () => both({ t:'new' }));
+      } else if (d.cmd === 'end') { alert('Tinapos ng ADMIN ang laban.'); $('onExit').click(); }
+      return;
+    }
     if (d.t === 'hello' && role === 0 && !pc) { stopWait(); uids.guest = from; status('Konektado!'); ask(); makePc(); coinCall(); await sdp(pc, { t:'sdp' }); }
     else if (d.t === 'sdp' && pc && role < 2) { await pc.setRemoteDescription(d.sdp); if (role === 1) await sdp(pc, { t:'sdp' }); }
     else if (d.t === 'jhello' && role < 2) {
@@ -1872,14 +1883,14 @@ const firebaseConfig = {
           if (w && w.uid !== uid && w.at && Date.now() - w.at.toMillis() < 45000) {
             role = 1; code = w.code; tx.update(rooms.doc(code), { guest:uid }); tx.delete(q);
           } else {
-            role = 0; code = mine; tx.set(rooms.doc(code), { host:uid, guest:null }); tx.set(q, { uid, code, at:stamp() });
+            role = 0; code = mine; tx.set(rooms.doc(code), { host:uid, guest:null, at:stamp() }); tx.set(q, { uid, code, at:stamp() });
           }
         });
         if (role === 0) {
           beat = setInterval(() => q.set({ uid, code, at:stamp() }).catch(() => {}), 10000);
           leaveQ = () => db.runTransaction(async tx => { const w = (await tx.get(q)).data(); if (w && w.uid === uid) tx.delete(q); }).catch(() => {});
         }
-      } else if (kind === 'host') await rooms.doc(code).set({ host:uid, guest:null });
+      } else if (kind === 'host') await rooms.doc(code).set({ host:uid, guest:null, at:stamp() });
       else if (kind === 'join') await rooms.doc(code).update({ guest:uid });
       else {
         if (!code) {
@@ -1985,6 +1996,10 @@ const firebaseConfig = {
   document.getElementById('onStatus').textContent = 'Pindutin ang MAG-HURADO para pumasok sa room ' + m[1];
 })();
 </script>
+<div id="annBar" style="display:none;position:fixed;top:8px;left:8px;right:8px;z-index:150;background:#f5c400;color:#111;border-radius:12px;padding:10px 14px;font-weight:700;gap:10px;align-items:center">
+ <span>📢</span><span id="annText" style="flex:1"></span>
+ <button onclick="this.parentNode.style.display='none'" aria-label="Isara">✕</button>
+</div>
 <div id="gate" style="position:fixed;inset:0;z-index:200;background:#09131b;color:#f0f9ff;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center">
  <div style="max-width:340px;width:100%">
   <h2 style="font-size:28px">FlipApp</h2>
@@ -2013,11 +2028,31 @@ const firebaseConfig = {
     try { localStorage.setItem('flipNick', nick); } catch (e) {}
     try {
       const u = await getUser();
+      const ban = await firebase.firestore().collection('bans').doc(u.uid).get().catch(() => null);
+      if (ban && ban.exists) return msg('Na-ban ang account mo. ' + (ban.data().reason || ''));
       $('gate').style.display = 'none'; $('gatePass').value = '';
+      watchAdmin(u.uid);
       const ping = () => firebase.firestore().collection('users').doc(u.uid).set({ name:u.displayName || '', email:u.email, nick, at:firebase.firestore.FieldValue.serverTimestamp() }).catch(() => {});
       ping(); setInterval(() => document.hidden || ping(), 60000);
     } catch (e) { msg('Hindi naka-login: ' + (e.code || e.message)); }
   };
+  let watching = false;
+  function watchAdmin(uid) {
+    if (watching) return; watching = true;
+    const db = firebase.firestore();
+    const block = text => { msg(text); $('gate').style.display = 'flex'; if ($('onBox').style.display !== 'none') $('onExit').click(); };
+    let blocked = '';
+    db.collection('bans').doc(uid).onSnapshot(s => { if (s.exists) block('Na-ban ang account mo. ' + (s.data().reason || '')); }, () => {});
+    db.collection('config').doc('live').onSnapshot(s => {
+      const c = s.data() || {};
+      $('annText').textContent = c.announcement || '';
+      $('annBar').style.display = c.announcement ? 'flex' : 'none';
+      $('onOpen').style.display = c.onlineOff ? 'none' : '';
+      if (c.onlineOff && $('onBox').style.display !== 'none') $('onExit').click();
+      if (c.maintenance) { blocked = 'm'; block('🔧 May maintenance. Balik ka mamaya.'); }
+      else if (blocked) { blocked = ''; $('gate').style.display = 'none'; }
+    }, () => {});
+  }
   const withPass = method => enter(async () => (await auth[method]($('gateEmail').value.trim(), $('gatePass').value)).user);
   $('gateIn').onclick = () => {
     const u = auth.currentUser;
